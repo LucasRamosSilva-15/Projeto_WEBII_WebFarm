@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   ShieldCheck,
   Sparkles,
@@ -13,9 +14,15 @@ import {
   ArrowRight,
   ChevronRight,
   AlertCircle,
-  Loader2
+  Loader2,
+  Headphones,
+  CloudCog,
+  FileText,
+  Play
 } from 'lucide-react';
 import { api } from '../services/api';
+import { DEMO_USER, resetDemoStore } from '../services/demoData';
+import { showToast } from '../utils/toast';
 import TermosDeUsoModal from '../components/TermosDeUsoModal';
 import LgpdAgroModal from '../components/LgpdAgroModal';
 import EspecialistaAgroModal from '../components/EspecialistaAgroModal';
@@ -78,221 +85,296 @@ export default function Login({ onLogin, onNavigateRegister }) {
     }
   };
 
+  const handleDemoLogin = () => {
+    resetDemoStore();
+    showToast(
+      'Modo demonstração ativo: Fazenda Santa Aurora (5.400 ha).',
+      'info',
+      'Acesso Rápido'
+    );
+    if (onLogin) {
+      onLogin(DEMO_USER);
+    }
+  };
+
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden selection:bg-[#237a32]/20 selection:text-[#185824] bg-neutral-900 text-gray-900 font-sans">
+    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden selection:bg-emerald-200 selection:text-[#0a2310] bg-[#0a2310] text-slate-900 font-sans">
       <div
-        className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-700"
+        className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=2000&q=80')`,
+          backgroundImage: `url('https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=2000&q=80')`
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#0a2310]/95 via-[#185824]/80 to-[#237a32]/55 backdrop-blur-[2px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_65%)]" />
+        <div className="agro-atmosphere-overlay absolute inset-0 backdrop-blur-[2px]" />
+        <div className="agro-radial-bloom-tl absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full" />
+        <div className="agro-radial-bloom-br absolute bottom-0 right-1/4 w-[480px] h-[480px] rounded-full" />
       </div>
 
-      <header className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 md:py-8 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-white backdrop-blur-md border border-white/20 overflow-hidden flex items-center justify-center shadow-lg shadow-black/10 p-0.5">
-            <img
-              src="/images/logo_webFarm_1.svg"
-              alt="Logo WebFarm"
-              className="w-full h-full object-cover rounded-lg"
-            />
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1.5">
-              <span className="text-2xl font-bold tracking-tight text-white">
-                WebFarm
-              </span>
-              <span className="text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded-md bg-[#237a32] text-white uppercase border border-white/10">
-                2.0
-              </span>
-            </div>
-            <span className="text-[11px] text-emerald-100/70 font-medium tracking-wide">
-              Agro & Services Management
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4 text-xs md:text-sm text-emerald-100/80">
-          <span className="hidden sm:inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-emerald-100">
-            <ShieldCheck className="w-4 h-4 text-emerald-300" />
-            Ambiente Seguro &amp; Criptografado
-          </span>
-          <a
-            className="hover:text-white transition-colors duration-200 text-xs font-medium underline-offset-4 hover:underline"
-            href="#suporte"
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-8 py-6 flex flex-col min-h-screen justify-between gap-8">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
+            className="glass-neu-dark rounded-2xl px-4 py-2.5 inline-flex items-center gap-3.5"
           >
-            Ajuda &amp; Suporte
-          </a>
-        </div>
-      </header>
+            <div className="neu-icon-badge-dark w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center shrink-0 p-0.5 bg-white/95">
+              <img
+                src="/images/logo_webFarm_1.svg"
+                alt="Logo WebFarm"
+                className="w-full h-full object-cover rounded-lg"
+              />
+            </div>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2">
+                <span className="text-xl font-bold tracking-tight text-white">
+                  WebFarm
+                </span>
+                <span className="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#0a2310]/75 text-emerald-200 uppercase border border-emerald-200/40">
+                  2.0
+                </span>
+              </div>
+              <span className="text-[11px] text-emerald-50/90 font-medium tracking-wide">
+                Agro &amp; Services Management
+              </span>
+            </div>
+          </motion.div>
 
-      <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-6 py-4 md:py-8 flex items-center justify-center">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-8 text-white">
-            <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-medium text-emerald-200">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
-              <span>A nova era da gestão agropecuária</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.05, ease: [0.2, 0, 0, 1] }}
+              className="hidden sm:inline-flex glass-neu-dark-pill rounded-full px-4 py-2 items-center gap-2"
+            >
+              <ShieldCheck className="w-4 h-4 text-emerald-300" />
+              <span className="text-xs font-semibold text-white">
+                Ambiente Seguro &amp; Criptografado
+              </span>
+            </motion.div>
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.1, ease: [0.2, 0, 0, 1] }}
+              whileTap={{ y: 2, scale: 0.98 }}
+              onClick={() => setIsEspecialistaOpen(true)}
+              className="glass-neu-dark-pill rounded-full px-4 py-2 inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-emerald-200 transition-colors duration-200 cursor-pointer"
+            >
+              <Headphones className="w-4 h-4 text-emerald-300" />
+              <span>Ajuda &amp; Suporte</span>
+            </motion.button>
+          </div>
+        </header>
+
+        <main className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 my-auto">
+          <section className="lg:col-span-7 flex flex-col gap-6 text-white">
+            <div>
+              <motion.span
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.04 }}
+                className="glass-neu-dark-pill rounded-full px-4 py-1.5 inline-flex items-center gap-2"
+              >
+                <Sparkles className="w-4 h-4 text-emerald-300" />
+                <span className="text-xs font-semibold text-white">
+                  A nova era da gestão agropecuária
+                </span>
+              </motion.span>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="flex flex-col gap-4"
+            >
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.14]">
                 Gerenciamento inteligente para a sua{' '}
-                <span className="bg-gradient-to-r from-emerald-200 via-white to-emerald-300 bg-clip-text text-transparent">
+                <span className="headline-emerald-gradient">
                   propriedade rural.
                 </span>
               </h1>
-              <p className="text-base sm:text-lg text-emerald-50/85 max-w-xl font-normal leading-relaxed">
+              <p className="text-base text-white/90 max-w-2xl font-normal leading-relaxed">
                 Centralize operações pecuárias, planejamento de safra, maquinários e fluxo financeiro em uma única plataforma desenhada para a máxima rentabilidade do produtor.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="space-y-4 pt-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300/80">
+            <div className="flex flex-col gap-3.5 pt-1">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-200">
                 Pilares Integrados do Sistema
               </span>
+
               <div className="grid grid-cols-1 gap-3.5">
-                <div className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 backdrop-blur-md transition-all duration-300 transform hover:-translate-y-0.5">
-                  <div className="p-2.5 rounded-xl bg-[#237a32]/80 group-hover:bg-[#237a32] border border-emerald-400/20 text-white shadow-sm transition-colors duration-200 shrink-0">
+                <motion.article
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.14 }}
+                  whileHover={{ y: -3, scale: 1.006 }}
+                  className="glass-neu-pillar rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition-colors duration-200"
+                >
+                  <div className="neu-icon-badge-dark w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white">
                     <Layers className="w-5 h-5 text-emerald-100" />
                   </div>
-                  <div className="flex flex-col">
-                    <h2 className="text-base font-semibold text-white group-hover:text-emerald-200 transition-colors duration-200">
+                  <div className="flex flex-col gap-1">
+                    <h2 className="text-base font-semibold text-white">
                       Controle de Animais e Produção
                     </h2>
-                    <p className="text-xs sm:text-sm text-emerald-100/75 mt-0.5 leading-snug">
+                    <p className="text-xs sm:text-sm text-white/85 leading-snug">
                       Rastreabilidade de rebanho, pesagens periódicas, taxa de lotação e produtividade por lote.
                     </p>
                   </div>
-                </div>
+                </motion.article>
 
-                <div className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 backdrop-blur-md transition-all duration-300 transform hover:-translate-y-0.5">
-                  <div className="p-2.5 rounded-xl bg-[#237a32]/80 group-hover:bg-[#237a32] border border-emerald-400/20 text-white shadow-sm transition-colors duration-200 shrink-0">
+                <motion.article
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.22 }}
+                  whileHover={{ y: -3, scale: 1.006 }}
+                  className="glass-neu-pillar rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition-colors duration-200"
+                >
+                  <div className="neu-icon-badge-dark w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white">
                     <TrendingUp className="w-5 h-5 text-emerald-100" />
                   </div>
-                  <div className="flex flex-col">
-                    <h2 className="text-base font-semibold text-white group-hover:text-emerald-200 transition-colors duration-200">
+                  <div className="flex flex-col gap-1">
+                    <h2 className="text-base font-semibold text-white">
                       Gestão Financeira e Movimentações
                     </h2>
-                    <p className="text-xs sm:text-sm text-emerald-100/75 mt-0.5 leading-snug">
+                    <p className="text-xs sm:text-sm text-white/85 leading-snug">
                       DRE agrícola, centros de custos, contas a pagar/receber e fluxo de caixa simplificado.
                     </p>
                   </div>
-                </div>
+                </motion.article>
 
-                <div className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 backdrop-blur-md transition-all duration-300 transform hover:-translate-y-0.5">
-                  <div className="p-2.5 rounded-xl bg-[#237a32]/80 group-hover:bg-[#237a32] border border-emerald-400/20 text-white shadow-sm transition-colors duration-200 shrink-0">
+                <motion.article
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.3 }}
+                  whileHover={{ y: -3, scale: 1.006 }}
+                  className="glass-neu-pillar rounded-2xl p-4 sm:p-5 flex items-start gap-4 transition-colors duration-200"
+                >
+                  <div className="neu-icon-badge-dark w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-white">
                     <Users className="w-5 h-5 text-emerald-100" />
                   </div>
-                  <div className="flex flex-col">
-                    <h2 className="text-base font-semibold text-white group-hover:text-emerald-200 transition-colors duration-200">
+                  <div className="flex flex-col gap-1">
+                    <h2 className="text-base font-semibold text-white">
                       Organização de Maquinários e Equipe
                     </h2>
-                    <p className="text-xs sm:text-sm text-emerald-100/75 mt-0.5 leading-snug">
+                    <p className="text-xs sm:text-sm text-white/85 leading-snug">
                       Controle de horímetro, manutenções preventivas, ordens de serviço e jornada de operadores.
                     </p>
                   </div>
-                </div>
+                </motion.article>
               </div>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-emerald-100/70 border-t border-white/10">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-white/90">
+              <div className="inline-flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-300" />
                 <span>Normas Mapa &amp; Rastreabilidade</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="inline-flex items-center gap-2">
+                <CloudCog className="w-4 h-4 text-emerald-300" />
                 <span>Disponível Online e Offline</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="inline-flex items-center gap-2">
+                <FileText className="w-4 h-4 text-emerald-300" />
                 <span>Emissão de NFP-e Integrada</span>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="w-full max-w-md bg-white/95 backdrop-blur-xl border border-white/40 shadow-2xl shadow-black/30 rounded-3xl p-8 sm:p-10 transition-all duration-300 relative">
-              <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#237a32]/40 to-transparent" />
+          <section className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+            <motion.article
+              initial={{ opacity: 0, y: 20, scale: 0.975 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 280, damping: 26, delay: 0.12 }}
+              className="glass-neu-login-card relative overflow-hidden w-full max-w-md rounded-[32px] p-6 sm:p-8 text-slate-900"
+            >
+              <div className="emerald-refraction-bar absolute top-0 left-0 right-0 h-1" />
 
-              <div className="text-left mb-6">
-                <div className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-[#237a32]/10 text-[#237a32] mb-3">
-                  <Lock className="w-5 h-5 text-[#237a32]" />
+              <header className="flex flex-col gap-4 mb-6 pt-1">
+                <div className="neu-icon-badge-light w-12 h-12 rounded-2xl flex items-center justify-center text-white">
+                  <Lock className="w-5 h-5" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 tracking-tight">
-                  Acessar Sistema
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-500 mt-1">
-                  Informe suas credenciais para gerenciar sua fazenda.
-                </p>
-              </div>
-
-              {errorMessage && (
-                <div className="mb-5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5">
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">{errorMessage}</span>
+                <div className="flex flex-col gap-1">
+                  <h2 className="text-2xl sm:text-[28px] font-bold text-[#0a2310] tracking-tight leading-tight">
+                    Acessar Sistema
+                  </h2>
+                  <p className="text-sm text-[#40493e]">
+                    Informe suas credenciais para gerenciar sua fazenda.
+                  </p>
                 </div>
-              )}
+              </header>
 
-              <form className="space-y-4" onSubmit={handleSubmit}>
-                <div className="space-y-1.5">
-                  <label
-                    className="block text-xs font-semibold text-gray-700 uppercase tracking-wider"
-                    htmlFor="identifier"
+              <AnimatePresence>
+                {errorMessage && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                    transition={{ duration: 0.18 }}
+                    className="mb-5 p-3 rounded-2xl bg-rose-50/90 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5"
                   >
+                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <span className="leading-relaxed">{errorMessage}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+                <label className="flex flex-col gap-2" htmlFor="identifier">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#185824]">
                     E-mail ou CPF / CNPJ do Produtor
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                      <Mail className="w-4 h-4" />
-                    </div>
+                  </span>
+                  <div className="neu-input-recessed flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-all duration-200">
+                    <Mail className="w-4 h-4 text-[#40493e] shrink-0" />
                     <input
-                      className="w-full pl-10 pr-4 py-3 bg-[#f8f9fa] hover:bg-white text-gray-800 text-sm rounded-xl border border-gray-200/90 transition-all duration-200 outline-none focus:bg-white focus:border-[#237a32] focus:ring-2 focus:ring-[#237a32]/20 shadow-xs placeholder:text-gray-400"
                       id="identifier"
-                      placeholder="produtor@fazenda.com.br ou CPF/CNPJ"
-                      required
                       type="text"
+                      required
+                      autoComplete="username"
+                      placeholder="produtor@fazenda.com.br ou CPF/CNPJ"
                       value={identifier}
                       onChange={(e) => setIdentifier(e.target.value)}
+                      className="w-full bg-transparent border-none p-0 text-sm text-[#0a2310] placeholder:text-[#707a6d] outline-none focus:ring-0"
                     />
                   </div>
-                </div>
+                </label>
 
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
                     <label
-                      className="block text-xs font-semibold text-gray-700 uppercase tracking-wider"
                       htmlFor="password"
+                      className="text-xs font-semibold uppercase tracking-wider text-[#185824]"
                     >
                       Senha
                     </label>
                     <a
-                      className="text-xs font-medium text-[#215f2d] hover:text-[#185824] transition-colors hover:underline"
                       href="#recuperar-senha"
+                      className="text-xs font-semibold text-[#185824] hover:text-[#0a2310] underline underline-offset-2 transition-colors"
                     >
                       Esqueci minha senha
                     </a>
                   </div>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                      <Lock className="w-4 h-4" />
-                    </div>
+                  <div className="neu-input-recessed flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-all duration-200">
+                    <Lock className="w-4 h-4 text-[#40493e] shrink-0" />
                     <input
-                      className="w-full pl-10 pr-11 py-3 bg-[#f8f9fa] hover:bg-white text-gray-800 text-sm rounded-xl border border-gray-200/90 transition-all duration-200 outline-none focus:bg-white focus:border-[#237a32] focus:ring-2 focus:ring-[#237a32]/20 shadow-xs placeholder:text-gray-400"
                       id="password"
-                      placeholder="Digite sua senha de acesso"
-                      required
                       type={showPassword ? 'text' : 'password'}
+                      required
+                      autoComplete="current-password"
+                      placeholder="Digite sua senha de acesso"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      className="w-full bg-transparent border-none p-0 text-sm text-[#0a2310] placeholder:text-[#707a6d] outline-none focus:ring-0"
                     />
                     <button
-                      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none cursor-pointer"
                       id="togglePassword"
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label="Mostrar ou ocultar senha"
+                      className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[#40493e] hover:text-[#185824] transition-colors cursor-pointer shrink-0"
                     >
                       {showPassword ? (
                         <EyeOff className="w-4 h-4" />
@@ -303,97 +385,122 @@ export default function Login({ onLogin, onNavigateRegister }) {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <label className="flex items-center gap-2 cursor-pointer select-none">
+                <div className="pt-1">
+                  <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
                     <input
-                      className="w-4 h-4 rounded text-[#237a32] focus:ring-[#237a32] border-gray-300 accent-[#237a32]"
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
+                      className="neu-checkbox w-4 h-4 rounded border border-[#bfcaba] bg-white/80 text-[#237a32] accent-[#237a32] focus:ring-[#237a32]"
                     />
-                    <span className="text-xs text-gray-600 font-normal">
+                    <span className="text-xs sm:text-sm text-[#40493e]">
                       Lembrar minhas credenciais
                     </span>
                   </label>
                 </div>
 
-                <button
-                  className="w-full mt-2 py-3.5 px-6 rounded-xl bg-[#237a32] hover:bg-[#185824] disabled:bg-slate-400 text-white font-semibold text-sm tracking-wide shadow-lg shadow-[#237a32]/25 hover:shadow-xl hover:shadow-[#185824]/30 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer"
-                  type="submit"
-                  disabled={loading}
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Autenticando...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Entrar no Sistema</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                    </>
-                  )}
-                </button>
+                <div className="pt-1">
+                  <motion.button
+                    type="submit"
+                    disabled={loading}
+                    whileTap={!loading ? { y: 2, scale: 0.985 } : undefined}
+                    className="neu-btn-primary w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-white font-semibold text-sm tracking-wide transition-all duration-200 disabled:opacity-60 cursor-pointer group"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Autenticando...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Entrar no Sistema</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </>
+                    )}
+                  </motion.button>
+                </div>
               </form>
 
-              <div className="relative my-6">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-gray-200" />
-                </div>
-                <div className="relative flex justify-center text-xs">
-                  <span className="bg-white px-3 text-gray-400 font-medium">
-                    Novo produtor rural?
+              <div className="mt-3">
+                <motion.button
+                  type="button"
+                  whileTap={{ y: 2, scale: 0.985 }}
+                  onClick={handleDemoLogin}
+                  className="neu-btn-secondary w-full inline-flex items-center justify-between gap-2 px-4 py-3 rounded-2xl text-[#185824] font-semibold text-xs sm:text-sm transition-all duration-200 cursor-pointer group"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-lg bg-[#237a32]/15 text-[#237a32] flex items-center justify-center shrink-0">
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                    </span>
+                    <span>Explorar Fazenda Demo</span>
+                  </span>
+                  <span className="text-[11px] font-medium text-[#237a32] bg-[#237a32]/10 border border-[#237a32]/20 px-2 py-0.5 rounded-full">
+                    Sem login
+                  </span>
+                </motion.button>
+              </div>
+
+              <div className="flex items-center gap-4 my-5">
+                <div className="flex-1 border-t border-[#bfcaba]/60" />
+                <span className="text-xs text-[#40493e] font-medium shrink-0">
+                  Novo produtor rural?
+                </span>
+                <div className="flex-1 border-t border-[#bfcaba]/60" />
+              </div>
+
+              <motion.button
+                type="button"
+                whileTap={{ y: 2, scale: 0.985 }}
+                onClick={onNavigateRegister}
+                className="neu-btn-secondary w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-[#185824] transition-all duration-200 cursor-pointer"
+              >
+                <span>Ainda não tem conta?</span>
+                <span className="text-[#237a32] font-bold">Cadastre-se grátis</span>
+                <ChevronRight className="w-4 h-4 text-[#237a32]" />
+              </motion.button>
+
+              <footer className="mt-6 pt-4 border-t border-[#bfcaba]/50 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-[#40493e] tabular-nums">
+                  Versão 2.4.0 (Enterprise)
+                </span>
+                <div className="inline-flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#237a32] status-dot-glow shrink-0" />
+                  <span className="font-semibold text-[#185824]">
+                    Servidores Operacionais
                   </span>
                 </div>
-              </div>
+              </footer>
+            </motion.article>
+          </section>
+        </main>
 
-              <div className="text-center">
-                <button
-                  type="button"
-                  onClick={onNavigateRegister}
-                  className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 transition-all duration-200 shadow-xs hover:border-[#237a32]/40 hover:text-[#215f2d] cursor-pointer"
-                >
-                  <span>Ainda não tem conta?</span>
-                  <span className="text-[#237a32] font-bold">Cadastre-se grátis</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[#237a32]" />
-                </button>
-              </div>
-
-              <div className="mt-6 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-gray-400">
-                <span>Versão 2.4.0 (Enterprise)</span>
-                <span className="text-emerald-700 font-medium">Servidores Operacionais</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <footer className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/70">
-        <p>© 2026 WebFarm Software Agrícola Ltda. Todos os direitos reservados.</p>
-        <div className="flex items-center gap-6">
-          <button
-            type="button"
-            onClick={() => setIsTermosOpen(true)}
-            className="hover:text-white transition-colors duration-200 cursor-pointer active:scale-95"
-          >
-            Termos de Uso
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsLgpdOpen(true)}
-            className="hover:text-white transition-colors duration-200 cursor-pointer active:scale-95"
-          >
-            Privacidade LGPD
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsEspecialistaOpen(true)}
-            className="hover:text-white transition-colors duration-200 cursor-pointer active:scale-95"
-          >
-            Fale com um Especialista Agro
-          </button>
-        </div>
-      </footer>
+        <footer className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/20 text-xs text-white/90">
+          <p>© 2026 WebFarm Software Agrícola Ltda. Todos os direitos reservados.</p>
+          <nav aria-label="Links institucionais" className="flex flex-wrap items-center gap-6">
+            <button
+              type="button"
+              onClick={() => setIsTermosOpen(true)}
+              className="hover:text-emerald-200 transition-colors duration-200 cursor-pointer active:scale-95"
+            >
+              Termos de Uso
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsLgpdOpen(true)}
+              className="hover:text-emerald-200 transition-colors duration-200 cursor-pointer active:scale-95"
+            >
+              Privacidade LGPD
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsEspecialistaOpen(true)}
+              className="font-semibold text-white underline underline-offset-4 decoration-emerald-300 hover:text-emerald-200 transition-colors duration-200 cursor-pointer active:scale-95"
+            >
+              Fale com um Especialista Agro
+            </button>
+          </nav>
+        </footer>
+      </div>
 
       <TermosDeUsoModal
         isOpen={isTermosOpen}

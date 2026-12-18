@@ -1,3 +1,12 @@
+import {
+  isDemoMode,
+  getDemoMetricas,
+  demoList,
+  demoCreate,
+  demoUpdate,
+  demoDelete
+} from './demoData';
+
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 async function request(endpoint, options = {}) {
@@ -25,58 +34,75 @@ async function request(endpoint, options = {}) {
 
 export const api = {
   animais: {
-    getAll: () => request('/animais'),
-    create: (data) => request('/animais', { method: 'POST', body: data }),
-    update: (id, data) => request(`/animais/${id}`, { method: 'PUT', body: data }),
-    delete: (id) => request(`/animais/${id}`, { method: 'DELETE' })
+    getAll: () => (isDemoMode() ? Promise.resolve(demoList('animais')) : request('/animais')),
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('animais', data)) : request('/animais', { method: 'POST', body: data })),
+    update: (id, data) => (isDemoMode() ? Promise.resolve(demoUpdate('animais', id, data)) : request(`/animais/${id}`, { method: 'PUT', body: data })),
+    delete: (id) => (isDemoMode() ? Promise.resolve(demoDelete('animais', id)) : request(`/animais/${id}`, { method: 'DELETE' }))
   },
   funcionarios: {
-    getAll: () => request('/funcionarios'),
-    create: (data) => request('/funcionarios', { method: 'POST', body: data }),
-    update: (id, data) => request(`/funcionarios/${id}`, { method: 'PUT', body: data }),
-    delete: (id) => request(`/funcionarios/${id}`, { method: 'DELETE' })
+    getAll: () => (isDemoMode() ? Promise.resolve(demoList('funcionarios')) : request('/funcionarios')),
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('funcionarios', data)) : request('/funcionarios', { method: 'POST', body: data })),
+    update: (id, data) => (isDemoMode() ? Promise.resolve(demoUpdate('funcionarios', id, data)) : request(`/funcionarios/${id}`, { method: 'PUT', body: data })),
+    delete: (id) => (isDemoMode() ? Promise.resolve(demoDelete('funcionarios', id)) : request(`/funcionarios/${id}`, { method: 'DELETE' }))
   },
   maquinas: {
-    getAll: () => request('/maquinarios'),
-    create: (data) => request('/maquinarios', { method: 'POST', body: data }),
-    update: (id, data) => request(`/maquinarios/${id}`, { method: 'PUT', body: data }),
-    delete: (id) => request(`/maquinarios/${id}`, { method: 'DELETE' })
+    getAll: () => (isDemoMode() ? Promise.resolve(demoList('maquinas')) : request('/maquinarios')),
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('maquinas', data)) : request('/maquinarios', { method: 'POST', body: data })),
+    update: (id, data) => (isDemoMode() ? Promise.resolve(demoUpdate('maquinas', id, data)) : request(`/maquinarios/${id}`, { method: 'PUT', body: data })),
+    delete: (id) => (isDemoMode() ? Promise.resolve(demoDelete('maquinas', id)) : request(`/maquinarios/${id}`, { method: 'DELETE' }))
   },
   producoes: {
-    getAll: () => request('/producoes'),
-    create: (data) => request('/producoes', { method: 'POST', body: data }),
-    update: (id, data) => request(`/producoes/${id}`, { method: 'PUT', body: data }),
-    delete: (id) => request(`/producoes/${id}`, { method: 'DELETE' })
+    getAll: () => (isDemoMode() ? Promise.resolve(demoList('producoes')) : request('/producoes')),
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('producoes', data)) : request('/producoes', { method: 'POST', body: data })),
+    update: (id, data) => (isDemoMode() ? Promise.resolve(demoUpdate('producoes', id, data)) : request(`/producoes/${id}`, { method: 'PUT', body: data })),
+    delete: (id) => (isDemoMode() ? Promise.resolve(demoDelete('producoes', id)) : request(`/producoes/${id}`, { method: 'DELETE' }))
   },
   transacoes: {
-    getAll: () => request('/transacoes'),
-    create: (data) => request('/transacoes', { method: 'POST', body: data }),
-    update: (id, data) => request(`/transacoes/${id}`, { method: 'PUT', body: data }),
-    delete: (id) => request(`/transacoes/${id}`, { method: 'DELETE' })
+    getAll: () => (isDemoMode() ? Promise.resolve(demoList('transacoes')) : request('/transacoes')),
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('transacoes', data)) : request('/transacoes', { method: 'POST', body: data })),
+    update: (id, data) => (isDemoMode() ? Promise.resolve(demoUpdate('transacoes', id, data)) : request(`/transacoes/${id}`, { method: 'PUT', body: data })),
+    delete: (id) => (isDemoMode() ? Promise.resolve(demoDelete('transacoes', id)) : request(`/transacoes/${id}`, { method: 'DELETE' }))
   },
   dashboard: {
-    getMetricas: () => request('/dashboard/metricas')
+    getMetricas: () => (isDemoMode() ? Promise.resolve(getDemoMetricas()) : request('/dashboard/metricas'))
   },
   historico: {
     getAll: (params = {}) => {
+      if (isDemoMode()) {
+        const list = demoList('historico');
+        const limite = Number(params.limite || 0);
+        return Promise.resolve(limite > 0 ? list.slice(0, limite) : list);
+      }
       const query = new URLSearchParams(params).toString();
       return request(`/historico${query ? `?${query}` : ''}`);
     },
-    create: (data) => request('/historico', { method: 'POST', body: data }),
-    delete: (id) => request(`/historico/${id}`, { method: 'DELETE' })
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('historico', data)) : request('/historico', { method: 'POST', body: data })),
+    delete: (id) => (isDemoMode() ? Promise.resolve(demoDelete('historico', id)) : request(`/historico/${id}`, { method: 'DELETE' }))
   },
   fazendas: {
-    getAll: () => request('/fazendas'),
-    getById: (id) => request(`/fazendas/${id}`),
-    create: (data) => request('/fazendas', { method: 'POST', body: data }),
-    update: (id, data) => request(`/fazendas/${id}`, { method: 'PUT', body: data }),
-    delete: (id) => request(`/fazendas/${id}`, { method: 'DELETE' })
+    getAll: () => (isDemoMode() ? Promise.resolve(demoList('fazendas')) : request('/fazendas')),
+    getById: (id) => {
+      if (isDemoMode()) {
+        const found = demoList('fazendas').find((f) => Number(f.id) === Number(id));
+        return Promise.resolve(found || null);
+      }
+      return request(`/fazendas/${id}`);
+    },
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('fazendas', data)) : request('/fazendas', { method: 'POST', body: data })),
+    update: (id, data) => (isDemoMode() ? Promise.resolve(demoUpdate('fazendas', id, data)) : request(`/fazendas/${id}`, { method: 'PUT', body: data })),
+    delete: (id) => (isDemoMode() ? Promise.resolve(demoDelete('fazendas', id)) : request(`/fazendas/${id}`, { method: 'DELETE' }))
   },
   produtores: {
-    getAll: () => request('/produtores'),
-    getById: (id) => request(`/produtores/${id}`),
-    create: (data) => request('/produtores', { method: 'POST', body: data }),
-    update: (id, data) => request(`/produtores/${id}`, { method: 'PUT', body: data })
+    getAll: () => (isDemoMode() ? Promise.resolve(demoList('produtores')) : request('/produtores')),
+    getById: (id) => {
+      if (isDemoMode()) {
+        const found = demoList('produtores').find((p) => Number(p.id) === Number(id));
+        return Promise.resolve(found || null);
+      }
+      return request(`/produtores/${id}`);
+    },
+    create: (data) => (isDemoMode() ? Promise.resolve(demoCreate('produtores', data)) : request('/produtores', { method: 'POST', body: data })),
+    update: (id, data) => (isDemoMode() ? Promise.resolve(demoUpdate('produtores', id, data)) : request(`/produtores/${id}`, { method: 'PUT', body: data }))
   },
   auth: {
     login: (credentials) => request('/auth/login', { method: 'POST', body: credentials }),

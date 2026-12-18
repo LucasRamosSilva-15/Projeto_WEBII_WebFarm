@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Bell,
   Check,
@@ -233,14 +234,27 @@ export default function NotificationCenter({ onNavigate, user }) {
         <Bell className="w-4 h-4 bell-icon transition-colors" />
 
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#237a32] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center border-2 border-white shadow-xs animate-notification-badge">
+          <motion.span
+            initial={{ scale: 0 }}
+            animate={{ scale: [1, 1.12, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 0.8 }}
+            className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#237a32] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center border-2 border-white shadow-xs"
+          >
             {unreadCount > 9 ? '9+' : unreadCount}
-          </span>
+          </motion.span>
         )}
       </button>
 
-      {isOpen && (
-        <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 z-50 overflow-hidden animate-notification-popover">
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+            style={{ transformOrigin: 'top right' }}
+            className="absolute right-0 mt-3 w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 z-50 overflow-hidden"
+          >
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-sm font-bold text-slate-900">Notificações</span>
@@ -322,10 +336,13 @@ export default function NotificationCenter({ onNavigate, user }) {
                 const isRead = readIds.includes(item.id);
 
                 return (
-                  <div
+                  <motion.div
                     key={item.id}
+                    initial={{ opacity: 0, x: 8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.18 }}
                     onClick={() => handleNavegar(item.modulo, item.id)}
-                    className={`p-3.5 flex items-start gap-3 transition-all duration-150 cursor-pointer group animate-notification-item ${
+                    className={`p-3.5 flex items-start gap-3 transition-colors duration-150 cursor-pointer group ${
                       isRead
                         ? 'bg-white hover:bg-slate-50/80 opacity-75 hover:opacity-100'
                         : 'bg-emerald-50/30 hover:bg-emerald-50/60'
@@ -392,7 +409,7 @@ export default function NotificationCenter({ onNavigate, user }) {
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })
             )}
@@ -417,8 +434,9 @@ export default function NotificationCenter({ onNavigate, user }) {
               </button>
             )}
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

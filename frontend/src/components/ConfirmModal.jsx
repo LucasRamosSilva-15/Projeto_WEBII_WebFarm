@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { motion } from 'motion/react';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 
 export default function ConfirmModal({
@@ -27,18 +28,26 @@ export default function ConfirmModal({
   if (!isOpen) return null;
 
   return (
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-page-enter"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.16 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
     >
-      <div 
-        onClick={onClose} 
-        className="fixed inset-0" 
-        aria-hidden="true" 
+      <div
+        onClick={onClose}
+        className="fixed inset-0"
+        aria-hidden="true"
       />
 
-      <div className="relative bg-white border border-slate-200/90 rounded-2xl p-6 max-w-md w-full shadow-2xl z-10">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+        className="relative bg-white border border-slate-200/90 rounded-2xl p-6 max-w-md w-full shadow-2xl z-10"
+      >
         <button
           type="button"
           onClick={onClose}
@@ -96,7 +105,7 @@ export default function ConfirmModal({
             {confirmText}
           </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

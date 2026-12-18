@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { CheckCircle2, AlertTriangle, AlertCircle, Info, X } from 'lucide-react';
 
 export default function ToastContainer() {
@@ -78,10 +79,14 @@ export default function ToastContainer() {
         const displayTitle = toast.title || config.defaultTitle;
 
         return (
-          <div
+          <motion.div
             key={toast.id}
+            layout
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
             data-testid="toast-item"
-            className={`pointer-events-auto bg-white/95 backdrop-blur-md border ${config.borderColor} shadow-lg shadow-slate-900/10 rounded-2xl p-3.5 flex items-start gap-3 transition-all duration-200 animate-page-enter`}
+            className={`pointer-events-auto bg-white/95 backdrop-blur-md border ${config.borderColor} shadow-lg shadow-slate-900/10 rounded-2xl p-3.5 flex items-start gap-3`}
           >
             <div className={`mt-0.5 shrink-0 ${config.iconColor}`}>
               <IconComponent className="w-5 h-5" />
@@ -104,7 +109,7 @@ export default function ToastContainer() {
             >
               <X className="w-3.5 h-3.5" />
             </button>
-          </div>
+          </motion.div>
         );
       })}
     </div>
