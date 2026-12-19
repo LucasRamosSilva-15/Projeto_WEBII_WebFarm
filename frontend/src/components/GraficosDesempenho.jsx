@@ -407,8 +407,8 @@ export default function GraficosDesempenho({ onNavigate }) {
                     >
                       <defs>
                         <linearGradient id="realGradient" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#2D7A3A" stopOpacity="0.25" />
-                          <stop offset="100%" stopColor="#2D7A3A" stopOpacity="0.0" />
+                          <stop offset="0%" stopColor="var(--wf-emerald-gel)" stopOpacity="0.25" />
+                          <stop offset="100%" stopColor="var(--wf-emerald-gel)" stopOpacity="0.0" />
                         </linearGradient>
                       </defs>
 
@@ -422,7 +422,7 @@ export default function GraficosDesempenho({ onNavigate }) {
                               y1={y}
                               x2={svgWidth - paddingX}
                               y2={y}
-                              stroke="#C9BEA3"
+                              stroke="var(--wf-border-stitch)"
                               strokeOpacity="0.7"
                               strokeDasharray="4 4"
                             />
@@ -442,14 +442,14 @@ export default function GraficosDesempenho({ onNavigate }) {
                       <path
                         d={dMeta}
                         fill="none"
-                        stroke="#D98A1C"
+                        stroke="var(--wf-warning-amber)"
                         strokeWidth="2"
                         strokeDasharray="5 5"
                       />
                       <path
                         d={dReal}
                         fill="none"
-                        stroke="#2D7A3A"
+                        stroke="var(--wf-emerald-gel)"
                         strokeWidth="3.5"
                         strokeLinecap="round"
                       />
@@ -464,8 +464,8 @@ export default function GraficosDesempenho({ onNavigate }) {
                               cx={pt.x}
                               cy={pt.y}
                               r={isHovered ? 6 : 4}
-                              fill="#F6F1E4"
-                              stroke="#2D7A3A"
+                              fill="var(--wf-parchment-light)"
+                              stroke="var(--wf-emerald-gel)"
                               strokeWidth={isHovered ? 3 : 2.5}
                               className="transition-all duration-150"
                             />
@@ -512,7 +512,7 @@ export default function GraficosDesempenho({ onNavigate }) {
                           <div className="font-wf-heading font-bold text-[#9FE08A] border-b border-[#3E6D46] pb-1 mb-1">
                             Mês de {dadosPeso[hoveredPoint].mes}
                           </div>
-                          <div className="space-y-0.5 text-[#E4DCC6]">
+                          <div className="space-y-0.5 text-wf-inset-cream">
                             <div className="flex justify-between gap-3">
                               <span className="text-[#B9D8B3]">Peso Real:</span>
                               <span className="font-semibold text-wf-parchment-light">
@@ -686,13 +686,13 @@ export default function GraficosDesempenho({ onNavigate }) {
                                   Mês de {item.mes}
                                 </div>
                                 <div className="space-y-0.5">
-                                  <div className="flex justify-between gap-3 text-[#E4DCC6]">
+                                  <div className="flex justify-between gap-3 text-wf-inset-cream">
                                     <span>Receitas:</span>
                                     <span className="font-semibold text-[#9FE08A]">
                                       R$ {item.entradas.toLocaleString('pt-BR')}
                                     </span>
                                   </div>
-                                  <div className="flex justify-between gap-3 text-[#E4DCC6]">
+                                  <div className="flex justify-between gap-3 text-wf-inset-cream">
                                     <span>Custos:</span>
                                     <span className="font-semibold text-[#FCA5A5]">
                                       R$ {item.saidas.toLocaleString('pt-BR')}

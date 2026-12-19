@@ -98,7 +98,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden bg-[#112A16] text-wf-text-primary font-wf-body selection:bg-[#66B04E]/30 selection:text-[#1F2D21]">
+    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-x-hidden bg-[#112A16] text-wf-text-primary font-wf-body selection:bg-wf-fresh-leaf/30 selection:text-wf-text-primary">
       {/* Fundo rural atmosférico com scrim verde-floresta */}
       <div
         className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
@@ -118,7 +118,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
             transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
             className="skeuo-wood rounded-xl px-3 py-2 inline-flex items-center gap-3"
           >
-            <div className="w-10 h-10 rounded-lg bg-[#1E4627] border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
+            <div className="w-10 h-10 rounded-lg bg-wf-deep-forest border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
               <img
                 src="/assets/skeuo/webfarm-emblem.svg"
                 alt="Emblema WebFarm"
@@ -327,9 +327,9 @@ export default function Login({ onLogin, onNavigateRegister }) {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -6, scale: 0.97 }}
                       transition={{ duration: 0.18 }}
-                      className="p-3 rounded-lg bg-[#FDE8E8] border border-[#D69B9B] text-[#7A1E1E] text-xs flex items-start gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]"
+                      className="skeuo-slot skeuo-slot--danger p-3 text-wf-danger text-xs flex items-start gap-2.5"
                     >
-                      <AlertCircle className="w-4 h-4 text-[#B83A3A] shrink-0 mt-0.5" />
+                      <AlertCircle className="w-4 h-4 text-wf-danger shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{errorMessage}</span>
                     </motion.div>
                   )}
@@ -508,7 +508,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
             <button
               type="button"
               onClick={() => setIsEspecialistaOpen(true)}
-              className="font-bold text-wf-parchment-light underline underline-offset-4 decoration-[#66B04E] hover:text-[#B9D8B3] transition-colors cursor-pointer"
+              className="font-bold text-wf-parchment-light underline underline-offset-4 decoration-wf-fresh-leaf hover:text-[#B9D8B3] transition-colors cursor-pointer"
             >
               Fale com um Especialista Agro
             </button>

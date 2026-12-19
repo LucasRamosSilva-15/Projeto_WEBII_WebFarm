@@ -77,7 +77,7 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
 
   return (
     <aside className="skeuo-sidebar min-h-screen text-wf-parchment-light flex flex-col justify-between sticky top-0 h-screen z-30 select-none">
-      <div className="flex flex-col flex-1 overflow-y-auto px-4 pt-4 pb-3 gap-4">
+      <div className="flex flex-col flex-1 overflow-y-auto skeuo-scrollbar px-4 pt-4 pb-3 gap-4">
         {/* Cabeçalho WebFarm 2.0 em moldura de madeira polida */}
         <div className="skeuo-wood rounded-xl p-2.5 flex items-center gap-3 shrink-0">
           <div className="w-10 h-10 rounded-lg bg-wf-deep-forest border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
@@ -96,7 +96,7 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
                 2.0
               </span>
             </div>
-            <span className="text-[9.5px] font-bold uppercase tracking-[0.05em] text-[#E4DCC6] mt-1 whitespace-nowrap">
+            <span className="text-[9.5px] font-bold uppercase tracking-[0.05em] text-wf-inset-cream mt-1 whitespace-nowrap">
               AGRO &amp; SERVICES
             </span>
           </div>
@@ -110,7 +110,7 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
           <button
             type="button"
             onClick={() => setIsFarmProfileOpen(true)}
-            className="skeuo-sidebar-panel w-full flex items-center justify-between p-2.5 text-left group cursor-pointer hover:border-[#66B04E]/60 transition-colors"
+            className="skeuo-sidebar-panel w-full flex items-center justify-between p-2.5 text-left group cursor-pointer hover:border-wf-fresh-leaf/60 transition-colors"
             title="Ver e Gerenciar Perfil da Fazenda"
           >
             <div className="flex items-center gap-2.5 min-w-0">
@@ -195,7 +195,7 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
               <p className="font-wf-heading text-[12px] font-bold text-wf-parchment-light leading-tight truncate">
                 {userName}
               </p>
-              <span className="text-[10px] text-[#E4DCC6] leading-tight block truncate">
+              <span className="text-[10px] text-wf-inset-cream leading-tight block truncate">
                 {userRole}
               </span>
             </div>
