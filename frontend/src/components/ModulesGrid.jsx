@@ -215,9 +215,9 @@ export default function ModulesGrid({ onNavigateModule }) {
         ? `${alertas[0].descricao} ${alertas.length > 1 ? `E mais ${alertas.length - 1} pendência(s) registrada(s).` : ''}`
         : 'Todas as operações agropecuárias, manutenções e balanços financeiros estão operando normalmente.',
       footerInfo: alertas.length > 0
-        ? `${alertas.length} ${alertas.length === 1 ? 'pendência detectada' : 'pendências detectadas'}`
+        ? `${alertas.length} ${alertas.length === 1 ? 'pendência' : 'pendências'}`
         : 'Nenhuma pendência crítica',
-      actionText: alertas.length > 0 ? 'Revisar pendências' : 'Abrir central',
+      actionText: alertas.length > 0 ? 'Revisar' : 'Abrir central',
       icon: AlertCircle
     }
   ];
@@ -309,13 +309,13 @@ export default function ModulesGrid({ onNavigateModule }) {
                   <div className="skeuo-groove-divider" />
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`text-xs font-bold ${
+                      className={`text-xs font-bold whitespace-nowrap ${
                         temAlertasCriticos ? 'text-[#7A1E1E]' : 'text-wf-emerald-gel-dark'
                       }`}
                     >
                       {item.footerInfo}
                     </span>
-                    <span className="text-xs font-bold text-wf-emerald-gel-dark group-hover:translate-x-1 transition-transform duration-150 inline-flex items-center gap-1">
+                    <span className="text-xs font-bold text-wf-emerald-gel-dark group-hover:translate-x-1 transition-transform duration-150 inline-flex items-center gap-1 whitespace-nowrap shrink-0">
                       <span>{item.actionText}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>

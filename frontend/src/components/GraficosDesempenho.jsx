@@ -245,8 +245,8 @@ export default function GraficosDesempenho({ onNavigate }) {
 
   return (
     <div className="skeuo-card p-5 sm:p-6 overflow-hidden">
-      <div className="pb-4 border-b border-wf-border-stitch/80 flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
-        <div>
+      <div className="pb-4 border-b border-wf-border-stitch/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span className="led-online" />
             <span className="text-[10px] font-bold text-wf-emerald-gel uppercase tracking-[0.06em]">
@@ -261,19 +261,19 @@ export default function GraficosDesempenho({ onNavigate }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 self-start md:self-auto flex-wrap">
+        <div className="flex items-center justify-end gap-2 self-start lg:self-auto flex-wrap lg:flex-nowrap shrink-0">
           <button
             type="button"
             onClick={carregarDados}
             disabled={loading}
-            className="btn-metallic px-3 h-8 text-[11px]"
+            className="btn-metallic px-3 h-8 text-[11px] shrink-0"
             title="Atualizar dados dos gráficos"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-wf-emerald-gel' : 'text-wf-text-secondary'}`} />
             <span>Atualizar</span>
           </button>
 
-          <div className="skeuo-segmented flex-wrap">
+          <div className="skeuo-segmented overflow-x-auto max-w-full">
             <button
               type="button"
               onClick={() => {
@@ -328,14 +328,16 @@ export default function GraficosDesempenho({ onNavigate }) {
       <div className="pt-5 relative z-10">
         {activeTab === 'peso' && (
           <div className="space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-wf-text-secondary">Filtrar por Raça:</span>
-                <div className="skeuo-segmented flex-wrap">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <span className="text-[11px] font-bold text-wf-text-secondary whitespace-nowrap shrink-0">
+                  Filtrar por Raça:
+                </span>
+                <div className="skeuo-segmented overflow-x-auto max-w-full">
                   <button
                     type="button"
                     onClick={() => setSelectedRaca('todas')}
-                    className={`capitalize ${
+                    className={`capitalize !px-2 !py-1 !text-[10.5px] ${
                       selectedRaca === 'todas'
                         ? 'skeuo-segmented-item--active'
                         : 'skeuo-segmented-item'
@@ -349,7 +351,7 @@ export default function GraficosDesempenho({ onNavigate }) {
                       key={r}
                       type="button"
                       onClick={() => setSelectedRaca(r)}
-                      className={`capitalize ${
+                      className={`capitalize !px-2 !py-1 !text-[10.5px] ${
                         selectedRaca.toLowerCase() === r.toLowerCase()
                           ? 'skeuo-segmented-item--active'
                           : 'skeuo-segmented-item'

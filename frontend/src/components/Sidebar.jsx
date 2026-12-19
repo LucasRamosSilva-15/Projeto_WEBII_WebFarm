@@ -96,8 +96,8 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
                 2.0
               </span>
             </div>
-            <span className="text-[9.5px] font-bold uppercase tracking-[0.05em] text-[#E4DCC6] mt-1 truncate">
-              Agro &amp; Services
+            <span className="text-[9.5px] font-bold uppercase tracking-[0.05em] text-[#E4DCC6] mt-1 whitespace-nowrap">
+              AGRO &amp; SERVICES
             </span>
           </div>
         </div>
