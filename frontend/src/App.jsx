@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { MotionConfig } from 'motion/react';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Registre from './pages/Registre';
@@ -130,92 +130,82 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentRoute}
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
-        >
-          {currentRoute === 'dashboard' && currentUser && (
-            <Dashboard
-              onNavigate={(target) => navigateTo(target)}
-              onLogout={handleLogout}
-              user={currentUser}
-            />
-          )}
+      {currentRoute === 'dashboard' && currentUser && (
+        <Dashboard
+          onNavigate={(target) => navigateTo(target)}
+          onLogout={handleLogout}
+          user={currentUser}
+        />
+      )}
 
-          {currentRoute === 'animais' && currentUser && (
-            <Animais
-              onNavigate={(target) => navigateTo(target)}
-              onLogout={handleLogout}
-              user={currentUser}
-            />
-          )}
+      {currentRoute === 'animais' && currentUser && (
+        <Animais
+          onNavigate={(target) => navigateTo(target)}
+          onLogout={handleLogout}
+          user={currentUser}
+        />
+      )}
 
-          {currentRoute === 'maquinas' && currentUser && (
-            <Maquinas
-              onNavigate={(target) => navigateTo(target)}
-              onLogout={handleLogout}
-              user={currentUser}
-            />
-          )}
+      {currentRoute === 'maquinas' && currentUser && (
+        <Maquinas
+          onNavigate={(target) => navigateTo(target)}
+          onLogout={handleLogout}
+          user={currentUser}
+        />
+      )}
 
-          {currentRoute === 'equipe' && currentUser && (
-            <Funcionarios
-              onNavigate={(target) => navigateTo(target)}
-              onLogout={handleLogout}
-              user={currentUser}
-            />
-          )}
+      {currentRoute === 'equipe' && currentUser && (
+        <Funcionarios
+          onNavigate={(target) => navigateTo(target)}
+          onLogout={handleLogout}
+          user={currentUser}
+        />
+      )}
 
-          {currentRoute === 'financeiro' && currentUser && (
-            <Financeiro
-              onNavigate={(target) => navigateTo(target)}
-              onLogout={handleLogout}
-              user={currentUser}
-            />
-          )}
+      {currentRoute === 'financeiro' && currentUser && (
+        <Financeiro
+          onNavigate={(target) => navigateTo(target)}
+          onLogout={handleLogout}
+          user={currentUser}
+        />
+      )}
 
-          {currentRoute === 'safra' && currentUser && (
-            <Safra
-              onNavigate={(target) => navigateTo(target)}
-              onLogout={handleLogout}
-              user={currentUser}
-            />
-          )}
+      {currentRoute === 'safra' && currentUser && (
+        <Safra
+          onNavigate={(target) => navigateTo(target)}
+          onLogout={handleLogout}
+          user={currentUser}
+        />
+      )}
 
-          {currentRoute === 'relatorios' && currentUser && (
-            <Relatorios
-              onNavigate={(target) => navigateTo(target)}
-              onLogout={handleLogout}
-              user={currentUser}
-            />
-          )}
+      {currentRoute === 'relatorios' && currentUser && (
+        <Relatorios
+          onNavigate={(target) => navigateTo(target)}
+          onLogout={handleLogout}
+          user={currentUser}
+        />
+      )}
 
-          {currentRoute === 'login' && (
-            <Login
-              onLogin={handleLogin}
-              onNavigateRegister={() => navigateTo('registro')}
-            />
-          )}
+      {currentRoute === 'login' && (
+        <Login
+          onLogin={handleLogin}
+          onNavigateRegister={() => navigateTo('registro')}
+        />
+      )}
 
-          {currentRoute === 'registro' && (
-            <Registre
-              onNavigateLogin={() => navigateTo('login')}
-              onRegisterSuccess={handleLogin}
-            />
-          )}
+      {currentRoute === 'registro' && (
+        <Registre
+          onNavigateLogin={() => navigateTo('login')}
+          onRegisterSuccess={handleLogin}
+        />
+      )}
 
-          {(currentRoute === '404' || !['dashboard', 'animais', 'maquinas', 'equipe', 'financeiro', 'safra', 'relatorios', 'login', 'registro'].includes(currentRoute)) && (
-            <NotFound
-              onNavigate={(target) => navigateTo(target)}
-              user={currentUser}
-            />
-          )}
-        </motion.div>
-      </AnimatePresence>
+      {(currentRoute === '404' || !['dashboard', 'animais', 'maquinas', 'equipe', 'financeiro', 'safra', 'relatorios', 'login', 'registro'].includes(currentRoute)) && (
+        <NotFound
+          onNavigate={(target) => navigateTo(target)}
+          user={currentUser}
+        />
+      )}
 
       <ToastContainer />
     </MotionConfig>

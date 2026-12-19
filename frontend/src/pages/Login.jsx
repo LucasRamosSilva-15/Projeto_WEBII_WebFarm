@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   Layers,
   TrendingUp,
@@ -112,12 +111,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-10 py-5 flex flex-col min-h-screen justify-between gap-6">
         {/* 1. Barra Superior */}
         <header className="flex flex-wrap items-center justify-between gap-4 shrink-0">
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
-            className="skeuo-wood rounded-xl px-3 py-2 inline-flex items-center gap-3"
-          >
+          <div className="skeuo-wood rounded-xl px-3 py-2 inline-flex items-center gap-3">
             <div className="skeuo-wood w-10 h-10 rounded-lg p-1 flex items-center justify-center shrink-0">
               <img
                 src="/images/logo_webFarm_1.svg"
@@ -136,31 +130,22 @@ export default function Login({ onLogin, onNavigateRegister }) {
                 Agro &amp; Services Management
               </span>
             </div>
-          </motion.div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.32, delay: 0.05, ease: [0.2, 0, 0, 1] }}
-              className="hidden sm:inline-flex skeuo-forest-pill cursor-default"
-            >
+            <div className="hidden sm:inline-flex skeuo-forest-pill cursor-default">
               <Lock className="w-3.5 h-3.5 text-[#B9D8B3] shrink-0" />
               <span>Ambiente Seguro &amp; Criptografado</span>
-            </motion.div>
+            </div>
 
-            <motion.button
+            <button
               type="button"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.32, delay: 0.1, ease: [0.2, 0, 0, 1] }}
-              whileTap={{ y: 1 }}
               onClick={() => setIsEspecialistaOpen(true)}
               className="skeuo-forest-pill cursor-pointer"
             >
               <Headphones className="w-3.5 h-3.5 text-[#B9D8B3] shrink-0" />
               <span>Ajuda &amp; Suporte</span>
-            </motion.button>
+            </button>
           </div>
         </header>
 
@@ -169,23 +154,13 @@ export default function Login({ onLogin, onNavigateRegister }) {
           {/* Coluna Esquerda: Apresentação e 3 Pilares */}
           <section className="lg:col-span-7 flex flex-col gap-5 lg:pr-4">
             <div>
-              <motion.span
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.32, delay: 0.04 }}
-                className="skeuo-eyebrow-ribbon"
-              >
+              <span className="skeuo-eyebrow-ribbon">
                 <Sprout className="w-3.5 h-3.5 text-[#7EC85E] shrink-0" />
                 <span>A nova era da gestão agropecuária</span>
-              </motion.span>
+              </span>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38, delay: 0.09 }}
-              className="flex flex-col gap-3"
-            >
+            <div className="flex flex-col gap-3">
               <h1 className="font-wf-heading text-3xl sm:text-[40px] font-bold leading-[1.12] tracking-tight hero-title-shadow">
                 <span className="block text-wf-parchment-light">
                   Gerenciamento inteligente
@@ -197,7 +172,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
               <p className="text-[13px] leading-[1.5] text-[#D2E2CE] max-w-[590px] text-emboss-dark">
                 Centralize operações pecuárias, planejamento de safra, maquinários e fluxo financeiro em uma única plataforma desenhada para a máxima rentabilidade do produtor.
               </p>
-            </motion.div>
+            </div>
 
             <div className="flex flex-col gap-2.5 mt-1">
               <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-[#9DC598] text-emboss-dark">
@@ -205,12 +180,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
               </span>
 
               <div className="grid grid-cols-1 gap-2.5">
-                <motion.article
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.32, delay: 0.13 }}
-                  className="skeuo-pillar-card"
-                >
+                <article className="skeuo-pillar-card">
                   <div className="skeuo-pillar-icon" aria-hidden="true">
                     <Layers className="w-5 h-5" />
                   </div>
@@ -222,14 +192,9 @@ export default function Login({ onLogin, onNavigateRegister }) {
                       Rastreabilidade de rebanho, pesagens periódicas, taxa de lotação e produtividade por lote.
                     </p>
                   </div>
-                </motion.article>
+                </article>
 
-                <motion.article
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.32, delay: 0.19 }}
-                  className="skeuo-pillar-card"
-                >
+                <article className="skeuo-pillar-card">
                   <div className="skeuo-pillar-icon" aria-hidden="true">
                     <TrendingUp className="w-5 h-5" />
                   </div>
@@ -241,14 +206,9 @@ export default function Login({ onLogin, onNavigateRegister }) {
                       DRE agrícola, centros de custos, contas a pagar/receber e fluxo de caixa simplificado.
                     </p>
                   </div>
-                </motion.article>
+                </article>
 
-                <motion.article
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.32, delay: 0.25 }}
-                  className="skeuo-pillar-card"
-                >
+                <article className="skeuo-pillar-card">
                   <div className="skeuo-pillar-icon" aria-hidden="true">
                     <Users className="w-5 h-5" />
                   </div>
@@ -260,7 +220,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
                       Controle de horímetro, manutenções preventivas, ordens de serviço e jornada de operadores.
                     </p>
                   </div>
-                </motion.article>
+                </article>
               </div>
             </div>
 
@@ -284,12 +244,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
 
           {/* Coluna Direita: Card de Login em Pergaminho Costurado */}
           <section className="lg:col-span-5 w-full flex justify-center lg:justify-end pt-3 lg:pt-0">
-            <motion.article
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ type: 'spring', stiffness: 280, damping: 26, delay: 0.1 }}
-              className="skeuo-card skeuo-card--login w-full max-w-[468px] p-7 sm:p-8 relative"
-            >
+            <article className="skeuo-card skeuo-card--login w-full max-w-[468px] p-7 sm:p-8 relative">
               {/* Folhas orgânicas desacopladas ancoradas nos cantos do card */}
               <img
                 src="/assets/skeuo/leaf-corner-sprig-a.svg"
@@ -320,20 +275,12 @@ export default function Login({ onLogin, onNavigateRegister }) {
                   </div>
                 </header>
 
-                <AnimatePresence>
-                  {errorMessage && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -8, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                      transition={{ duration: 0.18 }}
-                      className="skeuo-slot skeuo-slot--danger p-3 text-wf-danger text-xs flex items-start gap-2.5"
-                    >
-                      <AlertCircle className="w-4 h-4 text-wf-danger shrink-0 mt-0.5" />
-                      <span className="leading-relaxed">{errorMessage}</span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {errorMessage && (
+                  <div className="skeuo-slot skeuo-slot--danger p-3 text-wf-danger text-xs flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-wf-danger shrink-0 mt-0.5" />
+                    <span className="leading-relaxed">{errorMessage}</span>
+                  </div>
+                )}
 
                 <form className="flex flex-col gap-3.5" onSubmit={handleSubmit}>
                   <label className="flex flex-col gap-1.5" htmlFor="identifier">
@@ -481,7 +428,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
                   </div>
                 </footer>
               </div>
-            </motion.article>
+            </article>
           </section>
         </main>
 

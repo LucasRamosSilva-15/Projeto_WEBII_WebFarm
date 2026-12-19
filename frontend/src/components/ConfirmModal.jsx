@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { motion } from 'motion/react';
 import { AlertTriangle, Trash2, X } from 'lucide-react';
 
 export default function ConfirmModal({
@@ -28,13 +27,10 @@ export default function ConfirmModal({
   if (!isOpen) return null;
 
   return (
-    <motion.div
+    <div
       role="dialog"
       aria-modal="true"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.16 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
     >
       <div
         onClick={onClose}
@@ -42,12 +38,7 @@ export default function ConfirmModal({
         aria-hidden="true"
       />
 
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-        className="relative skeuo-card skeuo-card--popover max-w-md w-full flex flex-col overflow-hidden z-10"
-      >
+      <div className="relative skeuo-card skeuo-card--popover max-w-md w-full flex flex-col overflow-hidden z-10 animate-modal-in">
         <div className="skeuo-popover-header px-5 py-4 flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <div
@@ -109,7 +100,7 @@ export default function ConfirmModal({
             {confirmText}
           </button>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   Bell,
   Check,
@@ -233,27 +232,14 @@ export default function NotificationCenter({ onNavigate, user }) {
         <Bell className="w-4 h-4 bell-icon text-wf-text-primary transition-colors" />
 
         {unreadCount > 0 && (
-          <motion.span
-            initial={{ scale: 0 }}
-            animate={{ scale: [1, 1.12, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 0.8 }}
-            className="skeuo-notif-count absolute -top-1.5 -right-1.5"
-          >
+          <span className="skeuo-notif-count absolute -top-1.5 -right-1.5">
             {unreadCount > 9 ? '9+' : unreadCount}
-          </motion.span>
+          </span>
         )}
       </button>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-            style={{ transformOrigin: 'top right' }}
-            className="absolute right-0 top-full mt-2 z-50 w-[340px] sm:w-[380px]"
-          >
+      {isOpen && (
+        <div className="absolute right-0 top-full mt-2 z-50 w-[340px] sm:w-[380px]">
             <div className="skeuo-card skeuo-card--popover overflow-hidden flex flex-col max-h-[480px]">
               <div className="skeuo-popover-header px-4 py-3.5 flex items-center justify-between gap-2 relative z-10 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
@@ -350,11 +336,8 @@ export default function NotificationCenter({ onNavigate, user }) {
                     const isLast = idx === listaExibida.length - 1;
 
                     return (
-                      <motion.div
+                      <div
                         key={item.id}
-                        initial={{ opacity: 0, x: 8 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.18 }}
                         onClick={() => handleNavegar(item.modulo, item.id)}
                         className={`p-3.5 flex items-start gap-3 transition-colors duration-150 cursor-pointer group ${
                           !isLast ? 'skeuo-table-row-groove' : ''
@@ -427,7 +410,7 @@ export default function NotificationCenter({ onNavigate, user }) {
                             </div>
                           </div>
                         </div>
-                      </motion.div>
+                      </div>
                     );
                   })
                 )}
@@ -454,9 +437,8 @@ export default function NotificationCenter({ onNavigate, user }) {
                 )}
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   );
 }

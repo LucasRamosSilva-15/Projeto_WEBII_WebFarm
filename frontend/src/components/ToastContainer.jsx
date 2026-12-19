@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
 import { CheckCircle2, AlertTriangle, AlertCircle, Info, X } from 'lucide-react';
 
 export default function ToastContainer() {
@@ -75,12 +74,8 @@ export default function ToastContainer() {
         const displayTitle = toast.title || config.defaultTitle;
 
         return (
-          <motion.div
+          <div
             key={toast.id}
-            layout
-            initial={{ opacity: 0, y: 18, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
             data-testid="toast-item"
             className="pointer-events-auto skeuo-toast p-3.5 flex items-start gap-3"
           >
@@ -105,7 +100,7 @@ export default function ToastContainer() {
             >
               <X className="w-3.5 h-3.5 text-wf-text-primary" />
             </button>
-          </motion.div>
+          </div>
         );
       })}
     </div>
