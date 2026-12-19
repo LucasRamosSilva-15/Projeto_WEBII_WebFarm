@@ -21,7 +21,7 @@ import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ConfirmModal from '../components/ConfirmModal';
-import { ModalMotion, PopoverMotion } from '../components/MotionPrimitives';
+import { ModalMotion, PopoverMotion, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
 import { api } from '../services/api';
 import { exportToCSV } from '../services/exportService';
 import { showToast } from '../utils/toast';
@@ -222,8 +222,8 @@ export default function Maquinas({ onNavigate, onLogout, user }) {
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <Navbar searchTerm={searchTerm} onSearchChange={setSearchTerm} user={user} onNavigate={onNavigate} />
 
-        <main className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6 pb-24">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <StaggerContainer as="main" className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6 pb-24">
+          <StaggerItem className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <span className="led-online" />
@@ -257,10 +257,11 @@ export default function Maquinas({ onNavigate, onLogout, user }) {
                 <span>Nova Máquina</span>
               </button>
             </div>
-          </div>
+          </StaggerItem>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
-            <article className="skeuo-card skeuo-card--interactive skeuo-card--highlighted min-h-[144px] p-5 flex flex-col justify-between relative">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+            <StaggerItem className="h-full">
+            <article className="skeuo-card skeuo-card--interactive skeuo-card--highlighted h-full min-h-[144px] p-5 flex flex-col justify-between relative">
               <div className="flex items-start justify-between gap-2 relative z-10">
                 <div className="flex flex-col gap-1 min-w-0">
                   <span className="text-[10px] font-bold text-wf-text-secondary uppercase tracking-[0.06em]">
@@ -278,8 +279,10 @@ export default function Maquinas({ onNavigate, onLogout, user }) {
                 Tratores, colheitadeiras, pulverizadores e utilitários
               </div>
             </article>
+            </StaggerItem>
 
-            <article className="skeuo-card skeuo-card--interactive min-h-[144px] p-5 flex flex-col justify-between relative">
+            <StaggerItem className="h-full">
+            <article className="skeuo-card skeuo-card--interactive h-full min-h-[144px] p-5 flex flex-col justify-between relative">
               <img
                 src="/assets/skeuo/leaf-single-dew.svg"
                 alt=""
@@ -306,8 +309,10 @@ export default function Maquinas({ onNavigate, onLogout, user }) {
                 </span>
               </div>
             </article>
+            </StaggerItem>
 
-            <article className="skeuo-card skeuo-card--interactive min-h-[144px] p-5 flex flex-col justify-between relative">
+            <StaggerItem className="h-full">
+            <article className="skeuo-card skeuo-card--interactive h-full min-h-[144px] p-5 flex flex-col justify-between relative">
               <div className="flex items-start justify-between gap-2 relative z-10">
                 <div className="flex flex-col gap-1 min-w-0">
                   <span className="text-[10px] font-bold text-wf-text-secondary uppercase tracking-[0.06em]">
@@ -328,8 +333,10 @@ export default function Maquinas({ onNavigate, onLogout, user }) {
                 </span>
               </div>
             </article>
-          </div>
+            </StaggerItem>
+          </StaggerContainer>
 
+          <StaggerItem>
           <div className="skeuo-card p-4 sm:p-5 relative">
             <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between relative z-10">
               <div className="skeuo-input-inset w-full lg:w-80">
@@ -383,7 +390,9 @@ export default function Maquinas({ onNavigate, onLogout, user }) {
               </div>
             </div>
           </div>
+          </StaggerItem>
 
+          <StaggerItem>
           <section className="skeuo-card p-5 sm:p-6 flex flex-col gap-4 relative">
             <img
               src="/assets/skeuo/leaf-vine-corner.svg"
@@ -511,7 +520,8 @@ export default function Maquinas({ onNavigate, onLogout, user }) {
               <span className="text-emboss-light">Propriedade: {user?.fazenda || 'Minha Propriedade'}</span>
             </div>
           </section>
-        </main>
+          </StaggerItem>
+        </StaggerContainer>
 
         <Footer user={user} />
       </div>

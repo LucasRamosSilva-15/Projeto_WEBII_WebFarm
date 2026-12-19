@@ -29,7 +29,7 @@ import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ConfirmModal from '../components/ConfirmModal';
-import { ModalMotion, PopoverMotion, TabContentMotion } from '../components/MotionPrimitives';
+import { ModalMotion, PopoverMotion, TabContentMotion, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
 import GraficosDesempenho from '../components/GraficosDesempenho';
 import { api } from '../services/api';
 import { exportToCSV, exportToJSON, exportToPrintableReport } from '../services/exportService';
@@ -504,8 +504,8 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <Navbar searchTerm={searchTerm} onSearchChange={setSearchTerm} user={user} onNavigate={onNavigate} />
 
-        <main className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-7 pb-24">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <StaggerContainer as="main" className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-7 pb-24">
+          <StaggerItem className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <span className="led-online" />
@@ -551,10 +551,11 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                 <span>Gerar Relatório</span>
               </button>
             </div>
-          </div>
+          </StaggerItem>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
-            <article className="skeuo-card skeuo-card--interactive skeuo-card--highlighted min-h-[144px] p-5 flex flex-col justify-between relative">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+            <StaggerItem className="h-full">
+            <article className="skeuo-card skeuo-card--interactive skeuo-card--highlighted h-full min-h-[144px] p-5 flex flex-col justify-between relative">
               <div className="flex items-start justify-between gap-2 relative z-10">
                 <div className="flex flex-col gap-1 min-w-0">
                   <span className="text-[10px] font-bold text-wf-text-secondary uppercase tracking-[0.06em]">
@@ -572,8 +573,10 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                 Disponíveis para exportação imediata em PDF e CSV
               </div>
             </article>
+            </StaggerItem>
 
-            <article className="skeuo-card skeuo-card--interactive min-h-[144px] p-5 flex flex-col justify-between relative">
+            <StaggerItem className="h-full">
+            <article className="skeuo-card skeuo-card--interactive h-full min-h-[144px] p-5 flex flex-col justify-between relative">
               <img
                 src="/assets/skeuo/leaf-single-dew.svg"
                 alt=""
@@ -600,8 +603,10 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                 </span>
               </div>
             </article>
+            </StaggerItem>
 
-            <article className="skeuo-card skeuo-card--interactive min-h-[144px] p-5 flex flex-col justify-between relative">
+            <StaggerItem className="h-full">
+            <article className="skeuo-card skeuo-card--interactive h-full min-h-[144px] p-5 flex flex-col justify-between relative">
               <div className="flex items-start justify-between gap-2 relative z-10">
                 <div className="flex flex-col gap-1 min-w-0">
                   <span className="text-[10px] font-bold text-wf-text-secondary uppercase tracking-[0.06em]">
@@ -619,11 +624,14 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                 Padrões GTA, CAR e conformidade operacional
               </div>
             </article>
-          </div>
+            </StaggerItem>
+          </StaggerContainer>
 
-          <GraficosDesempenho onNavigate={onNavigate} />
+          <StaggerItem>
+            <GraficosDesempenho onNavigate={onNavigate} />
+          </StaggerItem>
 
-          <section className="space-y-4">
+          <StaggerItem as="section" className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-wf-heading text-lg font-bold text-wf-text-primary text-emboss-light">
@@ -635,15 +643,15 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+            <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
               {modelosRelatorios.map((rel) => {
                 const Icon = rel.icon;
                 const isHighlighted = rel.id === 1;
 
                 return (
+                  <StaggerItem key={rel.id} className="h-full">
                   <div
-                    key={rel.id}
-                    className={`skeuo-card skeuo-card--interactive p-6 flex flex-col justify-between group relative ${
+                    className={`skeuo-card skeuo-card--interactive h-full p-6 flex flex-col justify-between group relative ${
                       isHighlighted ? 'skeuo-card--highlighted' : ''
                     }`}
                   >
@@ -693,12 +701,13 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                       </div>
                     </div>
                   </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
-          </section>
+            </StaggerContainer>
+          </StaggerItem>
 
-          <section className="space-y-4">
+          <StaggerItem as="section" className="space-y-4">
             <div className="flex flex-col gap-3">
               <div>
                 <h3 className="font-wf-heading text-lg font-bold text-wf-text-primary text-emboss-light">
@@ -961,8 +970,8 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
               </div>
             )}
             </TabContentMotion>
-          </section>
-        </main>
+          </StaggerItem>
+        </StaggerContainer>
 
         <Footer user={user} />
       </div>

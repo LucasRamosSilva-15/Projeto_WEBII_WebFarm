@@ -5,7 +5,11 @@ import {
   modalVariants,
   popoverDownVariants,
   popoverUpVariants,
-  tabPanelVariants
+  tabPanelVariants,
+  pageRevealVariants,
+  staggerContainerVariants,
+  staggerItemVariants,
+  EASE_TACTILE
 } from '../lib/motion';
 
 /**
@@ -122,5 +126,71 @@ export function TabContentMotion({
         {children}
       </motion.div>
     </AnimatePresence>
+  );
+}
+
+const MOTION_TAGS = {
+  div: motion.div,
+  main: motion.main,
+  section: motion.section
+};
+
+/**
+ * Entrada tátil de seção/bloco sem whileInView (anima imediatamente ao montar).
+ */
+export function SectionReveal({
+  as = 'div',
+  delay = 0,
+  className = '',
+  children
+}) {
+  const Component = MOTION_TAGS[as] || motion.div;
+  return (
+    <Component
+      variants={pageRevealVariants}
+      initial="hidden"
+      animate="visible"
+      transition={{ duration: 0.26, delay, ease: EASE_TACTILE }}
+      className={className}
+    >
+      {children}
+    </Component>
+  );
+}
+
+/**
+ * Container coordenador para entrada escalonada de blocos filhos.
+ */
+export function StaggerContainer({
+  as = 'div',
+  className = '',
+  children
+}) {
+  const Component = MOTION_TAGS[as] || motion.div;
+  return (
+    <Component
+      variants={staggerContainerVariants}
+      initial="hidden"
+      animate="visible"
+      className={className}
+    >
+      {children}
+    </Component>
+  );
+}
+
+/**
+ * Item individual dentro de StaggerContainer (use sempre por fora de .skeuo-card--interactive).
+ */
+export function StaggerItem({
+  as = 'div',
+  className = '',
+  children
+}) {
+  const Component = MOTION_TAGS[as] || motion.div;
+  return (
+    <Component variants={staggerItemVariants} className={className}>
+      {children}
+    </Component>
   );
 }

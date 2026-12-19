@@ -14,7 +14,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { api } from '../services/api';
-import { ModalMotion } from './MotionPrimitives';
+import { ModalMotion, StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 export default function ModulesGrid({ onNavigateModule }) {
   const [metricas, setMetricas] = useState({
@@ -249,7 +249,7 @@ export default function ModulesGrid({ onNavigateModule }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {modules.map((item) => {
           const Icon = item.icon;
 
@@ -259,11 +259,11 @@ export default function ModulesGrid({ onNavigateModule }) {
               : 'skeuo-card--highlighted';
 
             return (
-              <div
-                key={item.id}
-                onClick={handleClickAlerta}
-                className={`skeuo-card skeuo-card--interactive ${cardVariant} p-6 flex flex-col justify-between group cursor-pointer`}
-              >
+              <StaggerItem key={item.id} className="h-full">
+                <div
+                  onClick={handleClickAlerta}
+                  className={`skeuo-card skeuo-card--interactive ${cardVariant} h-full p-6 flex flex-col justify-between group cursor-pointer`}
+                >
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-4">
                     <span
@@ -322,16 +322,17 @@ export default function ModulesGrid({ onNavigateModule }) {
                     </span>
                   </div>
                 </div>
-              </div>
+                </div>
+              </StaggerItem>
             );
           }
 
           return (
-            <div
-              key={item.id}
-              onClick={() => onNavigateModule && onNavigateModule(item.id)}
-              className="skeuo-card skeuo-card--interactive p-6 flex flex-col justify-between group cursor-pointer"
-            >
+            <StaggerItem key={item.id} className="h-full">
+              <div
+                onClick={() => onNavigateModule && onNavigateModule(item.id)}
+                className="skeuo-card skeuo-card--interactive h-full p-6 flex flex-col justify-between group cursor-pointer"
+              >
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-4">
                   <span className="skeuo-badge skeuo-badge--category">
@@ -361,10 +362,11 @@ export default function ModulesGrid({ onNavigateModule }) {
                   </span>
                 </div>
               </div>
-            </div>
+              </div>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerContainer>
 
       <ModalMotion
         isOpen={modalAberto}

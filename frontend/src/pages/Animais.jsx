@@ -17,7 +17,7 @@ import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ConfirmModal from '../components/ConfirmModal';
-import { ModalMotion, PopoverMotion } from '../components/MotionPrimitives';
+import { ModalMotion, PopoverMotion, StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
 import { api } from '../services/api';
 import { exportToCSV } from '../services/exportService';
 import { showToast } from '../utils/toast';
@@ -177,8 +177,8 @@ export default function Animais({ onNavigate, onLogout, user }) {
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <Navbar searchTerm={searchTerm} onSearchChange={setSearchTerm} user={user} onNavigate={onNavigate} />
 
-        <main className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6 pb-24">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <StaggerContainer as="main" className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6 pb-24">
+          <StaggerItem className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <span className="led-online" />
@@ -202,8 +202,9 @@ export default function Animais({ onNavigate, onLogout, user }) {
               <Plus className="w-4 h-4 shrink-0" />
               <span>Adicionar Animal</span>
             </button>
-          </div>
+          </StaggerItem>
 
+          <StaggerItem>
           <div className="skeuo-card p-4 sm:p-5 relative">
             <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between relative z-10">
               <div className="skeuo-input-inset w-full lg:w-72">
@@ -262,7 +263,9 @@ export default function Animais({ onNavigate, onLogout, user }) {
               </div>
             </div>
           </div>
+          </StaggerItem>
 
+          <StaggerItem>
           <section className="skeuo-card p-5 sm:p-6 flex flex-col gap-4 relative">
             <img
               src="/assets/skeuo/leaf-vine-corner.svg"
@@ -374,7 +377,8 @@ export default function Animais({ onNavigate, onLogout, user }) {
               <span className="text-emboss-light">Propriedade: {user?.fazenda || 'Minha Propriedade'}</span>
             </div>
           </section>
-        </main>
+          </StaggerItem>
+        </StaggerContainer>
 
         <Footer user={user} />
       </div>

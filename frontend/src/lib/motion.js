@@ -136,6 +136,34 @@ export const authRevealVariants = {
   })
 };
 
+export const pageRevealVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.26, ease: EASE_TACTILE }
+  }
+};
+
+export const staggerContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.045,
+      delayChildren: 0.03
+    }
+  }
+};
+
+export const staggerItemVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.24, ease: EASE_TACTILE }
+  }
+};
+
 export const microAlertVariants = {
   hidden: { opacity: 0, y: -6 },
   visible: {

@@ -7,6 +7,7 @@ import ModulesGrid from '../components/ModulesGrid';
 import RecentActivityTable from '../components/RecentActivityTable';
 import GraficosDesempenho from '../components/GraficosDesempenho';
 import Footer from '../components/Footer';
+import { StaggerContainer, StaggerItem } from '../components/MotionPrimitives';
 
 export default function Dashboard({ onNavigate, onLogout, user }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -34,8 +35,8 @@ export default function Dashboard({ onNavigate, onLogout, user }) {
           onNavigate={onNavigate}
         />
 
-        <main className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <StaggerContainer as="main" className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6">
+          <StaggerItem className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div className="flex flex-col gap-1">
               <span className="text-[10px] font-bold text-wf-emerald-gel uppercase tracking-[0.06em] text-emboss-light">
                 Visão Consolidada
@@ -65,16 +66,22 @@ export default function Dashboard({ onNavigate, onLogout, user }) {
                 <span>Novo Registro</span>
               </button>
             </div>
-          </div>
+          </StaggerItem>
 
           <MetricsGrid />
 
-          <RecentActivityTable />
+          <StaggerItem>
+            <RecentActivityTable />
+          </StaggerItem>
 
-          <GraficosDesempenho onNavigate={onNavigate} />
+          <StaggerItem>
+            <GraficosDesempenho onNavigate={onNavigate} />
+          </StaggerItem>
 
-          <ModulesGrid onNavigateModule={handleSelectModule} />
-        </main>
+          <StaggerItem>
+            <ModulesGrid onNavigateModule={handleSelectModule} />
+          </StaggerItem>
+        </StaggerContainer>
 
         <Footer user={user} />
       </div>

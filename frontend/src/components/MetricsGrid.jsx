@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Layers, Tractor, DollarSign, Users } from 'lucide-react';
 import { api } from '../services/api';
+import { StaggerContainer, StaggerItem } from './MotionPrimitives';
 
 export default function MetricsGrid() {
   const [data, setData] = useState({
@@ -82,15 +83,13 @@ export default function MetricsGrid() {
   ];
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+    <StaggerContainer as="section" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
       {metrics.map((m) => {
         const Icon = m.icon;
 
         return (
-          <article
-            key={m.id}
-            className="skeuo-card skeuo-card--interactive min-h-[144px] p-5 flex flex-col justify-between relative"
-          >
+          <StaggerItem key={m.id} className="h-full">
+            <article className="skeuo-card skeuo-card--interactive h-full min-h-[144px] p-5 flex flex-col justify-between relative">
             {m.leafSrc && (
               <img
                 src={m.leafSrc}
@@ -158,9 +157,10 @@ export default function MetricsGrid() {
                 {m.subtext}
               </span>
             </div>
-          </article>
+            </article>
+          </StaggerItem>
         );
       })}
-    </section>
+    </StaggerContainer>
   );
 }
