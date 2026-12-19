@@ -1,0 +1,714 @@
+/* ============================================================================
+   WEBFARM 2.0 DESIGN SYSTEM — CLASSES SKEUOMÓRFICAS REUTILIZÁVEIS
+   Skeuomorphism Web 2.0 (Anos 2010) • Top-Down Lighting • Materiais Físicos
+   Requer tokens definidos em ./tokens.css
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Superfície Canvas & Cards em Pergaminho Costurado
+   ---------------------------------------------------------------------------- */
+.skeuo-main-canvas {
+  background-color: var(--wf-parchment);
+  background-image:
+    radial-gradient(rgba(138, 124, 96, 0.065) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 0),
+    linear-gradient(180deg, #F3EDE0 0%, #EFE8D6 45%, #E9E0CA 100%);
+  background-size: 14px 14px, 22px 22px, 100% 100%;
+  background-position: 0 0, 7px 7px, 0 0;
+  color: var(--wf-text-primary);
+  font-family: var(--wf-font-body);
+}
+
+.skeuo-card {
+  position: relative;
+  background-color: var(--wf-parchment);
+  background-image:
+    radial-gradient(rgba(140, 126, 98, 0.06) 1px, transparent 0),
+    linear-gradient(180deg, #F5EFE1 0%, #EFE8D6 65%, #EAE1CB 100%);
+  background-size: 12px 12px, 100% 100%;
+  border: 1px solid var(--wf-border-stitch);
+  border-radius: var(--wf-radius-card);
+  box-shadow: var(--wf-shadow-parchment);
+}
+
+/* Costura tracejada interna com recuo de 8px (raio interno = 14px - 8px = 6px) */
+.skeuo-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--wf-border-stitch);
+  border-radius: var(--wf-radius-stitch);
+  pointer-events: none;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  z-index: 1;
+}
+
+.skeuo-card--highlighted {
+  border: 1.5px solid var(--wf-emerald-gel);
+  box-shadow:
+    0 6px 16px rgba(30, 68, 36, 0.2),
+    0 0 0 2px rgba(45, 122, 58, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.skeuo-card--highlighted::after {
+  border-color: rgba(45, 122, 58, 0.34);
+}
+
+.skeuo-slot {
+  background-color: var(--wf-parchment-light);
+  background-image: linear-gradient(180deg, #FAF7EE 0%, #F1EAD8 100%);
+  border: 1px solid rgba(184, 173, 150, 0.85);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 2px 5px rgba(30, 42, 31, 0.08);
+}
+
+/* ----------------------------------------------------------------------------
+   2. Botões Primários em Gel Esmeralda (.btn-gel-green)
+   ---------------------------------------------------------------------------- */
+.btn-gel-green {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--wf-radius-control);
+  border: 1px solid #1A4E23;
+  background: linear-gradient(180deg, #338540 0%, var(--wf-emerald-gel) 50%, var(--wf-emerald-gel-dark) 100%);
+  box-shadow:
+    var(--wf-shadow-gel),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  text-shadow: var(--wf-text-emboss-dark);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-gel-green::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  right: 2px;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: 5px 5px 3px 3px;
+  pointer-events: none;
+}
+
+.btn-gel-green:hover:not(:disabled):not(.btn-gel-green--disabled),
+.btn-gel-green--hover {
+  background: linear-gradient(180deg, var(--wf-emerald-gel-light) 0%, #287435 50%, #1D5A28 100%);
+  box-shadow:
+    0 4px 10px rgba(14, 42, 20, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    inset 0 -2px 0 rgba(22, 68, 30, 0.65);
+}
+
+.btn-gel-green:active:not(:disabled):not(.btn-gel-green--disabled),
+.btn-gel-green--active {
+  transform: translateY(1px);
+  background: linear-gradient(180deg, #1E5A28 0%, #246A30 55%, #2B7738 100%);
+  box-shadow:
+    inset 0 3px 6px rgba(10, 32, 14, 0.62),
+    0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-gel-green:active:not(:disabled)::before,
+.btn-gel-green--active::before {
+  opacity: 0.28;
+}
+
+.btn-gel-green:disabled,
+.btn-gel-green--disabled {
+  cursor: not-allowed;
+  border-color: #4D5E50;
+  background: linear-gradient(180deg, #657667 0%, #58695B 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #EEF2EE;
+  text-shadow: 0 -1px 0 rgba(20, 30, 22, 0.35);
+}
+
+.btn-gel-green:disabled::before,
+.btn-gel-green--disabled::before {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Madeira Nogueira Polida & Botões da Sidebar (.skeuo-wood, .skeuo-wood-btn)
+   ---------------------------------------------------------------------------- */
+.skeuo-wood {
+  position: relative;
+  background-color: var(--wf-walnut-wood);
+  background-image:
+    repeating-linear-gradient(
+      2deg,
+      rgba(38, 22, 10, 0.14) 0px,
+      rgba(38, 22, 10, 0.14) 2px,
+      transparent 2px,
+      transparent 7px,
+      rgba(122, 86, 52, 0.16) 7px,
+      rgba(122, 86, 52, 0.16) 10px
+    ),
+    repeating-linear-gradient(
+      -1deg,
+      rgba(255, 225, 190, 0.05) 0px,
+      rgba(255, 225, 190, 0.05) 3px,
+      transparent 3px,
+      transparent 14px
+    ),
+    linear-gradient(180deg, var(--wf-walnut-wood-light) 0%, var(--wf-walnut-wood) 48%, var(--wf-walnut-wood-dark) 100%);
+  border: 1px solid #382313;
+  box-shadow: var(--wf-shadow-wood);
+}
+
+.skeuo-wood-btn {
+  width: 100%;
+  height: 40px;
+  border-radius: var(--wf-radius-control);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #F6ECE0;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+  border: 1px solid #352010;
+  background-color: var(--wf-walnut-wood);
+  background-image:
+    repeating-linear-gradient(
+      1deg,
+      rgba(34, 18, 7, 0.14) 0px,
+      rgba(34, 18, 7, 0.14) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #6E4A2C 0%, var(--wf-walnut-wood) 52%, var(--wf-walnut-wood-dark) 100%);
+  box-shadow:
+    0 2px 5px rgba(10, 20, 12, 0.45),
+    inset 0 1px 0 rgba(255, 230, 198, 0.28),
+    inset 0 -1px 0 rgba(26, 14, 6, 0.6);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.14s ease, color 0.14s ease;
+}
+
+.skeuo-wood-btn:hover:not(.skeuo-wood-btn--active):not([aria-current="page"]),
+.skeuo-wood-btn--hover {
+  border-color: #422915;
+  color: #FFFFFF;
+  background-color: #6F4C2F;
+  background-image:
+    repeating-linear-gradient(
+      1deg,
+      rgba(38, 22, 10, 0.12) 0px,
+      rgba(38, 22, 10, 0.12) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #835B39 0%, #6F4C2F 52%, #573A21 100%);
+  box-shadow:
+    0 3px 7px rgba(10, 20, 12, 0.5),
+    inset 0 1px 0 rgba(255, 238, 212, 0.42),
+    inset 0 -1px 0 rgba(26, 14, 6, 0.55);
+}
+
+.skeuo-wood-btn:active:not(.skeuo-wood-btn--active):not([aria-current="page"]) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px rgba(18, 9, 4, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Estado Ativo da Sidebar: assume acabamento em Gel Esmeralda brilhante */
+.skeuo-wood-btn--active,
+.skeuo-wood-btn[aria-current="page"] {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #1A4E23;
+  background: linear-gradient(180deg, #338540 0%, var(--wf-emerald-gel) 50%, var(--wf-emerald-gel-dark) 100%);
+  box-shadow:
+    var(--wf-shadow-gel),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
+  text-shadow: var(--wf-text-emboss-dark);
+}
+
+.skeuo-wood-btn--active::before,
+.skeuo-wood-btn[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  right: 2px;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: 5px 5px 3px 3px;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+   4. Botões Secundários Metálicos (.btn-metallic)
+   ---------------------------------------------------------------------------- */
+.btn-metallic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--wf-radius-control);
+  border: 1px solid var(--wf-border-control);
+  background: linear-gradient(180deg, #FBF8F0 0%, #F2ECDC 48%, #E6DEC8 54%, #DDD4C0 100%);
+  box-shadow:
+    0 2px 5px rgba(30, 42, 31, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(145, 134, 112, 0.35);
+  color: var(--wf-text-primary);
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  text-shadow: var(--wf-text-emboss-light);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-metallic:hover:not(:disabled):not(.btn-metallic--disabled),
+.btn-metallic--hover {
+  border-color: #A2967D;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F2E6 48%, #ECE5D3 54%, #E3DAC6 100%);
+  box-shadow:
+    0 3px 7px rgba(30, 42, 31, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(145, 134, 112, 0.4);
+}
+
+.btn-metallic:active:not(:disabled):not(.btn-metallic--disabled),
+.btn-metallic--active {
+  transform: translateY(1px);
+  border-color: #9E9279;
+  background: linear-gradient(180deg, #D5CCB6 0%, #DFD7C3 50%, #E7E0CE 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(58, 50, 34, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.btn-metallic:disabled,
+.btn-metallic--disabled {
+  cursor: not-allowed;
+  border-color: #C7BEA9;
+  background: linear-gradient(180deg, #ECE6D8 0%, #E3DCCB 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: #5C655D;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* ----------------------------------------------------------------------------
+   5. Campos Rebaixados (.skeuo-input-inset & .skeuo-keycap)
+   ---------------------------------------------------------------------------- */
+.skeuo-input-inset {
+  height: 38px;
+  border-radius: var(--wf-radius-control);
+  border: 1px solid var(--wf-border-control);
+  background-color: var(--wf-inset-cream);
+  background-image: linear-gradient(180deg, #DDD3BA 0%, #E4DCC6 38%, #EAE3CF 100%);
+  box-shadow: var(--wf-shadow-inset);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--wf-text-primary);
+  font-family: var(--wf-font-body);
+  font-size: 12px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-image 0.14s ease;
+}
+
+.skeuo-input-inset input,
+.skeuo-input-inset textarea,
+.skeuo-input-inset select {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--wf-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  width: 100%;
+}
+
+.skeuo-input-inset input::placeholder,
+.skeuo-input-inset textarea::placeholder {
+  color: var(--wf-text-secondary);
+}
+
+.skeuo-input-inset:focus-within,
+.skeuo-input-inset:focus,
+.skeuo-input-inset--focused {
+  outline: none;
+  border-color: var(--wf-emerald-gel);
+  background-image: linear-gradient(180deg, #E2DAC4 0%, #E9E2CE 40%, #EFE9D8 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(58, 50, 34, 0.22),
+    0 0 0 3px rgba(45, 122, 58, 0.18);
+}
+
+.skeuo-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid #AFA38A;
+  background: linear-gradient(180deg, #FAF7EE 0%, #E8E0CC 100%);
+  box-shadow:
+    0 1px 2px rgba(40, 34, 22, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--wf-text-secondary);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   6. Controles Segmentados (.skeuo-segmented)
+   ---------------------------------------------------------------------------- */
+.skeuo-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid var(--wf-border-control);
+  background-color: var(--wf-inset-cream);
+  background-image: linear-gradient(180deg, #DBD1B7 0%, #E4DCC6 50%, #EAE3CF 100%);
+  box-shadow: var(--wf-shadow-inset);
+}
+
+.skeuo-segmented-item {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--wf-text-secondary);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.skeuo-segmented-item:hover:not(.skeuo-segmented-item--active) {
+  color: var(--wf-text-primary);
+}
+
+.skeuo-segmented-item--active {
+  position: relative;
+  overflow: hidden;
+  padding: 5px 11px;
+  border-radius: 5px;
+  border: 1px solid #1A4E23;
+  background: linear-gradient(180deg, #338540 0%, var(--wf-emerald-gel) 50%, var(--wf-emerald-gel-dark) 100%);
+  box-shadow:
+    0 1px 3px rgba(14, 42, 20, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 11px;
+  color: #FFFFFF;
+  text-shadow: var(--wf-text-emboss-dark);
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------------------
+   7. Badges & LEDs de Status (.skeuo-badge, .led-online, .led-warning)
+   ---------------------------------------------------------------------------- */
+.skeuo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.skeuo-badge--online {
+  border: 1px solid #96BE8C;
+  background: linear-gradient(180deg, #EAF6E5 0%, #D7ECD0 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(24, 52, 26, 0.1);
+  color: var(--wf-deep-forest);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.skeuo-badge--warning {
+  border: 1px solid #D9B06A;
+  background: linear-gradient(180deg, #FDF1D6 0%, #F7DFAC 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(82, 48, 4, 0.1);
+  color: var(--wf-warning-text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.skeuo-badge--category {
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid #BFCAB7;
+  background: linear-gradient(180deg, #F7F3E8 0%, #E8E3D2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(30, 42, 31, 0.08);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #27422B;
+}
+
+.led-online {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+  background: radial-gradient(circle at 35% 30%, #B4F598 0%, var(--wf-fresh-leaf) 50%, #2E6826 100%);
+  box-shadow:
+    0 0 6px rgba(102, 176, 78, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+}
+
+.led-warning {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+  background: radial-gradient(circle at 35% 30%, #FFD584 0%, var(--wf-warning-amber) 55%, #9B5D07 100%);
+  box-shadow:
+    0 0 5px rgba(217, 138, 28, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   8. Checkbox Rebaixado / Gel Esmeralda (.skeuo-checkbox)
+   ---------------------------------------------------------------------------- */
+.skeuo-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--wf-font-body);
+  font-size: 12px;
+  color: var(--wf-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.skeuo-checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--wf-border-control);
+  background-color: var(--wf-inset-cream);
+  background-image: linear-gradient(180deg, #D9CEB4 0%, #E4DCC6 50%, #ECE5D3 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(58, 50, 34, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.skeuo-checkbox-box--checked,
+.skeuo-checkbox input[type="checkbox"]:checked + .skeuo-checkbox-box {
+  border-color: #1A4E23;
+  background: linear-gradient(180deg, #389046 0%, var(--wf-emerald-gel) 55%, var(--wf-emerald-gel-dark) 100%);
+  box-shadow:
+    0 1px 3px rgba(14, 42, 20, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  color: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+   9. Sidebar Verde-Floresta & Topbar (.skeuo-sidebar, .skeuo-forest, .skeuo-topbar)
+   ---------------------------------------------------------------------------- */
+.skeuo-forest {
+  position: relative;
+  background-color: var(--wf-deep-forest);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(102, 176, 78, 0.12) 0%, transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0),
+    linear-gradient(90deg, rgba(10, 24, 13, 0.28) 0%, transparent 14%, transparent 86%, rgba(10, 24, 13, 0.28) 100%),
+    linear-gradient(180deg, var(--wf-deep-forest-top) 0%, var(--wf-deep-forest-mid) 52%, var(--wf-deep-forest-bottom) 100%);
+  background-size: 100% 100%, 10px 10px, 14px 14px, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 5px 5px, 0 0, 0 0;
+}
+
+.skeuo-sidebar {
+  width: var(--wf-sidebar-width);
+  flex-shrink: 0;
+  background-color: var(--wf-deep-forest);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(102, 176, 78, 0.1) 0%, transparent 58%),
+    radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.038) 1px, transparent 0),
+    linear-gradient(90deg, rgba(8, 22, 11, 0.34) 0%, transparent 12%, transparent 88%, rgba(8, 22, 11, 0.34) 100%),
+    linear-gradient(180deg, var(--wf-deep-forest-top) 0%, var(--wf-deep-forest-mid) 50%, var(--wf-deep-forest-bottom) 100%);
+  background-size: 100% 100%, 10px 10px, 14px 14px, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 5px 5px, 0 0, 0 0;
+  border-right: 1px solid #0F2614;
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.08),
+    4px 0 12px rgba(15, 32, 18, 0.22);
+}
+
+.skeuo-sidebar-panel {
+  border-radius: 8px;
+  border: 1px solid rgba(10, 26, 14, 0.7);
+  background: linear-gradient(180deg, rgba(20, 48, 26, 0.78) 0%, rgba(15, 36, 20, 0.88) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 6px rgba(6, 16, 9, 0.28);
+}
+
+.skeuo-topbar {
+  min-height: var(--wf-topbar-height);
+  background: linear-gradient(180deg, #F5EFE1 0%, var(--wf-parchment) 100%);
+  border-bottom: 2px solid var(--wf-walnut-wood);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.72),
+    0 3px 8px rgba(30, 42, 31, 0.12);
+}
+
+/* ----------------------------------------------------------------------------
+   10. Tabela Costurada Unificada (.skeuo-table & .skeuo-table-frame)
+   ---------------------------------------------------------------------------- */
+.skeuo-table-frame {
+  border: 1px solid var(--wf-border-table);
+  border-radius: var(--wf-radius-table);
+  overflow: hidden;
+  background-color: var(--wf-parchment);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.skeuo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--wf-font-body);
+  font-size: 13px;
+  color: var(--wf-text-primary);
+}
+
+.skeuo-table thead tr,
+.skeuo-table-head {
+  background: linear-gradient(180deg, #EBE4D0 0%, #DDD4BC 100%);
+  border-bottom: 1px solid var(--wf-border-control);
+}
+
+.skeuo-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wf-text-secondary);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.skeuo-table tbody tr {
+  background-color: var(--wf-parchment);
+  border-bottom: 1px solid rgba(78, 68, 48, 0.18);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+  transition: background-color 0.12s ease;
+}
+
+.skeuo-table tbody tr:nth-child(even) {
+  background-color: #F4EFE1;
+}
+
+.skeuo-table tbody tr:hover {
+  background-color: var(--wf-parchment-hover);
+}
+
+.skeuo-table tbody tr:last-child {
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.skeuo-table td {
+  padding: 11px 16px;
+  vertical-align: middle;
+}
+
+.skeuo-table-row-groove {
+  border-bottom: 1px solid rgba(78, 68, 48, 0.18);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ----------------------------------------------------------------------------
+   11. Utilitários Físicos Auxiliares (Cápsulas, Divisórias, Relevo & Sombras)
+   ---------------------------------------------------------------------------- */
+.skeuo-icon-capsule {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #B7C9AE;
+  background: linear-gradient(180deg, #EBF5E6 0%, #D6E9CE 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 3px rgba(30, 42, 31, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wf-emerald-gel);
+  flex-shrink: 0;
+}
+
+.skeuo-groove-divider {
+  height: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(78, 68, 48, 0.26) 0%,
+    rgba(78, 68, 48, 0.26) 50%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.65) 100%
+  );
+}
+
+.text-emboss-light {
+  text-shadow: var(--wf-text-emboss-light);
+}
+
+.text-emboss-dark {
+  text-shadow: var(--wf-text-emboss-dark);
+}
+
+.leaf-shadow {
+  filter: drop-shadow(0 3px 7px rgba(20, 38, 18, 0.2));
+}
+
+.emblem-shadow {
+  filter: drop-shadow(0 2px 5px rgba(10, 24, 13, 0.45));
+}

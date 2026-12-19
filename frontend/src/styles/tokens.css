@@ -1,0 +1,129 @@
+/* ============================================================================
+   WEBFARM 2.0 DESIGN SYSTEM — FOUNDATIONS & TAILWIND v4 @theme TOKENS
+   Skeuomorphism Web 2.0 (Anos 2010) • Top-Down Lighting • Materiais Físicos
+   Referência: DESIGN.md & Stitch Project 17957846225764411120
+   ============================================================================ */
+
+:root {
+  /* --------------------------------------------------------------------------
+     1. Cores Primárias & Floresta
+     -------------------------------------------------------------------------- */
+  --wf-emerald-gel: #2D7A3A;
+  --wf-emerald-gel-light: #3E994C;
+  --wf-emerald-gel-dark: #1F5E2B;
+  --wf-deep-forest: #1E4627;
+  --wf-deep-forest-top: #245530;
+  --wf-deep-forest-mid: #1A3E22;
+  --wf-deep-forest-bottom: #14301B;
+
+  /* --------------------------------------------------------------------------
+     2. Superfícies & Materiais Neutros
+     -------------------------------------------------------------------------- */
+  --wf-parchment: #EFE8D6;
+  --wf-parchment-light: #F6F1E4;
+  --wf-parchment-hover: #FAF6EC;
+  --wf-inset-cream: #E4DCC6;
+
+  /* --------------------------------------------------------------------------
+     3. Madeira, Natureza & Status
+     -------------------------------------------------------------------------- */
+  --wf-walnut-wood: #5C3D24;
+  --wf-walnut-wood-light: #724D30;
+  --wf-walnut-wood-dark: #472E1A;
+  --wf-fresh-leaf: #66B04E;
+  --wf-warning-amber: #D98A1C;
+  --wf-warning-text: #7A4905;
+
+  /* --------------------------------------------------------------------------
+     4. Texto & Bordas
+     -------------------------------------------------------------------------- */
+  --wf-text-primary: #1F2D21;
+  --wf-text-secondary: #4E5A4F;
+  --wf-border-stitch: #C9BEA3;
+  --wf-border-control: #B8AD96;
+  --wf-border-table: #C2B69C;
+
+  /* --------------------------------------------------------------------------
+     5. Tipografia
+     -------------------------------------------------------------------------- */
+  --wf-font-heading: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
+  --wf-font-body: Verdana, Geneva, Tahoma, sans-serif;
+  --wf-font-mono: "Courier New", Consolas, monospace;
+
+  /* --------------------------------------------------------------------------
+     6. Sombras & Elevação (Iluminação Top-Down)
+     -------------------------------------------------------------------------- */
+  --wf-shadow-parchment:
+    0 6px 14px rgba(30, 42, 31, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+  --wf-shadow-gel:
+    0 3px 6px rgba(14, 42, 20, 0.35),
+    inset 0 -2px 0 rgba(22, 68, 30, 0.6);
+
+  --wf-shadow-inset:
+    inset 0 2px 5px rgba(58, 50, 34, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+
+  --wf-shadow-wood:
+    0 4px 10px rgba(24, 16, 8, 0.32),
+    inset 0 1px 0 rgba(255, 232, 200, 0.32),
+    inset 0 -2px 0 rgba(32, 18, 8, 0.55);
+
+  --wf-text-emboss-light: 0 1px 0 rgba(255, 255, 255, 0.65);
+  --wf-text-emboss-dark: 0 -1px 0 rgba(0, 0, 0, 0.35);
+
+  /* --------------------------------------------------------------------------
+     7. Raios & Dimensões Estruturais
+     -------------------------------------------------------------------------- */
+  --wf-radius-card: 14px;
+  --wf-radius-stitch: 6px;
+  --wf-radius-control: 6px;
+  --wf-radius-table: 8px;
+  --wf-sidebar-width: 272px;
+  --wf-topbar-height: 72px;
+}
+
+/* ============================================================================
+   Tailwind CSS 4 @theme — Utilitários semânticos (bg-wf-*, text-wf-*, etc.)
+   ============================================================================ */
+@theme {
+  /* Cores */
+  --color-wf-emerald-gel: #2D7A3A;
+  --color-wf-emerald-gel-light: #3E994C;
+  --color-wf-emerald-gel-dark: #1F5E2B;
+  --color-wf-deep-forest: #1E4627;
+
+  --color-wf-parchment: #EFE8D6;
+  --color-wf-parchment-light: #F6F1E4;
+  --color-wf-parchment-hover: #FAF6EC;
+  --color-wf-inset-cream: #E4DCC6;
+
+  --color-wf-walnut-wood: #5C3D24;
+  --color-wf-fresh-leaf: #66B04E;
+  --color-wf-warning-amber: #D98A1C;
+  --color-wf-warning-text: #7A4905;
+
+  --color-wf-text-primary: #1F2D21;
+  --color-wf-text-secondary: #4E5A4F;
+  --color-wf-border-stitch: #C9BEA3;
+  --color-wf-border-control: #B8AD96;
+  --color-wf-border-table: #C2B69C;
+
+  /* Tipografia */
+  --font-wf-heading: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
+  --font-wf-body: Verdana, Geneva, Tahoma, sans-serif;
+  --font-wf-mono: "Courier New", Consolas, monospace;
+
+  /* Elevação */
+  --shadow-wf-parchment: 0 6px 14px rgba(30, 42, 31, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --shadow-wf-gel: 0 3px 6px rgba(14, 42, 20, 0.35), inset 0 -2px 0 rgba(22, 68, 30, 0.6);
+  --shadow-wf-inset: inset 0 2px 5px rgba(58, 50, 34, 0.25), 0 1px 0 rgba(255, 255, 255, 0.6);
+  --shadow-wf-wood: 0 4px 10px rgba(24, 16, 8, 0.32), inset 0 1px 0 rgba(255, 232, 200, 0.32), inset 0 -2px 0 rgba(32, 18, 8, 0.55);
+
+  /* Raios */
+  --radius-wf-card: 14px;
+  --radius-wf-stitch: 6px;
+  --radius-wf-control: 6px;
+  --radius-wf-table: 8px;
+}
