@@ -157,8 +157,15 @@ export default function Animais({ onNavigate, onLogout, user }) {
     return matchesSearch && matchesFilter;
   });
 
+  const statusTabs = [
+    { id: 'todos', label: 'Todos', count: animais.length },
+    { id: 'Saudável', label: 'Saudável', count: animais.filter((a) => a.status === 'Saudável').length },
+    { id: 'Prenha', label: 'Prenha', count: animais.filter((a) => a.status === 'Prenha').length },
+    { id: 'Em Tratamento', label: 'Em Tratamento', count: animais.filter((a) => a.status === 'Em Tratamento').length }
+  ];
+
   return (
-    <div className="bg-[#f8fafc] text-slate-800 selection:bg-[#237a32]/20 selection:text-[#185824] min-h-screen flex antialiased">
+    <div className="skeuo-main-canvas min-h-screen flex antialiased selection:bg-wf-fresh-leaf/30 selection:text-wf-text-primary">
       <Sidebar
         activeModule="animais"
         onSelectModule={onNavigate}
@@ -169,19 +176,19 @@ export default function Animais({ onNavigate, onLogout, user }) {
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <Navbar searchTerm={searchTerm} onSearchChange={setSearchTerm} user={user} onNavigate={onNavigate} />
 
-        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 pb-24">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
+        <main className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6 pb-24">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#237a32]" />
-                <span className="text-xs font-bold text-[#237a32] uppercase tracking-wider">
+                <span className="led-online" />
+                <span className="text-[10px] font-bold text-wf-emerald-gel uppercase tracking-[0.06em] text-emboss-light">
                   Módulo de Pecuária
                 </span>
               </div>
-              <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="font-wf-heading text-[26px] sm:text-[28px] font-bold text-wf-text-primary tracking-tight leading-[1.2] text-emboss-light">
                 Gerenciamento de Animais
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-[13px] text-wf-text-secondary leading-[1.45]">
                 Controle individual por brinco, rastreabilidade, peso e status do rebanho.
               </p>
             </div>
@@ -189,122 +196,168 @@ export default function Animais({ onNavigate, onLogout, user }) {
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#237a32] hover:bg-[#185824] rounded-xl shadow-sm shadow-[#237a32]/20 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+              className="btn-gel-green px-4 h-9 text-xs shrink-0"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 shrink-0" />
               <span>Adicionar Animal</span>
             </button>
           </div>
 
-          <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
-            <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder="Buscar por brinco ou raça..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-slate-50 text-xs rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white transition-all"
-              />
-            </div>
+          <div className="skeuo-card p-4 sm:p-5 relative">
+            <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between relative z-10">
+              <div className="skeuo-input-inset w-full lg:w-72">
+                <Search className="w-3.5 h-3.5 text-wf-text-secondary shrink-0" />
+                <input
+                  type="text"
+                  placeholder="Buscar por brinco ou raça..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="text-xs"
+                />
+              </div>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <Filter className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-xs text-slate-500 font-medium">Status:</span>
-              <select
-                value={filterStatus}
-                onChange={(e) => setFilterStatus(e.target.value)}
-                className="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 outline-none focus:border-[#237a32] cursor-pointer"
-              >
-                <option value="todos">Todos</option>
-                <option value="Saudável">Saudável</option>
-                <option value="Prenha">Prenha</option>
-                <option value="Em Tratamento">Em Tratamento</option>
-              </select>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex items-center gap-1.5 text-xs text-wf-text-secondary font-bold shrink-0">
+                  <Filter className="w-3.5 h-3.5 text-wf-emerald-gel-dark" />
+                  <span>Status:</span>
+                </div>
 
-              <button
-                type="button"
-                onClick={handleExportarAnimais}
-                className="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer"
-                title="Exportar Rebanho em CSV"
-              >
-                <Download className="w-4 h-4" />
-              </button>
+                <div className="skeuo-segmented flex-wrap" role="tablist" aria-label="Filtrar animais por status">
+                  {statusTabs.map((tab) => {
+                    const active = filterStatus === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setFilterStatus(tab.id)}
+                        className={`${
+                          active ? 'skeuo-segmented-item--active' : 'skeuo-segmented-item'
+                        } inline-flex items-center gap-1.5`}
+                      >
+                        <span>{tab.label}</span>
+                        <span
+                          className={`skeuo-tab-counter ${
+                            active ? 'skeuo-tab-counter--active' : ''
+                          }`}
+                        >
+                          {tab.count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleExportarAnimais}
+                  className="btn-metallic w-9 h-9 p-0 shrink-0"
+                  title="Exportar Rebanho em CSV"
+                  aria-label="Exportar Rebanho em CSV"
+                >
+                  <Download className="w-4 h-4 text-wf-text-primary" />
+                </button>
+              </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-slate-50/75 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-                    <th className="py-3.5 px-5">Código / Brinco</th>
-                    <th className="py-3.5 px-5">Espécie & Raça</th>
-                    <th className="py-3.5 px-5">Sexo</th>
-                    <th className="py-3.5 px-5">Peso Atual</th>
-                    <th className="py-3.5 px-5">Origem</th>
-                    <th className="py-3.5 px-5">Status</th>
-                    <th className="py-3.5 px-5 text-right">Ações</th>
+          <section className="skeuo-card p-5 sm:p-6 flex flex-col gap-4 relative">
+            <img
+              src="/assets/skeuo/leaf-vine-corner.svg"
+              alt=""
+              aria-hidden="true"
+              style={{ bottom: '-10px', right: '-8px' }}
+              className="leaf-shadow absolute w-20 h-14 pointer-events-none select-none z-20"
+            />
+
+            <div className="skeuo-table-frame relative z-10 overflow-x-auto">
+              <table className="skeuo-table">
+                <thead className="skeuo-table-head">
+                  <tr>
+                    <th>Código / Brinco</th>
+                    <th>Espécie & Raça</th>
+                    <th>Sexo</th>
+                    <th>Peso Atual</th>
+                    <th>Origem</th>
+                    <th>Status</th>
+                    <th className="text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
+                <tbody>
                   {filteredAnimais.length === 0 ? (
                     <tr>
-                      <td colSpan="7" className="py-8 text-center text-slate-400">
-                        Nenhum animal encontrado com os filtros aplicados.
+                      <td colSpan="7" className="py-10 text-center text-wf-text-secondary">
+                        <div className="flex flex-col items-center justify-center gap-2">
+                          <div className="skeuo-icon-capsule">
+                            <Layers className="w-4 h-4" />
+                          </div>
+                          <p className="font-wf-heading text-sm font-bold text-wf-text-primary">
+                            Nenhum animal encontrado com os filtros aplicados.
+                          </p>
+                        </div>
                       </td>
                     </tr>
                   ) : (
                     filteredAnimais.map((animal) => (
-                      <tr key={animal.id} className="hover:bg-slate-50/60 transition-colors">
-                        <td className="py-3.5 px-5 font-bold text-slate-800 whitespace-nowrap">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 text-[#237a32] border border-emerald-100 font-mono text-xs">
-                            <Layers className="w-3.5 h-3.5" />
-                            {animal.codigo_brinco}
+                      <tr key={animal.id}>
+                        <td className="font-bold text-wf-text-primary whitespace-nowrap">
+                          <span className="skeuo-badge skeuo-badge--category font-mono">
+                            <Layers className="w-3 h-3 text-wf-emerald-gel-dark shrink-0" />
+                            <span>{animal.codigo_brinco}</span>
                           </span>
                         </td>
-                        <td className="py-3.5 px-5 text-slate-700 font-medium">
+                        <td className="text-wf-text-primary font-medium">
                           {animal.especie} • {animal.raca}
                         </td>
-                        <td className="py-3.5 px-5 text-slate-600">
+                        <td className="text-wf-text-secondary">
                           {animal.sexo}
                         </td>
-                        <td className="py-3.5 px-5 font-semibold text-slate-800">
+                        <td className="font-bold text-wf-text-primary tabular-nums whitespace-nowrap">
                           {animal.peso} kg
                         </td>
-                        <td className="py-3.5 px-5 text-slate-500">
+                        <td className="text-wf-text-secondary">
                           {animal.origem}
                         </td>
-                        <td className="py-3.5 px-5">
+                        <td className="whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                            className={
                               animal.status === 'Saudável'
-                                ? 'bg-emerald-50 text-emerald-700'
+                                ? 'skeuo-badge skeuo-badge--online'
                                 : animal.status === 'Prenha'
-                                ? 'bg-amber-50 text-amber-700'
-                                : 'bg-rose-50 text-rose-700'
-                            }`}
+                                ? 'skeuo-badge skeuo-badge--warning'
+                                : 'skeuo-badge skeuo-badge--danger'
+                            }
                           >
-                            {animal.status}
+                            <span
+                              className={
+                                animal.status === 'Saudável'
+                                  ? 'led-online'
+                                  : animal.status === 'Prenha'
+                                  ? 'led-warning'
+                                  : 'led-danger'
+                              }
+                            />
+                            <span>{animal.status}</span>
                           </span>
                         </td>
-                        <td className="py-3.5 px-5 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-1">
+                        <td className="text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
                             <button
                               type="button"
                               onClick={() => handleOpenEditModal(animal)}
-                              className="p-1.5 text-slate-400 hover:text-[#237a32] hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+                              className="btn-metallic w-7 h-7 p-0"
                               title="Editar Animal"
                             >
-                              <Edit2 className="w-3.5 h-3.5" />
+                              <Edit2 className="w-3.5 h-3.5 text-wf-emerald-gel-dark" />
                             </button>
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(animal)}
-                              className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                              className="btn-metallic w-7 h-7 p-0"
                               title="Remover Animal"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-3.5 h-3.5 text-wf-danger" />
                             </button>
                           </div>
                         </td>
@@ -315,25 +368,25 @@ export default function Animais({ onNavigate, onLogout, user }) {
               </table>
             </div>
 
-            <div className="py-3 px-5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span>Total listado: {filteredAnimais.length} animais</span>
-              <span>Propriedade: {user?.fazenda || 'Minha Propriedade'}</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1 pr-10 text-xs text-wf-text-secondary relative z-10">
+              <span className="text-emboss-light">Total listado: {filteredAnimais.length} animais</span>
+              <span className="text-emboss-light">Propriedade: {user?.fazenda || 'Minha Propriedade'}</span>
             </div>
-          </div>
+          </section>
         </main>
 
-        <Footer />
+        <Footer user={user} />
       </div>
 
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end">
         {isBottomMenuOpen && (
-          <div className="mb-3 bg-white border border-slate-200/90 shadow-xl rounded-2xl p-2 w-52 space-y-1 animate-in fade-in slide-in-from-bottom-2 duration-150">
+          <div className="mb-3 skeuo-card skeuo-card--popover p-2 w-56 space-y-1 animate-modal-in">
             <button
               type="button"
               onClick={handleOpenAddModal}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-[#237a32] rounded-xl transition-colors cursor-pointer text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover hover:text-wf-emerald-gel-dark rounded-md transition-colors cursor-pointer text-left"
             >
-              <Plus className="w-4 h-4 text-[#237a32]" />
+              <Plus className="w-4 h-4 text-wf-emerald-gel-dark" />
               <span>Adicionar Animal</span>
             </button>
             <button
@@ -343,9 +396,9 @@ export default function Animais({ onNavigate, onLogout, user }) {
                 setSearchTerm('');
                 setIsBottomMenuOpen(false);
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover rounded-md transition-colors cursor-pointer text-left"
             >
-              <ArrowUpDown className="w-4 h-4 text-slate-500" />
+              <ArrowUpDown className="w-4 h-4 text-wf-text-secondary" />
               <span>Limpar Filtros</span>
             </button>
             <button
@@ -354,9 +407,9 @@ export default function Animais({ onNavigate, onLogout, user }) {
                 handleExportarAnimais();
                 setIsBottomMenuOpen(false);
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover rounded-md transition-colors cursor-pointer text-left"
             >
-              <MoreVertical className="w-4 h-4 text-slate-500" />
+              <MoreVertical className="w-4 h-4 text-wf-text-secondary" />
               <span>Relatório do Rebanho</span>
             </button>
           </div>
@@ -365,7 +418,7 @@ export default function Animais({ onNavigate, onLogout, user }) {
         <button
           type="button"
           onClick={() => setIsBottomMenuOpen(!isBottomMenuOpen)}
-          className="flex items-center gap-2 py-3 px-5 rounded-full bg-[#237a32] hover:bg-[#185824] text-white font-semibold text-xs shadow-lg shadow-[#237a32]/30 active:scale-95 transition-all cursor-pointer"
+          className="btn-gel-green rounded-full py-2.5 px-5 h-auto text-xs"
         >
           <Layers className="w-4 h-4" />
           <span>Opções de Pecuária</span>
@@ -378,126 +431,144 @@ export default function Animais({ onNavigate, onLogout, user }) {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-backdrop-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-              <h3 className="text-base font-bold text-slate-900">
-                {editingAnimal ? 'Editar Dados do Animal' : 'Cadastrar Novo Animal'}
-              </h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in">
+          <div className="skeuo-card skeuo-card--popover max-w-md w-full flex flex-col overflow-hidden animate-modal-in">
+            <div className="skeuo-popover-header px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className="skeuo-icon-capsule w-9 h-9">
+                  <Layers className="w-4 h-4" />
+                </div>
+                <h3 className="font-wf-heading text-base font-bold text-wf-text-primary text-emboss-light">
+                  {editingAnimal ? 'Editar Dados do Animal' : 'Cadastrar Novo Animal'}
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                className="btn-metallic w-8 h-8 p-0 shrink-0"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 text-wf-text-primary" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveAnimal} className="space-y-3.5 text-xs">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Código do Brinco *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="ex: BR-405"
-                  value={formData.codigo_brinco}
-                  onChange={(e) => setFormData({ ...formData, codigo_brinco: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white"
-                />
+            <form onSubmit={handleSaveAnimal} className="flex flex-col flex-1 min-h-0">
+              <div className="skeuo-popover-list skeuo-scrollbar p-5 space-y-3.5 text-xs overflow-y-auto max-h-[75vh]">
+                <div>
+                  <label className="block font-bold text-wf-text-primary mb-1">
+                    Código do Brinco *
+                  </label>
+                  <div className="skeuo-input-inset">
+                    <input
+                      type="text"
+                      required
+                      placeholder="ex: BR-405"
+                      value={formData.codigo_brinco}
+                      onChange={(e) => setFormData({ ...formData, codigo_brinco: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-wf-text-primary mb-1">Espécie</label>
+                    <div className="skeuo-input-inset">
+                      <select
+                        value={formData.especie}
+                        onChange={(e) => setFormData({ ...formData, especie: e.target.value })}
+                        className="cursor-pointer"
+                      >
+                        <option value="Bovino">Bovino</option>
+                        <option value="Suíno">Suíno</option>
+                        <option value="Equino">Equino</option>
+                        <option value="Ovino">Ovino</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-wf-text-primary mb-1">Raça</label>
+                    <div className="skeuo-input-inset">
+                      <input
+                        type="text"
+                        placeholder="ex: Nelore"
+                        value={formData.raca}
+                        onChange={(e) => setFormData({ ...formData, raca: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-wf-text-primary mb-1">Sexo</label>
+                    <div className="skeuo-input-inset">
+                      <select
+                        value={formData.sexo}
+                        onChange={(e) => setFormData({ ...formData, sexo: e.target.value })}
+                        className="cursor-pointer"
+                      >
+                        <option value="Macho">Macho</option>
+                        <option value="Fêmea">Fêmea</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-wf-text-primary mb-1">Peso (kg)</label>
+                    <div className="skeuo-input-inset">
+                      <input
+                        type="number"
+                        placeholder="ex: 450"
+                        value={formData.peso}
+                        onChange={(e) => setFormData({ ...formData, peso: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-wf-text-primary mb-1">Status</label>
+                    <div className="skeuo-input-inset">
+                      <select
+                        value={formData.status}
+                        onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                        className="cursor-pointer"
+                      >
+                        <option value="Saudável">Saudável</option>
+                        <option value="Prenha">Prenha</option>
+                        <option value="Em Tratamento">Em Tratamento</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-wf-text-primary mb-1">Origem</label>
+                    <div className="skeuo-input-inset">
+                      <select
+                        value={formData.origem}
+                        onChange={(e) => setFormData({ ...formData, origem: e.target.value })}
+                        className="cursor-pointer"
+                      >
+                        <option value="Nascido na Fazenda">Nascido na Fazenda</option>
+                        <option value="Comprado">Comprado</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Espécie</label>
-                  <select
-                    value={formData.especie}
-                    onChange={(e) => setFormData({ ...formData, especie: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white"
-                  >
-                    <option value="Bovino">Bovino</option>
-                    <option value="Suíno">Suíno</option>
-                    <option value="Equino">Equino</option>
-                    <option value="Ovino">Ovino</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Raça</label>
-                  <input
-                    type="text"
-                    placeholder="ex: Nelore"
-                    value={formData.raca}
-                    onChange={(e) => setFormData({ ...formData, raca: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Sexo</label>
-                  <select
-                    value={formData.sexo}
-                    onChange={(e) => setFormData({ ...formData, sexo: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white"
-                  >
-                    <option value="Macho">Macho</option>
-                    <option value="Fêmea">Fêmea</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Peso (kg)</label>
-                  <input
-                    type="number"
-                    placeholder="ex: 450"
-                    value={formData.peso}
-                    onChange={(e) => setFormData({ ...formData, peso: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Status</label>
-                  <select
-                    value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white"
-                  >
-                    <option value="Saudável">Saudável</option>
-                    <option value="Prenha">Prenha</option>
-                    <option value="Em Tratamento">Em Tratamento</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Origem</label>
-                  <select
-                    value={formData.origem}
-                    onChange={(e) => setFormData({ ...formData, origem: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 outline-none focus:border-[#237a32] focus:bg-white"
-                  >
-                    <option value="Nascido na Fazenda">Nascido na Fazenda</option>
-                    <option value="Comprado">Comprado</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="skeuo-popover-footer px-5 py-3.5 flex items-center justify-end gap-2.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-3.5 py-2 text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer font-medium"
+                  className="btn-metallic px-4 h-8 text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-[#237a32] hover:bg-[#185824] text-white rounded-xl shadow-xs transition-colors cursor-pointer font-semibold flex items-center gap-1.5"
+                  className="btn-gel-green px-4 h-8 text-xs"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>{editingAnimal ? 'Salvar Alterações' : 'Cadastrar Animal'}</span>
