@@ -10,26 +10,28 @@ export const EASE_SETTLE = [0.2, 0, 0, 1];
 export const EASE_EXIT = [0.4, 0, 1, 1];
 
 export const DURATION = {
-  micro: 0.14,
-  enter: 0.18,
-  exit: 0.12,
-  backdropIn: 0.16,
-  backdropOut: 0.12,
-  settle: 0.24
+  micro: 0.16,
+  enter: 0.24,
+  exit: 0.16,
+  popoverExit: 0.14,
+  backdropIn: 0.2,
+  backdropOut: 0.16,
+  tab: 0.22,
+  settle: 0.34
 };
 
 export const SPRING_MECHANICAL = {
   type: 'spring',
-  stiffness: 460,
-  damping: 36,
-  mass: 0.9
+  stiffness: 300,
+  damping: 28,
+  mass: 1
 };
 
 export const SPRING_POPOVER = {
   type: 'spring',
-  stiffness: 480,
-  damping: 38,
-  mass: 0.85
+  stiffness: 340,
+  damping: 28,
+  mass: 0.9
 };
 
 export const backdropVariants = {
@@ -45,7 +47,7 @@ export const backdropVariants = {
 };
 
 export const modalVariants = {
-  hidden: { opacity: 0, y: 10, scale: 0.975 },
+  hidden: { opacity: 0, y: 18, scale: 0.94 },
   visible: {
     opacity: 1,
     y: 0,
@@ -54,14 +56,14 @@ export const modalVariants = {
   },
   exit: {
     opacity: 0,
-    y: 6,
-    scale: 0.98,
+    y: 10,
+    scale: 0.96,
     transition: { duration: DURATION.exit, ease: EASE_EXIT }
   }
 };
 
 export const popoverDownVariants = {
-  hidden: { opacity: 0, y: -6, scale: 0.97 },
+  hidden: { opacity: 0, y: -12, scale: 0.94 },
   visible: {
     opacity: 1,
     y: 0,
@@ -70,14 +72,14 @@ export const popoverDownVariants = {
   },
   exit: {
     opacity: 0,
-    y: -4,
-    scale: 0.975,
-    transition: { duration: DURATION.exit, ease: EASE_EXIT }
+    y: -8,
+    scale: 0.96,
+    transition: { duration: DURATION.popoverExit, ease: EASE_EXIT }
   }
 };
 
 export const popoverUpVariants = {
-  hidden: { opacity: 0, y: 6, scale: 0.97 },
+  hidden: { opacity: 0, y: 12, scale: 0.94 },
   visible: {
     opacity: 1,
     y: 0,
@@ -86,28 +88,28 @@ export const popoverUpVariants = {
   },
   exit: {
     opacity: 0,
-    y: 4,
-    scale: 0.975,
-    transition: { duration: DURATION.exit, ease: EASE_EXIT }
+    y: 8,
+    scale: 0.96,
+    transition: { duration: DURATION.popoverExit, ease: EASE_EXIT }
   }
 };
 
 export const tabPanelVariants = {
-  hidden: { opacity: 0, y: 4 },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.16, ease: EASE_TACTILE }
+    transition: { duration: DURATION.tab, ease: EASE_TACTILE }
   },
   exit: {
     opacity: 0,
-    y: -3,
-    transition: { duration: 0.1, ease: EASE_EXIT }
+    y: -6,
+    transition: { duration: 0.12, ease: EASE_EXIT }
   }
 };
 
 export const toastVariants = {
-  hidden: { opacity: 0, y: 12, scale: 0.97 },
+  hidden: { opacity: 0, y: 20, scale: 0.95 },
   visible: {
     opacity: 1,
     y: 0,
@@ -117,7 +119,7 @@ export const toastVariants = {
 };
 
 export const listItemVariants = {
-  hidden: { opacity: 0, x: 6 },
+  hidden: { opacity: 0, x: 8 },
   visible: {
     opacity: 1,
     x: 0,
@@ -126,7 +128,7 @@ export const listItemVariants = {
 };
 
 export const authRevealVariants = {
-  hidden: { opacity: 0, y: 8 },
+  hidden: { opacity: 0, y: 16 },
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,

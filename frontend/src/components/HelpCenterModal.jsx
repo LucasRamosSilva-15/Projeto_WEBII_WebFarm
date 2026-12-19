@@ -21,12 +21,14 @@ import {
   Server
 } from 'lucide-react';
 
-export default function HelpCenterModal({ onClose, onNavigate }) {
+export default function HelpCenterModal({ isOpen = true, onClose, onNavigate }) {
   const [activeTab, setActiveTab] = useState('modulos');
   const [searchTerm, setSearchTerm] = useState('');
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose();
@@ -34,7 +36,7 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [isOpen, onClose]);
 
   const handleNavegarModulo = (modulo) => {
     onClose();
@@ -148,7 +150,7 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
 
   return (
     <ModalMotion
-      isOpen
+      isOpen={isOpen}
       onClose={onClose}
       usePortal
       maxWidthClass="max-w-2xl"

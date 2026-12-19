@@ -53,9 +53,11 @@ export default function Navbar({ searchTerm = '', onSearchChange, user, onNaviga
         </button>
       </div>
 
-      {isHelpOpen && (
-        <HelpCenterModal onClose={() => setIsHelpOpen(false)} onNavigate={onNavigate} />
-      )}
+      <HelpCenterModal
+        isOpen={isHelpOpen}
+        onClose={() => setIsHelpOpen(false)}
+        onNavigate={onNavigate}
+      />
     </header>
   );
 }
