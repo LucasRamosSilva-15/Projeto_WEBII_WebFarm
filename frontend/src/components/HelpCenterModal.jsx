@@ -52,42 +52,42 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
       titulo: 'Pecuária & Gestão do Rebanho',
       descricao: 'Controle individual e por lotes de bovinos, código de brinco, raça, pesagens periódicas, vacinas aplicadas e monitoramento de ganho médio diário (GMD).',
       icon: Layers,
-      cor: 'bg-emerald-50 text-[#237a32] border-emerald-200'
+      cor: ''
     },
     {
       id: 'maquinas',
       titulo: 'Maquinários, Tratores & Frota',
       descricao: 'Acompanhamento de horímetro, consumo, revisões preventivas programadas, troca de óleo e controle de status operacional dos equipamentos.',
       icon: Truck,
-      cor: 'bg-slate-50 text-slate-700 border-slate-200'
+      cor: 'skeuo-icon-capsule--neutral'
     },
     {
       id: 'financeiro',
       titulo: 'Financeiro, Vendas & Custos',
       descricao: 'Lançamento de entradas (venda de gado, grãos) e saídas (insumos, peças, ração), DRE simplificado e cálculo dinâmico da margem operacional.',
       icon: DollarSign,
-      cor: 'bg-emerald-50 text-[#185824] border-emerald-200'
+      cor: ''
     },
     {
       id: 'safra',
       titulo: 'Lavoura & Produção Agrícola',
       descricao: 'Mapeamento de talhões e safras, cultura plantada, área em hectares, estimativa de colheita e cálculo de produtividade real em sacas por hectare (sc/ha).',
       icon: Wheat,
-      cor: 'bg-amber-50 text-amber-800 border-amber-200'
+      cor: 'skeuo-icon-capsule--warning'
     },
     {
       id: 'equipe',
       titulo: 'Equipe da Fazenda & RH',
       descricao: 'Cadastro de operadores de máquinas, vaqueiros, gerentes e colaboradores com controle de cargos, salários e datas de admissão.',
       icon: Users,
-      cor: 'bg-slate-50 text-slate-700 border-slate-200'
+      cor: 'skeuo-icon-capsule--neutral'
     },
     {
       id: 'relatorios',
       titulo: 'Relatórios Executivos & Auditoria',
       descricao: 'Emissão institucional de relatórios em PDF para impressão e arquivos CSV para planilhas, além do log histórico completo de todas as ações da fazenda.',
       icon: FileText,
-      cor: 'bg-blue-50 text-blue-700 border-blue-200'
+      cor: 'skeuo-icon-capsule--neutral'
     }
   ];
 
@@ -148,25 +148,25 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-backdrop-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-modal-in">
-        <div className="p-5 sm:p-6 border-b border-slate-100 flex items-start justify-between gap-4">
+      <div className="skeuo-card skeuo-card--popover max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-modal-in">
+        <div className="skeuo-popover-header p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-[#237a32] border border-emerald-200/80 flex items-center justify-center shadow-xs">
+            <div className="skeuo-icon-capsule w-10 h-10">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold text-[#237a32] uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/50">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="skeuo-badge skeuo-badge--online skeuo-badge--sm">
                   Documentação WebFarm
                 </span>
-                <span className="text-[10px] text-slate-400 font-medium">v2.0 Enterprise</span>
+                <span className="text-[10px] text-wf-text-secondary font-medium">v2.0 Enterprise</span>
               </div>
-              <h2 className="text-lg font-bold text-slate-900 tracking-tight mt-0.5">
+              <h2 className="font-wf-heading text-lg font-bold text-wf-text-primary tracking-tight mt-0.5 text-emboss-light">
                 Central de Ajuda & Guia Operacional
               </h2>
             </div>
@@ -175,45 +175,45 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="btn-metallic w-8 h-8 p-0 shrink-0"
             title="Fechar (Esc)"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 text-wf-text-primary" />
           </button>
         </div>
 
-        <div className="px-5 sm:px-6 pt-4 pb-3 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="relative flex-1">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-              <Search className="w-3.5 h-3.5" />
+        <div className="skeuo-popover-tabs px-5 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+          <div className="skeuo-input-inset flex-1 justify-between">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <Search className="w-3.5 h-3.5 text-wf-text-secondary shrink-0" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Pesquisar em tópicos, atalhos ou dúvidas..."
+                className="text-xs"
+              />
             </div>
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Pesquisar em tópicos, atalhos ou dúvidas..."
-              className="w-full pl-8 pr-3 py-1.5 bg-white text-xs text-slate-700 placeholder:text-slate-400 rounded-xl border border-slate-200 focus:outline-none focus:border-[#237a32] focus:ring-2 focus:ring-[#237a32]/10 transition-all shadow-xs"
-            />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600"
+                className="text-wf-text-secondary hover:text-wf-text-primary cursor-pointer shrink-0"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
 
-          <div className="flex items-center p-1 bg-slate-200/70 rounded-xl border border-slate-200 text-xs font-semibold">
+          <div className="skeuo-segmented shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab('modulos')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`${
                 activeTab === 'modulos'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+                  ? 'skeuo-segmented-item--active'
+                  : 'skeuo-segmented-item'
+              } inline-flex items-center gap-1.5`}
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Módulos</span>
@@ -222,11 +222,11 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
             <button
               type="button"
               onClick={() => setActiveTab('atalhos')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`${
                 activeTab === 'atalhos'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+                  ? 'skeuo-segmented-item--active'
+                  : 'skeuo-segmented-item'
+              } inline-flex items-center gap-1.5`}
             >
               <Keyboard className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Atalhos</span>
@@ -235,11 +235,11 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
             <button
               type="button"
               onClick={() => setActiveTab('faq')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`${
                 activeTab === 'faq'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+                  ? 'skeuo-segmented-item--active'
+                  : 'skeuo-segmented-item'
+              } inline-flex items-center gap-1.5`}
             >
               <MessageCircleQuestion className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Dúvidas</span>
@@ -248,11 +248,11 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
             <button
               type="button"
               onClick={() => setActiveTab('suporte')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`${
                 activeTab === 'suporte'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+                  ? 'skeuo-segmented-item--active'
+                  : 'skeuo-segmented-item'
+              } inline-flex items-center gap-1.5`}
             >
               <LifeBuoy className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Status</span>
@@ -260,11 +260,11 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div className="skeuo-popover-list skeuo-scrollbar flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
           {activeTab === 'modulos' && (
-            <div className="space-y-3 animate-in fade-in duration-150">
+            <div className="space-y-3">
               {modulosFiltrados.length === 0 ? (
-                <div className="py-12 text-center text-slate-400">
+                <div className="py-12 text-center text-wf-text-secondary">
                   <p className="text-sm">Nenhum módulo encontrado para "{searchTerm}".</p>
                 </div>
               ) : (
@@ -273,19 +273,19 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
                   return (
                     <div
                       key={item.id}
-                      className="p-4 rounded-2xl border border-slate-200 hover:border-[#237a32]/40 hover:bg-emerald-50/20 transition-all duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                      className="skeuo-slot p-4 hover:border-wf-emerald-gel transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
                     >
                       <div className="flex items-start gap-3">
                         <div
-                          className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${item.cor}`}
+                          className={`skeuo-icon-capsule w-9 h-9 transition-transform group-hover:scale-105 ${item.cor}`}
                         >
                           <Icon className="w-4 h-4" />
                         </div>
                         <div>
-                          <h4 className="text-sm font-bold text-slate-900 group-hover:text-[#237a32] transition-colors">
+                          <h4 className="font-wf-heading text-sm font-bold text-wf-text-primary group-hover:text-wf-emerald-gel-dark transition-colors">
                             {item.titulo}
                           </h4>
-                          <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                          <p className="text-xs text-wf-text-secondary mt-0.5 leading-relaxed">
                             {item.descricao}
                           </p>
                         </div>
@@ -294,7 +294,7 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
                       <button
                         type="button"
                         onClick={() => handleNavegarModulo(item.id)}
-                        className="self-end sm:self-center shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-[#237a32] hover:text-white hover:border-[#237a32] transition-all shadow-xs cursor-pointer active:scale-95"
+                        className="btn-metallic px-3 h-8 text-xs self-end sm:self-center shrink-0"
                       >
                         <span>Acessar</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -307,19 +307,19 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
           )}
 
           {activeTab === 'atalhos' && (
-            <div className="space-y-2.5 animate-in fade-in duration-150">
-              <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl mb-3 flex items-center gap-2 text-xs text-slate-600">
-                <Keyboard className="w-4 h-4 text-[#237a32]" />
+            <div className="space-y-2.5">
+              <div className="skeuo-slot skeuo-slot--emerald p-3 mb-3 flex items-center gap-2 text-xs text-wf-text-primary">
+                <Keyboard className="w-4 h-4 text-wf-emerald-gel-dark shrink-0" />
                 <span>Utilize os atalhos abaixo para acelerar sua rotina diária no sistema.</span>
               </div>
 
               {atalhosFiltrados.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-3 bg-white rounded-xl border border-slate-200/90 flex items-center justify-between gap-4 hover:border-slate-300 transition-colors"
+                  className="skeuo-slot p-3 flex items-center justify-between gap-4 hover:border-wf-emerald-gel transition-colors"
                 >
-                  <span className="text-xs font-medium text-slate-700">{item.acao}</span>
-                  <kbd className="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded-lg text-xs font-mono font-bold text-slate-800 shadow-xs shrink-0">
+                  <span className="text-xs font-medium text-wf-text-primary">{item.acao}</span>
+                  <kbd className="skeuo-keycap font-mono">
                     {item.tecla}
                   </kbd>
                 </div>
@@ -328,9 +328,9 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
           )}
 
           {activeTab === 'faq' && (
-            <div className="space-y-3 animate-in fade-in duration-150">
+            <div className="space-y-3">
               {faqsFiltrados.length === 0 ? (
-                <div className="py-12 text-center text-slate-400">
+                <div className="py-12 text-center text-wf-text-secondary">
                   <p className="text-sm">Nenhuma dúvida encontrada para "{searchTerm}".</p>
                 </div>
               ) : (
@@ -339,25 +339,25 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
                   return (
                     <div
                       key={idx}
-                      className="rounded-2xl border border-slate-200 overflow-hidden bg-white transition-all duration-200 shadow-xs"
+                      className="skeuo-slot overflow-hidden transition-colors"
                     >
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition-colors cursor-pointer"
+                        className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-wf-parchment-hover transition-colors cursor-pointer"
                       >
-                        <span className="text-xs sm:text-sm font-bold text-slate-800">
+                        <span className="font-wf-heading text-xs sm:text-sm font-bold text-wf-text-primary">
                           {faq.pergunta}
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ${
-                            isOpen ? 'rotate-180 text-[#237a32]' : ''
+                          className={`w-4 h-4 text-wf-text-secondary transition-transform duration-200 shrink-0 ${
+                            isOpen ? 'rotate-180 text-wf-emerald-gel' : ''
                           }`}
                         />
                       </button>
 
                       {isOpen && (
-                        <div className="px-4 pb-4 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50 animate-in fade-in duration-150">
+                        <div className="px-4 pb-4 pt-3 text-xs text-wf-text-secondary leading-relaxed border-t border-wf-border-stitch bg-wf-parchment">
                           {faq.resposta}
                         </div>
                       )}
@@ -369,50 +369,50 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
           )}
 
           {activeTab === 'suporte' && (
-            <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="p-4 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-white text-[#237a32] border border-emerald-200 flex items-center justify-center shrink-0 shadow-xs">
+            <div className="space-y-4">
+              <div className="skeuo-slot skeuo-slot--emerald p-4 flex items-start gap-3.5">
+                <div className="skeuo-icon-capsule w-9 h-9">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-emerald-950">
+                  <h4 className="font-wf-heading text-sm font-bold text-wf-text-primary">
                     Todos os Serviços Operando Regularmente
                   </h4>
-                  <p className="text-xs text-emerald-800 mt-0.5 leading-relaxed">
+                  <p className="text-xs text-wf-emerald-gel-dark mt-0.5 leading-relaxed">
                     Sua instalação do WebFarm está com integridade de banco de dados e rotas da API em conformidade operacional.
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                  <div className="flex items-center gap-2 text-slate-500 text-xs">
+                <div className="skeuo-slot p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 text-wf-text-secondary text-xs">
                     <Server className="w-3.5 h-3.5" />
                     <span>Ambiente do Servidor</span>
                   </div>
-                  <div className="text-sm font-bold text-slate-900">Node.js + Express REST API</div>
-                  <div className="text-[11px] text-emerald-700 font-medium">Porta 3000 • Ativo</div>
+                  <div className="font-wf-heading text-sm font-bold text-wf-text-primary">Node.js + Express REST API</div>
+                  <div className="text-[11px] text-wf-emerald-gel-dark font-medium">Porta 3000 • Ativo</div>
                 </div>
 
-                <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
-                  <div className="flex items-center gap-2 text-slate-500 text-xs">
+                <div className="skeuo-slot p-3.5 space-y-1">
+                  <div className="flex items-center gap-2 text-wf-text-secondary text-xs">
                     <Layers className="w-3.5 h-3.5" />
                     <span>Base de Dados</span>
                   </div>
-                  <div className="text-sm font-bold text-slate-900">SQLite + Sequelize ORM</div>
-                  <div className="text-[11px] text-emerald-700 font-medium">Sincronizado & Consistente</div>
+                  <div className="font-wf-heading text-sm font-bold text-wf-text-primary">SQLite + Sequelize ORM</div>
+                  <div className="text-[11px] text-wf-emerald-gel-dark font-medium">Sincronizado & Consistente</div>
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="skeuo-slot p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div>
-                  <span className="font-bold text-slate-800">Versão da Aplicação: </span>
-                  <span className="font-mono text-slate-600">WebFarm v2.0.4 Enterprise</span>
+                  <span className="font-bold text-wf-text-primary">Versão da Aplicação: </span>
+                  <span className="font-mono text-wf-text-secondary">WebFarm v2.0.4 Enterprise</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleNavegarModulo('relatorios')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#237a32] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-wf-emerald-gel-dark hover:underline cursor-pointer"
                 >
                   <span>Histórico de Auditoria</span>
                   <ExternalLink className="w-3 h-3" />
@@ -422,14 +422,14 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
           )}
         </div>
 
-        <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-xs">
-          <span className="text-[11px] text-slate-500">
-            Dica: Pressione <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[10px] font-mono font-bold">Esc</kbd> a qualquer momento para fechar.
+        <div className="skeuo-popover-footer px-5 py-3.5 flex items-center justify-between text-xs shrink-0">
+          <span className="text-[11px] text-wf-text-secondary">
+            Dica: Pressione <kbd className="skeuo-keycap">Esc</kbd> a qualquer momento para fechar.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 font-semibold rounded-xl text-slate-700 transition-colors shadow-xs cursor-pointer"
+            className="btn-metallic px-4 h-8 text-xs"
           >
             Fechar Guia
           </button>

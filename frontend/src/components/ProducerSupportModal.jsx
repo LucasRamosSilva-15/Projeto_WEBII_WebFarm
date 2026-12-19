@@ -78,31 +78,31 @@ export default function ProducerSupportModal({ isOpen, onClose }) {
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-backdrop-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-modal-in">
-        <div className="p-6 border-b border-slate-100 flex items-start justify-between gap-4 bg-gradient-to-r from-emerald-50/70 via-white to-emerald-50/30">
+      <div className="skeuo-card skeuo-card--popover max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-modal-in">
+        <div className="skeuo-popover-header p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#237a32] border border-emerald-200 flex items-center justify-center shadow-xs shrink-0">
+            <div className="skeuo-icon-capsule w-12 h-12">
               <LifeBuoy className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold text-[#237a32] uppercase tracking-wider bg-emerald-100/80 px-2.5 py-0.5 rounded-full border border-emerald-300/40">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="skeuo-badge skeuo-badge--category">
                   Plantão de Atendimento
                 </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Operadores Online
+                <span className="skeuo-badge skeuo-badge--online skeuo-badge--sm">
+                  <span className="led-online" />
+                  <span>Operadores Online</span>
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-slate-900 tracking-tight mt-1">
+              <h2 className="font-wf-heading text-xl font-bold text-wf-text-primary tracking-tight mt-1 text-emboss-light">
                 Suporte Técnico ao Produtor Rural
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-wf-text-secondary mt-0.5">
                 Assistência agronômica e operacional dedicada para a sua fazenda.
               </p>
             </div>
@@ -111,68 +111,68 @@ export default function ProducerSupportModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="btn-metallic w-8 h-8 p-0 shrink-0"
             title="Fechar (Esc)"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 text-wf-text-primary" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="skeuo-popover-list skeuo-scrollbar flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <a
               href="https://wa.me/5566998247100?text=Olá,%20preciso%20de%20suporte%20no%20WebFarm"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 hover:border-emerald-300 transition-all flex flex-col justify-between group cursor-pointer"
+              className="skeuo-slot skeuo-slot--emerald p-3.5 hover:border-wf-emerald-gel transition-all flex flex-col justify-between group cursor-pointer"
             >
               <div className="flex items-center justify-between">
-                <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                <div className="skeuo-icon-capsule w-8 h-8">
                   <MessageSquare className="w-4 h-4" />
                 </div>
-                <ExternalLink className="w-3.5 h-3.5 text-emerald-600 opacity-60 group-hover:opacity-100 transition-opacity" />
+                <ExternalLink className="w-3.5 h-3.5 text-wf-emerald-gel-dark opacity-70 group-hover:opacity-100 transition-opacity" />
               </div>
               <div className="mt-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#237a32] block">WhatsApp Plantão</span>
-                <span className="text-xs font-bold text-slate-800 block mt-0.5">(66) 99824-7100</span>
-                <span className="text-[10px] text-slate-500">Tempo médio: &lt; 5 min</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-wf-emerald-gel-dark block">WhatsApp Plantão</span>
+                <span className="font-wf-heading text-xs font-bold text-wf-text-primary block mt-0.5">(66) 99824-7100</span>
+                <span className="text-[10px] text-wf-text-secondary">Tempo médio: &lt; 5 min</span>
               </div>
             </a>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
-              <div className="w-8 h-8 rounded-xl bg-slate-800 text-white flex items-center justify-center">
+            <div className="skeuo-slot p-3.5 flex flex-col justify-between">
+              <div className="skeuo-icon-capsule skeuo-icon-capsule--neutral w-8 h-8">
                 <Phone className="w-4 h-4" />
               </div>
               <div className="mt-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Central 0800 Gratuito</span>
-                <span className="text-xs font-bold text-slate-800 block mt-0.5">0800 720 9000</span>
-                <span className="text-[10px] text-slate-500">Seg a Sáb: 06h às 20h</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-wf-text-secondary block">Central 0800 Gratuito</span>
+                <span className="font-wf-heading text-xs font-bold text-wf-text-primary block mt-0.5">0800 720 9000</span>
+                <span className="text-[10px] text-wf-text-secondary">Seg a Sáb: 06h às 20h</span>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
-              <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+            <div className="skeuo-slot p-3.5 flex flex-col justify-between">
+              <div className="skeuo-icon-capsule skeuo-icon-capsule--neutral w-8 h-8">
                 <Mail className="w-4 h-4" />
               </div>
               <div className="mt-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 block">E-mail Técnico</span>
-                <span className="text-xs font-bold text-slate-800 block mt-0.5 truncate">suporte@webfarm.com.br</span>
-                <span className="text-[10px] text-slate-500">Tickets e integrações</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-wf-walnut-wood block">E-mail Técnico</span>
+                <span className="font-wf-heading text-xs font-bold text-wf-text-primary block mt-0.5 truncate">suporte@webfarm.com.br</span>
+                <span className="text-[10px] text-wf-text-secondary">Tickets e integrações</span>
               </div>
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-slate-50/60 border border-slate-200/80 space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="skeuo-slot p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <h3 className="font-wf-heading text-xs font-bold text-wf-text-primary flex items-center gap-1.5">
                   <span>Abrir Chamado Operacional</span>
                 </h3>
-                <p className="text-[11px] text-slate-500">Envie sua dúvida ou relate uma ocorrência para os engenheiros.</p>
+                <p className="text-[11px] text-wf-text-secondary">Envie sua dúvida ou relate uma ocorrência para os engenheiros.</p>
               </div>
 
               {protocoloGerado && (
-                <span className="px-2.5 py-1 bg-emerald-100 text-[#185824] rounded-lg text-xs font-bold font-mono">
+                <span className="skeuo-badge skeuo-badge--online skeuo-badge--sm font-mono">
                   #{protocoloGerado}
                 </span>
               )}
@@ -180,16 +180,16 @@ export default function ProducerSupportModal({ isOpen, onClose }) {
 
             {feedback && (
               <div
-                className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-150 ${
+                className={`skeuo-slot p-3 text-xs font-semibold flex items-center gap-2 ${
                   feedback.type === 'success'
-                    ? 'bg-emerald-50 text-[#185824] border border-emerald-200'
-                    : 'bg-red-50 text-red-700 border border-red-200'
+                    ? 'skeuo-slot--emerald text-wf-emerald-gel-dark'
+                    : 'skeuo-slot--danger text-wf-danger'
                 }`}
               >
                 {feedback.type === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-wf-emerald-gel shrink-0" />
                 ) : (
-                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-wf-danger shrink-0" />
                 )}
                 <span>{feedback.text}</span>
               </div>
@@ -198,60 +198,66 @@ export default function ProducerSupportModal({ isOpen, onClose }) {
             <form onSubmit={handleSubmitChamado} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-700 block">
+                  <label className="text-[11px] font-bold text-wf-text-primary block">
                     Módulo do Sistema
                   </label>
-                  <select
-                    value={categoria}
-                    onChange={(e) => setCategoria(e.target.value)}
-                    className="w-full px-3 py-2 text-xs text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#237a32] shadow-xs cursor-pointer"
-                  >
-                    <option value="Pecuária">Pecuária & Controle de Rebanho</option>
-                    <option value="Maquinários">Maquinários, Tratores & Horímetro</option>
-                    <option value="Financeiro">Financeiro, Fluxo de Caixa & Custos</option>
-                    <option value="Safra">Lavoura, Talhões & Safras</option>
-                    <option value="Equipe">Funcionários & Equipe</option>
-                    <option value="Relatórios">Relatórios Executivos & PDF</option>
-                    <option value="Backup">Banco de Dados & Backup</option>
-                  </select>
+                  <div className="skeuo-input-inset">
+                    <select
+                      value={categoria}
+                      onChange={(e) => setCategoria(e.target.value)}
+                      className="cursor-pointer"
+                    >
+                      <option value="Pecuária">Pecuária & Controle de Rebanho</option>
+                      <option value="Maquinários">Maquinários, Tratores & Horímetro</option>
+                      <option value="Financeiro">Financeiro, Fluxo de Caixa & Custos</option>
+                      <option value="Safra">Lavoura, Talhões & Safras</option>
+                      <option value="Equipe">Funcionários & Equipe</option>
+                      <option value="Relatórios">Relatórios Executivos & PDF</option>
+                      <option value="Backup">Banco de Dados & Backup</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-700 block">
+                  <label className="text-[11px] font-bold text-wf-text-primary block">
                     Nível de Urgência
                   </label>
-                  <select
-                    value={urgencia}
-                    onChange={(e) => setUrgencia(e.target.value)}
-                    className="w-full px-3 py-2 text-xs text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#237a32] shadow-xs cursor-pointer"
-                  >
-                    <option value="baixa">Baixa (Dúvida operacional de rotina)</option>
-                    <option value="normal">Normal (Solicitação de suporte padrão)</option>
-                    <option value="alta">Alta (Impacto parcial em lançamentos)</option>
-                    <option value="critica">Crítica (Parada de colheita ou pesagem)</option>
-                  </select>
+                  <div className="skeuo-input-inset">
+                    <select
+                      value={urgencia}
+                      onChange={(e) => setUrgencia(e.target.value)}
+                      className="cursor-pointer"
+                    >
+                      <option value="baixa">Baixa (Dúvida operacional de rotina)</option>
+                      <option value="normal">Normal (Solicitação de suporte padrão)</option>
+                      <option value="alta">Alta (Impacto parcial em lançamentos)</option>
+                      <option value="critica">Crítica (Parada de colheita ou pesagem)</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-700 block">
+                <label className="text-[11px] font-bold text-wf-text-primary block">
                   Descrição Detalhada da Ocorrência *
                 </label>
-                <textarea
-                  rows={3}
-                  value={mensagem}
-                  onChange={(e) => setMensagem(e.target.value)}
-                  placeholder="Explique o que aconteceu, código do brinco/trator ou o que precisa de auxílio técnico..."
-                  required
-                  className="w-full px-3.5 py-2.5 text-xs text-slate-800 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#237a32] focus:ring-2 focus:ring-[#237a32]/10 shadow-xs resize-none"
-                />
+                <div className="skeuo-input-inset h-auto py-2 items-start">
+                  <textarea
+                    rows={3}
+                    value={mensagem}
+                    onChange={(e) => setMensagem(e.target.value)}
+                    placeholder="Explique o que aconteceu, código do brinco/trator ou o que precisa de auxílio técnico..."
+                    required
+                    className="resize-none"
+                  />
+                </div>
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-1">
                 <button
                   type="submit"
                   disabled={enviando}
-                  className="px-5 py-2 bg-[#237a32] hover:bg-[#185824] text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-[#237a32]/20 flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
+                  className="btn-gel-green px-5 h-9 text-xs"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{enviando ? 'Enviando Chamado...' : 'Registrar Chamado'}</span>
@@ -260,25 +266,25 @@ export default function ProducerSupportModal({ isOpen, onClose }) {
             </form>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2 text-slate-600">
-              <Server className="w-4 h-4 text-emerald-600" />
-              <span>Conexão Servidor Local (Porta 3000): <strong>Operacional (12ms)</strong></span>
+          <div className="skeuo-slot p-3.5 flex items-center justify-between text-xs gap-2">
+            <div className="flex items-center gap-2 text-wf-text-secondary">
+              <Server className="w-4 h-4 text-wf-emerald-gel shrink-0" />
+              <span>Conexão Servidor Local (Porta 3000): <strong className="text-wf-text-primary">Operacional (12ms)</strong></span>
             </div>
-            <span className="text-[11px] font-bold text-[#237a32] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
+            <span className="skeuo-badge skeuo-badge--online skeuo-badge--sm">
               SLA 99.9%
             </span>
           </div>
         </div>
 
-        <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between text-xs">
-          <span className="text-[11px] text-slate-500">
-            Pressione <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[10px] font-mono font-bold">Esc</kbd> para fechar.
+        <div className="skeuo-popover-footer px-5 py-3.5 flex items-center justify-between text-xs shrink-0">
+          <span className="text-[11px] text-wf-text-secondary">
+            Pressione <kbd className="skeuo-keycap">Esc</kbd> para fechar.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 font-semibold rounded-xl text-slate-700 transition-colors shadow-xs cursor-pointer"
+            className="btn-metallic px-4 h-8 text-xs"
           >
             Fechar Suporte
           </button>
