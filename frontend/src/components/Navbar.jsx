@@ -9,7 +9,7 @@ export default function Navbar({ searchTerm = '', onSearchChange, user, onNaviga
   const farmName = user?.fazenda || 'Fazenda WebFarm';
 
   return (
-    <header className="skeuo-topbar px-6 lg:px-8 py-3 sticky top-0 z-20 flex items-center justify-between gap-4 shrink-0">
+    <header className="skeuo-topbar h-[72px] px-6 lg:px-8 sticky top-0 z-40 overflow-visible flex items-center justify-between gap-4 shrink-0">
       <div className="flex flex-col min-w-0">
         <h1 className="font-wf-heading text-[15px] font-bold text-wf-text-primary tracking-tight text-emboss-light truncate">
           Olá, {firstName}

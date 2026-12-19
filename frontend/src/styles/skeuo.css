@@ -19,8 +19,11 @@
   font-family: var(--wf-font-body);
 }
 
-.skeuo-card {
+.skeuo-card:not(.absolute):not(.fixed) {
   position: relative;
+}
+
+.skeuo-card {
   background-color: var(--wf-parchment);
   background-image:
     radial-gradient(rgba(140, 126, 98, 0.065) 1px, transparent 0),
@@ -724,7 +727,9 @@ input[type="checkbox"]:focus-visible + .skeuo-checkbox-box {
 }
 
 .skeuo-topbar {
+  height: var(--wf-topbar-height);
   min-height: var(--wf-topbar-height);
+  overflow: visible;
   background: linear-gradient(180deg, #F5EFE1 0%, var(--wf-parchment) 100%);
   border-bottom: 2px solid var(--wf-walnut-wood);
   box-shadow:
