@@ -80,7 +80,7 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
       <div className="flex flex-col flex-1 overflow-y-auto px-4 pt-4 pb-3 gap-4">
         {/* Cabeçalho WebFarm 2.0 em moldura de madeira polida */}
         <div className="skeuo-wood rounded-xl p-2.5 flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-lg bg-[#1E4627] border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
+          <div className="w-10 h-10 rounded-lg bg-wf-deep-forest border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
             <img
               src="/assets/skeuo/webfarm-emblem.svg"
               alt="Logo WebFarm"
@@ -114,7 +114,7 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
             title="Ver e Gerenciar Perfil da Fazenda"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-md bg-[#2D7A3A]/45 text-[#B9E6A8] flex items-center justify-center shrink-0 border border-[#66B04E]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+              <div className="skeuo-icon-capsule skeuo-icon-capsule--forest w-7 h-7 rounded-md">
                 <MapPin className="w-3.5 h-3.5" />
               </div>
               <div className="min-w-0">
@@ -156,10 +156,8 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
                 <span className="flex-1 text-left truncate">{item.label}</span>
                 {item.badge && (
                   <span
-                    className={`text-[10px] font-bold py-0.5 px-1.5 rounded ${
-                      isActive
-                        ? 'bg-[#14301B]/60 text-white'
-                        : 'bg-[#14301B]/60 text-[#B9D8B3]'
+                    className={`skeuo-forest-counter ${
+                      isActive ? 'text-white' : ''
                     }`}
                   >
                     {item.badge}
@@ -188,10 +186,10 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
         <div className="skeuo-wood rounded-lg p-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="relative shrink-0">
-              <div className="w-9 h-9 rounded-full bg-[#14301B] border border-[#5C3D24] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center text-wf-parchment-light font-wf-heading text-xs font-bold">
+              <div className="w-9 h-9 rounded-full bg-wf-deep-forest border border-wf-walnut-wood shadow-[inset_0_1px_2px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center text-wf-parchment-light font-wf-heading text-xs font-bold">
                 {initials}
               </div>
-              <span className="led-online absolute -bottom-0.5 -right-0.5 border border-[#14301B]" />
+              <span className="led-online absolute -bottom-0.5 -right-0.5 border border-wf-deep-forest" />
             </div>
             <div className="min-w-0">
               <p className="font-wf-heading text-[12px] font-bold text-wf-parchment-light leading-tight truncate">
@@ -207,7 +205,7 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
             type="button"
             onClick={onLogout}
             title="Sair do sistema"
-            className="p-1.5 text-[#F6ECE0]/80 hover:text-white hover:bg-[#14301B]/60 rounded-md transition-colors cursor-pointer shrink-0"
+            className="skeuo-wood-icon-btn shrink-0"
           >
             <LogOut className="w-4 h-4" />
           </button>

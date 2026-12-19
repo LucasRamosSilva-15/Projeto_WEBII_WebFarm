@@ -242,7 +242,7 @@ export default function RecentActivityTable() {
                           className={
                             item.isToday
                               ? 'led-online'
-                              : 'w-2 h-2 rounded-full bg-wf-border-control inline-block shrink-0'
+                              : 'led-muted'
                           }
                         />
                         <span className="tabular-nums">{item.time}</span>
@@ -263,10 +263,10 @@ export default function RecentActivityTable() {
                     <td className="text-wf-text-secondary whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <div
-                          className={`w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center border ${
+                          className={`skeuo-avatar-chip ${
                             item.isHighlightInitial
-                              ? 'bg-wf-emerald-gel text-white border-[#1A4E23]'
-                              : 'bg-wf-inset-cream text-wf-text-primary border-wf-border-control'
+                              ? 'skeuo-avatar-chip--emerald'
+                              : ''
                           }`}
                         >
                           {item.userInitial}

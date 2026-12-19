@@ -289,7 +289,7 @@ export default function ModulesGrid({ onNavigateModule }) {
                       <Icon
                         className={`w-4 h-4 ${
                           temAlertasCriticos
-                            ? 'text-[#B83A3A]'
+                            ? 'text-wf-danger'
                             : alertas.length > 0
                             ? 'text-wf-warning-amber'
                             : 'text-wf-emerald-gel'
@@ -310,7 +310,7 @@ export default function ModulesGrid({ onNavigateModule }) {
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`text-xs font-bold whitespace-nowrap ${
-                        temAlertasCriticos ? 'text-[#7A1E1E]' : 'text-wf-emerald-gel-dark'
+                        temAlertasCriticos ? 'text-wf-danger' : 'text-wf-emerald-gel-dark'
                       }`}
                     >
                       {item.footerInfo}
@@ -366,12 +366,12 @@ export default function ModulesGrid({ onNavigateModule }) {
       </div>
 
       {modalAberto && (
-        <div className="fixed inset-0 z-50 bg-[#0E2413]/65 backdrop-blur-xs flex items-center justify-center p-4 animate-backdrop-in">
-          <div className="skeuo-card skeuo-card--login max-w-lg w-full p-6 animate-modal-in">
-            <div className="flex items-center justify-between border-b border-wf-border-stitch pb-4 mb-4 relative z-10">
+        <div className="fixed inset-0 z-50 skeuo-modal-backdrop flex items-center justify-center p-4 animate-backdrop-in">
+          <div className="skeuo-card skeuo-card--popover max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh] animate-modal-in">
+            <div className="skeuo-popover-header px-6 py-4 flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="skeuo-icon-capsule">
-                  <AlertTriangle className="w-4 h-4 text-wf-warning-amber" />
+                <div className="skeuo-icon-capsule skeuo-icon-capsule--warning">
+                  <AlertTriangle className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="font-wf-heading text-base font-bold text-wf-text-primary text-emboss-light">
@@ -391,7 +391,7 @@ export default function ModulesGrid({ onNavigateModule }) {
               </button>
             </div>
 
-            <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-1 relative z-10">
+            <div className="skeuo-popover-list skeuo-scrollbar p-6 space-y-3 max-h-[60vh] overflow-y-auto flex-1">
               {alertas.length === 0 ? (
                 <div className="py-8 text-center flex flex-col items-center">
                   <div className="skeuo-icon-capsule mb-2">
@@ -447,7 +447,7 @@ export default function ModulesGrid({ onNavigateModule }) {
               )}
             </div>
 
-            <div className="pt-4 mt-4 border-t border-wf-border-stitch flex items-center justify-between relative z-10">
+            <div className="skeuo-popover-footer px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => handleResolverAlerta('relatorios')}

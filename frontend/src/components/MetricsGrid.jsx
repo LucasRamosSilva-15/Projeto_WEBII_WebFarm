@@ -111,7 +111,7 @@ export default function MetricsGrid() {
                       m.isCurrency
                         ? 'text-[17.5px] xl:text-[18.5px] tracking-tight'
                         : 'text-[26px]'
-                    } ${m.isNegative ? 'text-[#8F1D1D]' : 'text-wf-text-primary'}`}
+                    } ${m.isNegative ? 'text-wf-danger' : 'text-wf-text-primary'}`}
                   >
                     {m.value}
                   </span>
@@ -120,7 +120,7 @@ export default function MetricsGrid() {
                       m.isCurrency
                         ? 'text-[10.5px] font-bold'
                         : 'text-[12px]'
-                    } ${m.isNegative ? 'text-[#8F1D1D]' : 'text-wf-text-secondary'}`}
+                    } ${m.isNegative ? 'text-wf-danger' : 'text-wf-text-secondary'}`}
                   >
                     {m.unit}
                   </span>
@@ -143,13 +143,13 @@ export default function MetricsGrid() {
                     ? 'led-danger'
                     : m.activeDot
                     ? 'led-online'
-                    : 'w-2 h-2 rounded-full bg-wf-border-control inline-block shrink-0'
+                    : 'led-muted'
                 }
               />
               <span
                 className={`text-[10px] font-bold truncate ${
                   m.isNegative
-                    ? 'text-[#7A1E1E]'
+                    ? 'text-wf-danger'
                     : m.activeDot
                     ? 'text-wf-emerald-gel-dark'
                     : 'text-wf-text-secondary'

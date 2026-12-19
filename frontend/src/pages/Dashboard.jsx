@@ -18,7 +18,7 @@ export default function Dashboard({ onNavigate, onLogout, user }) {
   };
 
   return (
-    <div className="skeuo-main-canvas min-h-screen flex antialiased selection:bg-[#66B04E]/30 selection:text-[#1F2D21]">
+    <div className="skeuo-main-canvas min-h-screen flex antialiased selection:bg-wf-fresh-leaf/30 selection:text-wf-text-primary">
       <Sidebar
         activeModule="dashboard"
         onSelectModule={handleSelectModule}

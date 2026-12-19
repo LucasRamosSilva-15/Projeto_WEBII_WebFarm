@@ -126,6 +126,11 @@
     border-color: #A8C89E;
   }
 
+  .skeuo-slot--danger {
+    background: linear-gradient(180deg, #FDECEC 0%, #F7D8D8 100%);
+    border-color: var(--wf-danger-border);
+  }
+
   /* --------------------------------------------------------------------------
      2. Botões Primários em Gel Esmeralda (.btn-gel-green)
      -------------------------------------------------------------------------- */
@@ -689,6 +694,18 @@
     flex-shrink: 0;
   }
 
+  .led-muted {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    display: inline-block;
+    background: radial-gradient(circle at 35% 30%, #E6DEC8 0%, var(--wf-border-control) 60%, #8E836D 100%);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      0 1px 1px rgba(30, 42, 31, 0.16);
+    flex-shrink: 0;
+  }
+
   /* --------------------------------------------------------------------------
      8. Checkbox Rebaixado / Gel Esmeralda (.skeuo-checkbox)
      -------------------------------------------------------------------------- */
@@ -1164,6 +1181,165 @@
     border-color: var(--wf-border-control);
     background: linear-gradient(180deg, #FBF8F0 0%, #E4DCC6 100%);
     color: var(--wf-text-primary);
+  }
+
+  .skeuo-icon-capsule--forest {
+    border-color: rgba(102, 176, 78, 0.48);
+    background: linear-gradient(180deg, #2D6F39 0%, #1F5229 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 2px 4px rgba(8, 20, 10, 0.35);
+    color: #C7EBB8;
+  }
+
+  /* --------------------------------------------------------------------------
+     13. Controles Compactos, Gráficos, Modais & Toasts
+     -------------------------------------------------------------------------- */
+  .skeuo-wood-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid #352010;
+    background: linear-gradient(180deg, #6E4A2E 0%, var(--wf-walnut-wood) 55%, var(--wf-walnut-wood-dark) 100%);
+    box-shadow:
+      0 1px 3px rgba(14, 10, 6, 0.38),
+      inset 0 1px 0 rgba(255, 232, 200, 0.25);
+    color: #F6F1E4;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.14s ease, border-color 0.14s ease;
+  }
+
+  .skeuo-wood-icon-btn:hover {
+    filter: brightness(1.12);
+    border-color: #8A5E3B;
+    color: #FFFFFF;
+  }
+
+  .skeuo-wood-icon-btn:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(18, 10, 4, 0.55);
+  }
+
+  .skeuo-forest-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid #0F2614;
+    background: linear-gradient(180deg, #1B4223 0%, #14301B 100%);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 1px 0 rgba(255, 255, 255, 0.12);
+    font-family: var(--wf-font-body);
+    font-weight: 700;
+    font-size: 10px;
+    color: #C7EBB8;
+  }
+
+  .skeuo-avatar-chip {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--wf-font-body);
+    font-size: 10px;
+    font-weight: 700;
+    border: 1px solid var(--wf-border-control);
+    background: linear-gradient(180deg, #FBF8F0 0%, var(--wf-inset-cream) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.78),
+      0 1px 2px rgba(30, 42, 31, 0.12);
+    color: var(--wf-text-primary);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    flex-shrink: 0;
+  }
+
+  .skeuo-avatar-chip--emerald {
+    border-color: #1A4E23;
+    background: linear-gradient(180deg, #338540 0%, var(--wf-emerald-gel) 55%, var(--wf-emerald-gel-dark) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 1px 3px rgba(14, 42, 20, 0.28);
+    color: #FFFFFF;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .skeuo-modal-backdrop {
+    background-color: rgba(14, 34, 18, 0.74);
+  }
+
+  .skeuo-tooltip {
+    background: linear-gradient(180deg, #214B2A 0%, #14301B 100%);
+    border: 1px solid #3E6D46;
+    border-radius: 8px;
+    box-shadow:
+      0 10px 22px rgba(10, 22, 12, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    color: var(--wf-parchment-light);
+    font-family: var(--wf-font-body);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .skeuo-bar-gel {
+    border: 1px solid #1A4E23;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, var(--wf-emerald-gel-light) 0%, var(--wf-emerald-gel) 55%, var(--wf-emerald-gel-dark) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 1px 3px rgba(14, 42, 20, 0.22);
+  }
+
+  .skeuo-bar-gel:hover {
+    filter: brightness(1.07);
+  }
+
+  .skeuo-bar-danger {
+    border: 1px solid #6E1515;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, #D9534F 0%, #B83A3A 55%, var(--wf-danger) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 1px 3px rgba(96, 20, 20, 0.22);
+  }
+
+  .skeuo-bar-danger:hover {
+    filter: brightness(1.06);
+  }
+
+  .skeuo-progress-track {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--wf-border-control);
+    background: linear-gradient(180deg, #D8CEB6 0%, var(--wf-inset-cream) 100%);
+    box-shadow: var(--wf-shadow-inset);
+    overflow: hidden;
+  }
+
+  .skeuo-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, var(--wf-emerald-gel-light) 0%, var(--wf-emerald-gel) 55%, var(--wf-emerald-gel-dark) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    transition: width 0.5s ease;
+  }
+
+  .skeuo-toast {
+    background: linear-gradient(180deg, #FAF6EC 0%, var(--wf-parchment) 100%);
+    border: 1.5px solid #9D8F74;
+    border-radius: 10px;
+    box-shadow:
+      0 12px 26px rgba(14, 28, 16, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
   }
 
   .skeuo-groove {
