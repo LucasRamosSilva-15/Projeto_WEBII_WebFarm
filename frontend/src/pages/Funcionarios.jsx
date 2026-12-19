@@ -365,61 +365,64 @@ export default function Funcionarios({ onNavigate, onLogout, user }) {
           </StaggerItem>
         </StaggerContainer>
 
+        <div className="sticky bottom-5 z-30 flex justify-end px-6 pb-4 pointer-events-none">
+          <div className="relative flex flex-col items-end pointer-events-auto">
+            <PopoverMotion
+              isOpen={isBottomMenuOpen}
+              direction="up"
+              style={{ transformOrigin: 'bottom right' }}
+              className="absolute bottom-full right-0 mb-3 skeuo-card skeuo-card--popover p-2 w-56 space-y-1"
+            >
+              <button
+                type="button"
+                onClick={handleOpenAddModal}
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover hover:text-wf-emerald-gel-dark rounded-md transition-colors cursor-pointer text-left"
+              >
+                <Plus className="w-4 h-4 text-wf-emerald-gel-dark" />
+                <span>Adicionar Funcionário</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFilterFuncao('todas');
+                  setSearchTerm('');
+                  setIsBottomMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover rounded-md transition-colors cursor-pointer text-left"
+              >
+                <ArrowUpDown className="w-4 h-4 text-wf-text-secondary" />
+                <span>Limpar Filtros</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  handleExportarFuncionarios();
+                  setIsBottomMenuOpen(false);
+                }}
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover rounded-md transition-colors cursor-pointer text-left"
+              >
+                <MoreVertical className="w-4 h-4 text-wf-text-secondary" />
+                <span>Relatório de Equipe</span>
+              </button>
+            </PopoverMotion>
+
+            <button
+              type="button"
+              onClick={() => setIsBottomMenuOpen(!isBottomMenuOpen)}
+              className="btn-gel-green rounded-full py-2.5 px-5 h-auto text-xs"
+            >
+              <Users className="w-4 h-4" />
+              <span>Opções de Equipe</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  isBottomMenuOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+
         <Footer user={user} />
-      </div>
-
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end">
-        <PopoverMotion
-          isOpen={isBottomMenuOpen}
-          direction="up"
-          className="mb-3 skeuo-card skeuo-card--popover p-2 w-56 space-y-1"
-        >
-            <button
-              type="button"
-              onClick={handleOpenAddModal}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover hover:text-wf-emerald-gel-dark rounded-md transition-colors cursor-pointer text-left"
-            >
-              <Plus className="w-4 h-4 text-wf-emerald-gel-dark" />
-              <span>Adicionar Funcionário</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setFilterFuncao('todas');
-                setSearchTerm('');
-                setIsBottomMenuOpen(false);
-              }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover rounded-md transition-colors cursor-pointer text-left"
-            >
-              <ArrowUpDown className="w-4 h-4 text-wf-text-secondary" />
-              <span>Limpar Filtros</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                handleExportarFuncionarios();
-                setIsBottomMenuOpen(false);
-              }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-wf-text-primary hover:bg-wf-parchment-hover rounded-md transition-colors cursor-pointer text-left"
-            >
-              <MoreVertical className="w-4 h-4 text-wf-text-secondary" />
-              <span>Relatório de Equipe</span>
-            </button>
-        </PopoverMotion>
-
-        <button
-          type="button"
-          onClick={() => setIsBottomMenuOpen(!isBottomMenuOpen)}
-          className="btn-gel-green rounded-full py-2.5 px-5 h-auto text-xs"
-        >
-          <Users className="w-4 h-4" />
-          <span>Opções de Equipe</span>
-          <ChevronDown
-            className={`w-3.5 h-3.5 transition-transform duration-200 ${
-              isBottomMenuOpen ? 'rotate-180' : ''
-            }`}
-          />
-        </button>
       </div>
 
       <ModalMotion
