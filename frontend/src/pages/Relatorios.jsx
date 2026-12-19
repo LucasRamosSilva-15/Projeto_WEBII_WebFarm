@@ -23,7 +23,8 @@ import {
   Activity,
   List,
   RefreshCw,
-  ArrowUpDown
+  ArrowUpDown,
+  User
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
@@ -453,6 +454,25 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
     showToast(`Exportação de ${filteredLogs.length} registros de auditoria concluída!`, 'success');
   };
 
+  const parseLogTimestamp = (value) => {
+    if (!value) return 0;
+    const str = String(value).trim();
+    const brMatch = str.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:[,\s]+(\d{2}):(\d{2})(?::(\d{2}))?)?/);
+    if (brMatch) {
+      const [, dd, mm, yyyy, hh = '0', min = '0', ss = '0'] = brMatch;
+      return new Date(
+        Number(yyyy),
+        Number(mm) - 1,
+        Number(dd),
+        Number(hh),
+        Number(min),
+        Number(ss)
+      ).getTime();
+    }
+    const parsed = Date.parse(str);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  };
+
   const filteredLogs = historicoLogs
     .filter((log) => {
       const term = searchTerm.toLowerCase();
@@ -466,8 +486,12 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
       return matchesSearch && matchesModulo;
     })
     .sort((a, b) => {
-      const idA = a.id || 0;
-      const idB = b.id || 0;
+      const diff = parseLogTimestamp(a.data) - parseLogTimestamp(b.data);
+      if (diff !== 0) {
+        return sortOrder === 'desc' ? -diff : diff;
+      }
+      const idA = Number(a.id) || 0;
+      const idB = Number(b.id) || 0;
       return sortOrder === 'desc' ? idB - idA : idA - idB;
     });
 
@@ -720,12 +744,12 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
 
               <div className="skeuo-card p-4 sm:p-5 relative">
                 <div className="flex flex-wrap items-center justify-between gap-2.5 relative z-10">
-                  <div className="skeuo-input-inset w-full sm:w-64 justify-between">
+                  <div className="skeuo-input-inset w-full sm:w-72 justify-between shrink-0">
                     <div className="flex items-center gap-2 min-w-0 flex-1">
                       <Search className="w-3.5 h-3.5 text-wf-text-secondary shrink-0" />
                       <input
                         type="text"
-                        placeholder="Filtrar por ação, operador ou protocolo..."
+                        placeholder="Buscar ação, operador ou WF-..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="text-xs"
@@ -905,7 +929,7 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                 </div>
               </div>
             ) : (
-              <div className="skeuo-card p-6 space-y-6 relative">
+              <div className="skeuo-card p-5 sm:p-6 relative">
                 {filteredLogs.length === 0 ? (
                   <div className="py-12 text-center text-wf-text-secondary text-xs flex flex-col items-center gap-2 relative z-10">
                     <div className="skeuo-icon-capsule">
@@ -916,34 +940,76 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                     </p>
                   </div>
                 ) : (
-                  <div className="relative pl-6 space-y-5 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-wf-border-stitch z-10">
-                    {filteredLogs.map((log) => {
+                  <div className="relative z-10">
+                    {filteredLogs.map((log, idx) => {
                       const theme = getModuleTimelineStyle(log.modulo);
+                      const isFirst = idx === 0;
+                      const isLast = idx === filteredLogs.length - 1;
 
                       return (
-                        <div key={log.id} className="relative group">
-                          <span
-                            className={`absolute -left-[25px] top-3 w-3 h-3 ${theme.dotClass} border border-wf-parchment transition-transform group-hover:scale-125`}
-                          />
-                          <div className="skeuo-slot p-4 transition-colors">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
-                              <div className="flex items-center gap-2 flex-wrap">
+                        <div
+                          key={log.id}
+                          className={`flex items-stretch group ${!isLast ? 'pb-5' : ''}`}
+                        >
+                          {/* Coluna esquerda (desktop): Data e Protocolo alinhados à direita do trilho */}
+                          <div className="hidden md:flex md:w-36 md:shrink-0 flex-col items-end text-right pt-2.5 pr-1 gap-1.5">
+                            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-wf-text-primary tabular-nums">
+                              <Clock className="w-3 h-3 text-wf-emerald-gel-dark shrink-0" />
+                              <span>{log.data}</span>
+                            </div>
+                            {log.protocolo && (
+                              <span className="skeuo-badge skeuo-badge--category skeuo-badge--sm font-mono text-[10px]">
+                                {log.protocolo}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Coluna central: Trilho groove + Anel LED centralizado + Conector horizontal */}
+                          <div
+                            className="w-11 sm:w-12 shrink-0 relative flex justify-center"
+                            aria-hidden="true"
+                          >
+                            {!isFirst && (
+                              <span
+                                className="absolute top-0 h-[20px] left-1/2 -translate-x-1/2 w-[3px] bg-wf-inset-cream border-x border-wf-border-table/75 shadow-[inset_1px_0_1px_rgba(30,42,31,0.22)]"
+                              />
+                            )}
+                            {!isLast && (
+                              <span
+                                className="absolute top-[20px] bottom-0 left-1/2 -translate-x-1/2 w-[3px] bg-wf-inset-cream border-x border-wf-border-table/75 shadow-[inset_1px_0_1px_rgba(30,42,31,0.22)]"
+                              />
+                            )}
+                            <span
+                              className="hidden sm:block absolute left-[34px] right-0 top-[19px] h-[2px] bg-wf-border-table shadow-[0_1px_0_rgba(255,255,255,0.72)]"
+                            />
+                            <span
+                              className="block sm:hidden absolute left-[32px] right-0 top-[19px] h-[2px] bg-wf-border-table shadow-[0_1px_0_rgba(255,255,255,0.72)]"
+                            />
+                            <span className="relative z-10 mt-[10px] w-5 h-5 rounded-full bg-wf-parchment-light border border-wf-border-control shadow-[0_1px_3px_rgba(30,42,31,0.2),inset_0_1px_0_rgba(255,255,255,0.85)] flex items-center justify-center transition-transform group-hover:scale-110">
+                              <span className={theme.dotClass} />
+                            </span>
+                          </div>
+
+                          {/* Coluna direita: Card compacto do evento */}
+                          <div className="skeuo-slot p-4 flex-1 min-w-0 transition-colors">
+                            <div className="flex items-start justify-between gap-3 mb-1.5">
+                              <div className="flex items-center gap-2 flex-wrap min-w-0">
                                 <span className={theme.badgeClass}>
                                   {log.modulo}
                                 </span>
-                                <h4 className="font-wf-heading text-sm font-bold text-wf-text-primary">
+                                <h4 className="font-wf-heading text-sm font-bold text-wf-text-primary leading-snug">
                                   {log.acao}
                                 </h4>
                               </div>
-                              <div className="flex items-center gap-2 text-xs text-wf-text-secondary">
-                                <div className="flex items-center gap-1 tabular-nums">
-                                  <Clock className="w-3.5 h-3.5 text-wf-emerald-gel-dark" />
+                              <div className="flex items-center gap-2 shrink-0">
+                                <div className="inline-flex md:hidden items-center gap-1 text-[11px] font-bold text-wf-text-secondary tabular-nums">
+                                  <Clock className="w-3 h-3 text-wf-emerald-gel-dark" />
                                   <span>{log.data}</span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => setDeleteTarget(log)}
-                                  className="btn-metallic w-7 h-7 p-0"
+                                  className="btn-metallic w-7 h-7 p-0 shrink-0"
                                   title="Remover Registro"
                                 >
                                   <Trash2 className="w-3.5 h-3.5 text-wf-danger" />
@@ -951,15 +1017,26 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                               </div>
                             </div>
 
-                            <p className="text-xs text-wf-text-secondary leading-relaxed mb-3">{log.detalhes}</p>
+                            <p className="text-xs text-wf-text-secondary leading-relaxed mb-3">
+                              {log.detalhes}
+                            </p>
 
                             <div className="skeuo-groove-divider mb-2.5" />
-                            <div className="flex items-center justify-between text-[11px] text-wf-text-secondary">
-                              <div className="flex items-center gap-1.5">
-                                <span className="led-muted" />
-                                <span>Operador: <strong className="text-wf-text-primary font-semibold">{log.responsavel}</strong></span>
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-wf-text-secondary">
+                              <div className="inline-flex items-center gap-1.5 min-w-0">
+                                <User className="w-3.5 h-3.5 text-wf-text-secondary shrink-0" />
+                                <span className="truncate">
+                                  Operador:{' '}
+                                  <strong className="text-wf-text-primary font-semibold">
+                                    {log.responsavel}
+                                  </strong>
+                                </span>
                               </div>
-                              <span className="font-mono text-wf-text-secondary">{log.protocolo}</span>
+                              {log.protocolo && (
+                                <span className="skeuo-badge skeuo-badge--category skeuo-badge--sm font-mono text-[10px] md:hidden shrink-0">
+                                  {log.protocolo}
+                                </span>
+                              )}
                             </div>
                           </div>
                         </div>
