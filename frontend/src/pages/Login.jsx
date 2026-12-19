@@ -118,11 +118,11 @@ export default function Login({ onLogin, onNavigateRegister }) {
             transition={{ duration: 0.32, ease: [0.2, 0, 0, 1] }}
             className="skeuo-wood rounded-xl px-3 py-2 inline-flex items-center gap-3"
           >
-            <div className="w-10 h-10 rounded-lg bg-wf-deep-forest border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
+            <div className="skeuo-wood w-10 h-10 rounded-lg p-1 flex items-center justify-center shrink-0">
               <img
-                src="/assets/skeuo/webfarm-emblem.svg"
-                alt="Emblema WebFarm"
-                className="w-7 h-7 object-contain emblem-shadow"
+                src="/images/logo_webFarm_1.svg"
+                alt="Logo WebFarm"
+                className="w-full h-full object-contain rounded bg-wf-parchment-light p-0.5"
               />
             </div>
             <div className="flex flex-col leading-tight pr-1">

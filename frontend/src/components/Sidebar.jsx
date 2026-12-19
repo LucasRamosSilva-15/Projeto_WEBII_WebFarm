@@ -80,11 +80,11 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
       <div className="flex flex-col flex-1 overflow-y-auto skeuo-scrollbar px-4 pt-4 pb-3 gap-4">
         {/* Cabeçalho WebFarm 2.0 em moldura de madeira polida */}
         <div className="skeuo-wood rounded-xl p-2.5 flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-lg bg-wf-deep-forest border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
+          <div className="skeuo-wood w-10 h-10 rounded-lg p-1 flex items-center justify-center shrink-0">
             <img
-              src="/assets/skeuo/webfarm-emblem.svg"
+              src="/images/logo_webFarm_1.svg"
               alt="Logo WebFarm"
-              className="w-7 h-7 object-contain emblem-shadow"
+              className="w-full h-full object-contain rounded bg-wf-parchment-light p-0.5"
             />
           </div>
           <div className="flex flex-col min-w-0">
