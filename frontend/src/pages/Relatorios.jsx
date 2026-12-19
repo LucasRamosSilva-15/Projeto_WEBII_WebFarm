@@ -949,10 +949,14 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                       return (
                         <div
                           key={log.id}
-                          className={`flex items-stretch group ${!isLast ? 'pb-5' : ''}`}
+                          className="flex items-stretch group"
                         >
                           {/* Coluna esquerda (desktop): Data e Protocolo alinhados à direita do trilho */}
-                          <div className="hidden md:flex md:w-36 md:shrink-0 flex-col items-end text-right pt-2.5 pr-1 gap-1.5">
+                          <div
+                            className={`hidden md:flex md:w-36 md:shrink-0 flex-col items-end text-right pt-2.5 pr-1 gap-1.5 ${
+                              !isLast ? 'pb-5' : 'pb-0'
+                            }`}
+                          >
                             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-wf-text-primary tabular-nums">
                               <Clock className="w-3 h-3 text-wf-emerald-gel-dark shrink-0" />
                               <span>{log.data}</span>
@@ -966,7 +970,7 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
 
                           {/* Coluna central: Trilho groove + Anel LED centralizado + Conector horizontal */}
                           <div
-                            className="w-11 sm:w-12 shrink-0 relative flex justify-center"
+                            className="w-11 sm:w-12 shrink-0 self-stretch relative flex justify-center"
                             aria-hidden="true"
                           >
                             {!isFirst && (
@@ -991,7 +995,8 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                           </div>
 
                           {/* Coluna direita: Card compacto do evento */}
-                          <div className="skeuo-slot p-4 flex-1 min-w-0 transition-colors">
+                          <div className={`flex-1 min-w-0 ${!isLast ? 'pb-5' : 'pb-0'}`}>
+                            <div className="skeuo-slot p-4 transition-colors">
                             <div className="flex items-start justify-between gap-3 mb-1.5">
                               <div className="flex items-center gap-2 flex-wrap min-w-0">
                                 <span className={theme.badgeClass}>
@@ -1037,6 +1042,7 @@ export default function Relatorios({ onNavigate, onLogout, user }) {
                                   {log.protocolo}
                                 </span>
                               )}
+                            </div>
                             </div>
                           </div>
                         </div>
