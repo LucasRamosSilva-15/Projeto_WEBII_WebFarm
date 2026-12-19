@@ -18,7 +18,7 @@ export default function Dashboard({ onNavigate, onLogout, user }) {
   };
 
   return (
-    <div className="bg-[#f8fafc] text-slate-800 selection:bg-[#237a32]/20 selection:text-[#185824] min-h-screen flex antialiased">
+    <div className="skeuo-main-canvas min-h-screen flex antialiased selection:bg-[#66B04E]/30 selection:text-[#1F2D21]">
       <Sidebar
         activeModule="dashboard"
         onSelectModule={handleSelectModule}
@@ -34,34 +34,34 @@ export default function Dashboard({ onNavigate, onLogout, user }) {
           onNavigate={onNavigate}
         />
 
-        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold text-[#237a32] uppercase tracking-wider">
+        <main className="flex-1 p-6 lg:p-8 max-w-[1280px] w-full mx-auto flex flex-col gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] font-bold text-wf-emerald-gel uppercase tracking-[0.06em] text-emboss-light">
                 Visão Consolidada
               </span>
-              <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="font-wf-heading text-[26px] sm:text-[28px] font-bold text-wf-text-primary tracking-tight leading-[1.2] text-emboss-light">
                 Painel Central de Operações
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-[13px] text-wf-text-secondary leading-[1.45]">
                 Indicadores chave de pecuária, lavoura, maquinários e saúde financeira.
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3 shrink-0 pb-0.5">
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg shadow-xs transition-colors cursor-pointer"
+                className="btn-metallic px-3.5 h-9"
               >
-                <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                <Calendar className="w-3.5 h-3.5 text-wf-text-secondary shrink-0" />
                 <span>Safra Atual 24/25</span>
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate && onNavigate('animais')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#237a32] hover:bg-[#185824] rounded-lg shadow-xs shadow-[#237a32]/20 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+                className="btn-gel-green px-4 h-9"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5 shrink-0" />
                 <span>Novo Registro</span>
               </button>
             </div>
@@ -69,14 +69,14 @@ export default function Dashboard({ onNavigate, onLogout, user }) {
 
           <MetricsGrid />
 
+          <RecentActivityTable />
+
           <GraficosDesempenho onNavigate={onNavigate} />
 
           <ModulesGrid onNavigateModule={handleSelectModule} />
-
-          <RecentActivityTable />
         </main>
 
-        <Footer />
+        <Footer user={user} />
       </div>
     </div>
   );

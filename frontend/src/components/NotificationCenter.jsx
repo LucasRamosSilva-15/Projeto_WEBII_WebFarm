@@ -228,17 +228,17 @@ export default function NotificationCenter({ onNavigate, user }) {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-all duration-200 cursor-pointer bell-hover active:scale-95 group"
+        className="btn-metallic w-9 h-9 p-0 relative bell-hover"
         title="Central de Notificações"
       >
-        <Bell className="w-4 h-4 bell-icon transition-colors" />
+        <Bell className="w-4 h-4 bell-icon text-wf-text-primary transition-colors" />
 
         {unreadCount > 0 && (
           <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: [1, 1.12, 1] }}
             transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 0.8 }}
-            className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#237a32] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center border-2 border-white shadow-xs"
+            className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-wf-emerald-gel text-white text-[9.5px] font-bold rounded-full flex items-center justify-center border border-[#14301B] shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
           >
             {unreadCount > 9 ? '9+' : unreadCount}
           </motion.span>
@@ -253,11 +253,11 @@ export default function NotificationCenter({ onNavigate, user }) {
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 30 }}
             style={{ transformOrigin: 'top right' }}
-            className="absolute right-0 mt-3 w-80 sm:w-96 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 z-50 overflow-hidden"
+            className="skeuo-card absolute right-0 mt-3 w-80 sm:w-96 z-50 overflow-hidden"
           >
-          <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div className="p-4 border-b border-wf-border-stitch/70 flex items-center justify-between relative z-10">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-slate-900">Notificações</span>
+              <span className="text-sm font-wf-heading font-bold text-wf-text-primary">Notificações</span>
               {unreadCount > 0 && (
                 <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-[#185824] text-[10px] font-bold">
                   {unreadCount} nova{unreadCount > 1 ? 's' : ''}
@@ -288,37 +288,45 @@ export default function NotificationCenter({ onNavigate, user }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-1 px-4 pt-2.5 pb-2 bg-slate-50/70 border-b border-slate-100 text-xs">
-            <button
-              type="button"
-              onClick={() => setActiveTab('todas')}
-              className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
-                activeTab === 'todas'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Todas ({notifications.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('naoLidas')}
-              className={`px-3 py-1 rounded-lg font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeTab === 'naoLidas'
-                  ? 'bg-white text-[#185824] shadow-xs'
-                  : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              <span>Não lidas</span>
-              {unreadCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-[#237a32] text-white text-[9px] font-bold flex items-center justify-center">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
+          <div className="flex items-center gap-1.5 px-4 pt-2.5 pb-2 bg-[#E4DCC6]/55 border-b border-wf-border-stitch/70 text-xs relative z-10">
+            <div className="skeuo-segmented">
+              <button
+                type="button"
+                onClick={() => setActiveTab('todas')}
+                className={
+                  activeTab === 'todas'
+                    ? 'skeuo-segmented-item--active'
+                    : 'skeuo-segmented-item'
+                }
+              >
+                Todas ({notifications.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('naoLidas')}
+                className={`${
+                  activeTab === 'naoLidas'
+                    ? 'skeuo-segmented-item--active'
+                    : 'skeuo-segmented-item'
+                } inline-flex items-center gap-1.5`}
+              >
+                <span>Não lidas</span>
+                {unreadCount > 0 && (
+                  <span
+                    className={`w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center ${
+                      activeTab === 'naoLidas'
+                        ? 'bg-[#14301B]/60 text-white'
+                        : 'bg-wf-emerald-gel text-white'
+                    }`}
+                  >
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
 
-          <div className="max-h-[340px] overflow-y-auto divide-y divide-slate-100/80">
+          <div className="max-h-[340px] overflow-y-auto divide-y divide-wf-border-stitch/50 relative z-10">
             {listaExibida.length === 0 ? (
               <div className="py-10 px-4 text-center flex flex-col items-center justify-center">
                 <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-2">

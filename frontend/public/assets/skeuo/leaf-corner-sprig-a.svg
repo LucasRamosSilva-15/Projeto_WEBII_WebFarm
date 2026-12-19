@@ -1,0 +1,46 @@
+<svg viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sa-stem" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2D5722"></stop>
+                  <stop offset="55%" stop-color="#488234"></stop>
+                  <stop offset="100%" stop-color="#64A649"></stop>
+                </linearGradient>
+                <linearGradient id="sa-back" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+                  <stop offset="0%" stop-color="#68B24E"></stop>
+                  <stop offset="52%" stop-color="#3E7A30"></stop>
+                  <stop offset="100%" stop-color="#1E461A"></stop>
+                </linearGradient>
+                <linearGradient id="sa-mid" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+                  <stop offset="0%" stop-color="#8AD668"></stop>
+                  <stop offset="48%" stop-color="#5AA841"></stop>
+                  <stop offset="100%" stop-color="#2B6422"></stop>
+                </linearGradient>
+                <linearGradient id="sa-front" x1="0.08" y1="0.05" x2="0.92" y2="0.95">
+                  <stop offset="0%" stop-color="#94DD72"></stop>
+                  <stop offset="46%" stop-color="#5EAA44"></stop>
+                  <stop offset="100%" stop-color="#2B6422"></stop>
+                </linearGradient>
+                <linearGradient id="sa-gloss" x1="0.1" y1="0" x2="0.8" y2="0.9">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"></stop>
+                  <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.06"></stop>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Caule curvo espesso na base e afilado na junção das 3 folhas -->
+              <path d="M22 106 C34 94, 44 79, 54 60 L58 49 L62 51 C54 71, 43 90, 26 108 C24 109, 21 108, 22 106 Z" fill="url(#sa-stem)"></path>
+              <!-- Folha traseira direita (mais escura para separação de planos) -->
+              <path d="M57 59 C65 46, 84 37, 109 39 C117 40, 122 43, 125 46 C115 59, 98 69, 80 68 C69 67, 61 64, 57 59 Z" fill="url(#sa-back)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M59 57 C68 46, 86 39, 122 45 C103 50, 82 54, 59 57 Z" fill="url(#sa-gloss)"></path>
+              <path d="M60 58 C78 51, 99 47, 121 46" stroke="rgba(194, 238, 156, 0.48)" stroke-width="0.85" stroke-linecap="round"></path>
+              <path d="M74 53 L83 45 M89 50 L98 43 M82 52 L92 59 M97 49 L106 54" stroke="rgba(194, 238, 156, 0.34)" stroke-width="0.5" stroke-linecap="round"></path>
+              <!-- Folha superior (plano médio) -->
+              <path d="M55 54 C50 37, 57 18, 77 8 C84 4, 91 3, 95 4 C95 18, 87 35, 74 47 C67 53, 60 55, 55 54 Z" fill="url(#sa-mid)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M56 51 C53 35, 61 19, 92 6 C79 20, 68 35, 56 51 Z" fill="url(#sa-gloss)"></path>
+              <path d="M57 52 C66 37, 77 22, 92 6" stroke="rgba(194, 238, 156, 0.50)" stroke-width="0.95" stroke-linecap="round"></path>
+              <path d="M66 38 L62 27 M74 28 L71 18 M70 34 L81 32 M78 24 L88 21" stroke="rgba(194, 238, 156, 0.35)" stroke-width="0.5" stroke-linecap="round"></path>
+              <!-- Folha frontal esquerda (maior e mais iluminada) -->
+              <path d="M53 64 C34 58, 21 42, 24 23 C25 16, 28 11, 31 8 C44 15, 56 30, 58 49 C59 57, 56 62, 53 64 Z" fill="url(#sa-front)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M51 61 C36 55, 25 38, 31 10 C38 25, 45 43, 51 61 Z" fill="url(#sa-gloss)"></path>
+              <path d="M52 61 C45 45, 38 28, 31 10" stroke="rgba(194, 238, 156, 0.52)" stroke-width="1" stroke-linecap="round"></path>
+              <path d="M45 45 L32 41 M40 34 L29 29 M46 40 L54 33 M41 29 L48 22" stroke="rgba(194, 238, 156, 0.38)" stroke-width="0.55" stroke-linecap="round"></path>
+            </svg>

@@ -9,7 +9,6 @@ import {
   Users,
   Wheat,
   FileText,
-  ShieldCheck,
   LogOut
 } from 'lucide-react';
 import FarmProfileModal from './FarmProfileModal';
@@ -30,11 +29,13 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
     window.addEventListener('webfarm:farm-updated', handleFarmChange);
     return () => window.removeEventListener('webfarm:farm-updated', handleFarmChange);
   }, [user?.fazenda]);
+
   const initials = user?.nome
     ? user.nome.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase()
     : 'WF';
   const userName = user?.nome || 'Produtor Rural';
   const userRole = user?.perfil || 'Administrador';
+
   const menuItems = [
     {
       id: 'dashboard',
@@ -75,60 +76,63 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
   ];
 
   return (
-    <aside className="w-[268px] min-h-screen shrink-0 bg-[#0b2411] text-slate-200 flex flex-col justify-between border-r border-emerald-950/60 sticky top-0 h-screen z-30 shadow-xl shadow-black/15 select-none">
-      <div className="flex flex-col flex-1 overflow-y-auto px-4 pt-5 pb-3">
-        <div className="flex items-center gap-3 px-2 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-white backdrop-blur-md border border-white/20 overflow-hidden flex items-center justify-center shadow-md shadow-black/25 p-0.5 shrink-0">
+    <aside className="skeuo-sidebar min-h-screen text-wf-parchment-light flex flex-col justify-between sticky top-0 h-screen z-30 select-none">
+      <div className="flex flex-col flex-1 overflow-y-auto px-4 pt-4 pb-3 gap-4">
+        {/* Cabeçalho WebFarm 2.0 em moldura de madeira polida */}
+        <div className="skeuo-wood rounded-xl p-2.5 flex items-center gap-3 shrink-0">
+          <div className="w-10 h-10 rounded-lg bg-[#1E4627] border border-[#3E6D46] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0 p-1">
             <img
-              src="/images/logo_webFarm_1.svg"
+              src="/assets/skeuo/webfarm-emblem.svg"
               alt="Logo WebFarm"
-              className="w-full h-full object-cover rounded-lg"
+              className="w-7 h-7 object-contain emblem-shadow"
             />
           </div>
-          <div className="flex flex-col">
+          <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-xl font-bold tracking-tight text-white leading-none">
+              <span className="font-wf-heading text-[17px] font-bold tracking-tight text-wf-parchment-light leading-none text-emboss-dark">
                 WebFarm
               </span>
-              <span className="text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded-md bg-[#237a32] text-white/95 uppercase border border-white/10 leading-none">
+              <span className="skeuo-version-pill">
                 2.0
               </span>
             </div>
-            <span className="text-[10px] text-emerald-200/60 font-medium tracking-wide mt-1">
-              Gestão Agropecuária e Serviços
+            <span className="text-[9.5px] font-bold uppercase tracking-[0.05em] text-[#E4DCC6] mt-1 truncate">
+              Agro &amp; Services
             </span>
           </div>
         </div>
 
-        <div className="mb-6 px-1">
-          <label className="text-[10px] font-semibold tracking-wider uppercase text-emerald-300/50 block mb-1.5 px-1">
+        {/* Propriedade Ativa */}
+        <div>
+          <span className="text-[9px] font-bold tracking-[0.06em] uppercase text-[#9DC598] block mb-1.5 px-1">
             Propriedade Ativa
-          </label>
+          </span>
           <button
             type="button"
             onClick={() => setIsFarmProfileOpen(true)}
-            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 transition-all duration-200 text-left group cursor-pointer active:scale-95"
+            className="skeuo-sidebar-panel w-full flex items-center justify-between p-2.5 text-left group cursor-pointer hover:border-[#66B04E]/60 transition-colors"
             title="Ver e Gerenciar Perfil da Fazenda"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-[#237a32]/40 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/20">
+              <div className="w-7 h-7 rounded-md bg-[#2D7A3A]/45 text-[#B9E6A8] flex items-center justify-center shrink-0 border border-[#66B04E]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
                 <MapPin className="w-3.5 h-3.5" />
               </div>
-              <div className="truncate">
-                <p className="text-xs font-semibold text-white group-hover:text-emerald-200 transition-colors truncate">
+              <div className="min-w-0">
+                <p className="font-wf-heading text-[13px] font-bold text-wf-parchment-light group-hover:text-white transition-colors truncate">
                   {currentFarmName}
                 </p>
-                <p className="text-[10px] text-emerald-200/60 truncate">
+                <p className="text-[10px] text-[#B9D8B3] truncate">
                   {user?.email || 'Propriedade Ativa'}
                 </p>
               </div>
             </div>
-            <ChevronsUpDown className="w-3.5 h-3.5 text-emerald-200/50 group-hover:text-white shrink-0 ml-1" />
+            <ChevronsUpDown className="w-3.5 h-3.5 text-[#9DC598] group-hover:text-white shrink-0 ml-1" />
           </button>
         </div>
 
-        <nav className="space-y-1">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300/40 px-3 pb-1">
+        {/* Navegação em Madeira / Gel */}
+        <nav className="flex flex-col gap-2" aria-label="Módulos do Sistema">
+          <p className="text-[9px] font-bold uppercase tracking-[0.06em] text-[#9DC598] px-1">
             Módulos do Sistema
           </p>
 
@@ -140,25 +144,23 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
               <button
                 key={item.id}
                 type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => onSelectModule && onSelectModule(item.id)}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs tracking-wide transition-all duration-200 text-left cursor-pointer active:scale-[0.98] ${isActive
-                  ? 'bg-gradient-to-r from-[#237a32]/35 to-transparent text-white border-l-4 border-[#237a32] font-semibold shadow-sm translate-x-0.5'
-                  : 'text-emerald-100/75 hover:text-white hover:bg-white/[0.08] hover:translate-x-1 font-medium group'
-                  }`}
+                className={`skeuo-wood-btn ${isActive ? 'skeuo-wood-btn--active' : ''}`}
               >
                 <Icon
-                  className={`w-4 h-4 transition-transform duration-200 ${isActive
-                    ? 'text-emerald-300 scale-105'
-                    : 'text-emerald-300/60 group-hover:text-emerald-300 group-hover:scale-110'
-                    }`}
+                  className={`w-4 h-4 shrink-0 ${
+                    isActive ? 'text-white' : 'text-wf-parchment'
+                  }`}
                 />
-                <span className="flex-1">{item.label}</span>
+                <span className="flex-1 text-left truncate">{item.label}</span>
                 {item.badge && (
                   <span
-                    className={`text-[10px] font-semibold py-0.5 px-1.5 rounded-md ${isActive
-                      ? 'bg-[#237a32] text-white'
-                      : 'bg-white/10 text-emerald-200'
-                      }`}
+                    className={`text-[10px] font-bold py-0.5 px-1.5 rounded ${
+                      isActive
+                        ? 'bg-[#14301B]/60 text-white'
+                        : 'bg-[#14301B]/60 text-[#B9D8B3]'
+                    }`}
                   >
                     {item.badge}
                   </span>
@@ -167,43 +169,45 @@ export default function Sidebar({ activeModule = 'dashboard', onSelectModule, on
             );
           })}
         </nav>
-
-        <div className="mt-6 p-3 rounded-xl bg-gradient-to-br from-white/[0.05] to-transparent border border-white/10 text-[11px] text-emerald-200/70">
-          <div className="flex items-center gap-1.5 text-emerald-300 font-semibold mb-1">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Ambiente Seguro</span>
-          </div>
-          <p className="text-[10px] text-emerald-100/60 leading-relaxed">
-            Sincronização em tempo real ativa com armazenamento em nuvem.
-          </p>
-        </div>
       </div>
 
-      <div className="p-3 border-t border-emerald-950/80 bg-black/20">
-        <div className="flex items-center justify-between p-2 rounded-xl bg-white/[0.04] border border-white/5">
+      {/* Rodapé da Sidebar: Ambiente Seguro + Card do Produtor em Madeira */}
+      <div className="px-4 pb-4 pt-2 flex flex-col gap-2.5 shrink-0">
+        <div className="skeuo-sidebar-panel border-dashed border-[#4E7B55]/65 px-3 py-2 flex items-center gap-2.5">
+          <span className="led-online" />
+          <div className="min-w-0">
+            <span className="text-[11px] font-bold text-[#D2E2CE] block leading-tight">
+              Ambiente Seguro • SSL
+            </span>
+            <span className="text-[9.5px] text-[#9DC598] block leading-tight mt-0.5 truncate">
+              Sincronização em nuvem ativa
+            </span>
+          </div>
+        </div>
+
+        <div className="skeuo-wood rounded-lg p-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="relative shrink-0">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#237a32] to-emerald-400 p-[1.5px]">
-                <div className="w-full h-full rounded-full bg-[#185824] flex items-center justify-center text-white text-xs font-bold">
-                  {initials}
-                </div>
+              <div className="w-9 h-9 rounded-full bg-[#14301B] border border-[#5C3D24] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center text-wf-parchment-light font-wf-heading text-xs font-bold">
+                {initials}
               </div>
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#0b2411] rounded-full" />
+              <span className="led-online absolute -bottom-0.5 -right-0.5 border border-[#14301B]" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-white leading-tight truncate">
+              <p className="font-wf-heading text-[12px] font-bold text-wf-parchment-light leading-tight truncate">
                 {userName}
               </p>
-              <span className="inline-block mt-0.5 px-1.5 py-0.2 bg-emerald-400/20 text-emerald-300 text-[9px] font-medium rounded border border-emerald-400/30">
+              <span className="text-[10px] text-[#E4DCC6] leading-tight block truncate">
                 {userRole}
               </span>
             </div>
           </div>
+
           <button
             type="button"
             onClick={onLogout}
             title="Sair do sistema"
-            className="p-1.5 text-emerald-200/50 hover:text-rose-300 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-[#F6ECE0]/80 hover:text-white hover:bg-[#14301B]/60 rounded-md transition-colors cursor-pointer shrink-0"
           >
             <LogOut className="w-4 h-4" />
           </button>

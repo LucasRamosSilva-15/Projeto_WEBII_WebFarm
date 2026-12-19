@@ -1,0 +1,39 @@
+<svg viewBox="0 0 80 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ba-stem" x1="0.5" y1="1" x2="0.5" y2="0">
+                  <stop offset="0%" stop-color="#2D5722"></stop>
+                  <stop offset="100%" stop-color="#5B9E41"></stop>
+                </linearGradient>
+                <linearGradient id="ba-left" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
+                  <stop offset="0%" stop-color="#9BE374"></stop>
+                  <stop offset="22%" stop-color="#8AD668"></stop>
+                  <stop offset="56%" stop-color="#5AA841"></stop>
+                  <stop offset="100%" stop-color="#2B6422"></stop>
+                </linearGradient>
+                <linearGradient id="ba-right" x1="0.85" y1="0.05" x2="0.15" y2="0.95">
+                  <stop offset="0%" stop-color="#95DE70"></stop>
+                  <stop offset="22%" stop-color="#8AD668"></stop>
+                  <stop offset="58%" stop-color="#54A13C"></stop>
+                  <stop offset="100%" stop-color="#2B6422"></stop>
+                </linearGradient>
+                <linearGradient id="ba-gloss" x1="0.1" y1="0" x2="0.8" y2="0.9">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"></stop>
+                  <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.05"></stop>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Base em Y suave onde os dois brotos se encontram -->
+              <path d="M38.5 60 C38.8 52, 38.8 46, 36.5 41 L43.5 41 C41.2 46, 41.2 52, 41.5 60 C41.5 61.5, 38.5 61.5, 38.5 60 Z" fill="url(#ba-stem)"></path>
+              <!-- Broto esquerdo -->
+              <path d="M39 43 C27 38, 18 26, 20 13 C20 10, 21 9, 23 9 C33 14, 41 25, 41 38 C41 41, 40 42, 39 43 Z" fill="url(#ba-left)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M38 40 C28 35, 21 24, 23 11 C29 19, 34 29, 38 40 Z" fill="url(#ba-gloss)"></path>
+              <path d="M38.5 40 C33.5 30, 28.5 20, 23.5 11.5" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.6" stroke-linecap="round"></path>
+              <path d="M38 40 C33 30, 28 20, 23 11" stroke="rgba(194, 238, 156, 0.52)" stroke-width="0.9" stroke-linecap="round"></path>
+              <path d="M33 30 L26 27 M29 23 L24 20 M34 29 L37 24" stroke="rgba(194, 238, 156, 0.35)" stroke-width="0.5" stroke-linecap="round"></path>
+              <!-- Broto direito -->
+              <path d="M41 43 C42 30, 50 18, 60 12 C62 11, 63 12, 63 15 C63 28, 54 39, 43 43 C42 43, 41 43, 41 43 Z" fill="url(#ba-right)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M42 40 C44 29, 50 19, 61 13 C55 22, 48 31, 42 40 Z" fill="url(#ba-gloss)"></path>
+              <path d="M42.5 41 C48.5 32, 54.5 22, 61 14" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.6" stroke-linecap="round"></path>
+              <path d="M42 41 C48 32, 54 22, 60.5 13.5" stroke="rgba(194, 238, 156, 0.50)" stroke-width="0.9" stroke-linecap="round"></path>
+              <path d="M48 32 L54 29 M53 24 L58 21 M47 30 L45 25" stroke="rgba(194, 238, 156, 0.34)" stroke-width="0.5" stroke-linecap="round"></path>
+            </svg>

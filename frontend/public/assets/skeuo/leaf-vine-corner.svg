@@ -1,0 +1,51 @@
+<svg viewBox="0 0 144 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="vc-stem" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2D5722"></stop>
+                  <stop offset="55%" stop-color="#4B8B36"></stop>
+                  <stop offset="100%" stop-color="#6EB250"></stop>
+                </linearGradient>
+                <linearGradient id="vc-leaf-bright" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+                  <stop offset="0%" stop-color="#8AD668"></stop>
+                  <stop offset="52%" stop-color="#5AA841"></stop>
+                  <stop offset="100%" stop-color="#2B6422"></stop>
+                </linearGradient>
+                <linearGradient id="vc-leaf-mid" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+                  <stop offset="0%" stop-color="#7ECA5B"></stop>
+                  <stop offset="52%" stop-color="#4E9837"></stop>
+                  <stop offset="100%" stop-color="#26591E"></stop>
+                </linearGradient>
+                <linearGradient id="vc-leaf-deep" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+                  <stop offset="0%" stop-color="#72BC50"></stop>
+                  <stop offset="52%" stop-color="#458B31"></stop>
+                  <stop offset="100%" stop-color="#214E1B"></stop>
+                </linearGradient>
+                <linearGradient id="vc-gloss" x1="0.1" y1="0" x2="0.9" y2="0.9">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"></stop>
+                  <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.04"></stop>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Vinha em curva S orgânica suave -->
+              <path d="M18 102 C34 88, 42 64, 65 48 C86 33, 105 29, 122 17" stroke="url(#vc-stem)" stroke-width="2.1" stroke-linecap="round"></path>
+              <!-- Folha 1 (inferior esquerda, escala média-grande) -->
+              <path d="M35 79 C23 73, 17 59, 22 44 C23 41, 25 38, 27 37 C37 44, 43 58, 40 72 C39 76, 37 78, 35 79 Z" fill="url(#vc-leaf-mid)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M34 77 C24 70, 19 56, 26 39 C32 51, 35 64, 34 77 Z" fill="url(#vc-gloss)"></path>
+              <path d="M35 76 C31 63, 29 51, 27 39" stroke="rgba(194, 238, 156, 0.50)" stroke-width="0.85" stroke-linecap="round"></path>
+              <path d="M31 63 L24 58 M30 53 L24 48 M32 59 L38 54" stroke="rgba(194, 238, 156, 0.35)" stroke-width="0.5" stroke-linecap="round"></path>
+              <!-- Folha 2 (inferior direita, plano mais profundo) -->
+              <path d="M51 60 C60 51, 75 49, 90 55 C93 57, 95 59, 96 61 C87 71, 72 74, 59 68 C54 66, 51 63, 51 60 Z" fill="url(#vc-leaf-deep)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M53 60 C62 52, 76 51, 94 60 C80 62, 65 61, 53 60 Z" fill="url(#vc-gloss)"></path>
+              <path d="M54 61 C67 59, 80 60, 93 61" stroke="rgba(194, 238, 156, 0.48)" stroke-width="0.85" stroke-linecap="round"></path>
+              <path d="M67 60 L74 54 M79 60 L86 55 M71 60 L78 66" stroke="rgba(194, 238, 156, 0.34)" stroke-width="0.5" stroke-linecap="round"></path>
+              <!-- Folha 3 (superior esquerda, maior e bem iluminada) -->
+              <path d="M68 45 C58 31, 60 15, 73 5 C75 3, 78 2, 81 2 C87 14, 86 30, 76 41 C73 44, 70 45, 68 45 Z" fill="url(#vc-leaf-bright)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M68 42 C60 29, 62 14, 79 4 C76 17, 73 30, 68 42 Z" fill="url(#vc-gloss)"></path>
+              <path d="M69 42 C73 29, 76 16, 80 4" stroke="rgba(194, 238, 156, 0.52)" stroke-width="0.9" stroke-linecap="round"></path>
+              <path d="M73 28 L66 22 M76 18 L70 12 M74 25 L82 22 M77 15 L83 13" stroke="rgba(194, 238, 156, 0.36)" stroke-width="0.5" stroke-linecap="round"></path>
+              <!-- Folha 4 (ponta terminal menor e afilada) -->
+              <path d="M107 24 C109 14, 117 8, 128 7 C130 7, 131 8, 131 10 C128 19, 121 26, 112 27 C109 27, 108 26, 107 24 Z" fill="url(#vc-leaf-bright)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M108 23 C111 15, 118 9, 129 9 C122 15, 115 19, 108 23 Z" fill="url(#vc-gloss)"></path>
+              <path d="M109 24 C116 18, 122 13, 129 9" stroke="rgba(194, 238, 156, 0.50)" stroke-width="0.8" stroke-linecap="round"></path>
+              <path d="M116 19 L115 13 M122 14 L121 10" stroke="rgba(194, 238, 156, 0.34)" stroke-width="0.45" stroke-linecap="round"></path>
+            </svg>

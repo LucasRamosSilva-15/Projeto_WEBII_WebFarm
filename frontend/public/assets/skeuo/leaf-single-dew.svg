@@ -1,0 +1,39 @@
+<svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sd-stem" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#315E24"></stop>
+                  <stop offset="100%" stop-color="#589A3E"></stop>
+                </linearGradient>
+                <radialGradient id="sd-leaf" cx="0.35" cy="0.32" r="0.75">
+                  <stop offset="0%" stop-color="#8AD668"></stop>
+                  <stop offset="52%" stop-color="#5AA841"></stop>
+                  <stop offset="100%" stop-color="#2B6422"></stop>
+                </radialGradient>
+                <linearGradient id="sd-gloss" x1="0.1" y1="0.1" x2="0.8" y2="0.8">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"></stop>
+                  <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.05"></stop>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+                <radialGradient id="sd-dew" cx="0.36" cy="0.3" r="0.68">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"></stop>
+                  <stop offset="38%" stop-color="#E7FCE0" stop-opacity="0.58"></stop>
+                  <stop offset="78%" stop-color="#5AA841" stop-opacity="0.32"></stop>
+                  <stop offset="100%" stop-color="#1E4A19" stop-opacity="0.62"></stop>
+                </radialGradient>
+              </defs>
+              <path d="M22 115 C30 108, 36 100, 42 91" stroke="url(#sd-stem)" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M39 93 C28 74, 30 48, 48 33 C66 19, 92 17, 114 21 C116 22, 117 23, 116 25 C106 49, 96 73, 78 88 C63 100, 48 100, 39 93 Z" fill="url(#sd-leaf)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M40 90 C31 72, 33 49, 49 35 C66 22, 90 20, 112 23 C89 45, 65 68, 40 90 Z" fill="url(#sd-gloss)"></path>
+              <path d="M41 91 C61 72, 85 49, 113 24" stroke="rgba(194, 238, 156, 0.52)" stroke-width="1" stroke-linecap="round"></path>
+              <path d="M55 77 C50 67, 48 58, 49 48 M68 65 C62 54, 60 44, 62 35 M83 51 C77 41, 75 33, 77 26 M61 73 C72 74, 81 73, 90 69 M75 60 C85 60, 93 58, 100 53 M89 47 C97 46, 103 44, 108 39" stroke="rgba(194, 238, 156, 0.36)" stroke-width="0.55" stroke-linecap="round"></path>
+              <!-- Gotícula 1: sombra curva projetada + corpo vítreo + reflexo especular + brilho inferior -->
+              <ellipse cx="64.5" cy="54.8" rx="5.2" ry="3.8" fill="#183D14" fill-opacity="0.38"></ellipse>
+              <ellipse cx="63" cy="52.4" rx="4.9" ry="3.7" fill="url(#sd-dew)" stroke="#1E4627" stroke-opacity="0.25" stroke-width="0.4"></ellipse>
+              <path d="M59.5 54.4 C61.5 55.6, 64.5 55.6, 66.5 54.2" stroke="#D9F9C8" stroke-opacity="0.55" stroke-width="0.6" stroke-linecap="round"></path>
+              <ellipse cx="61.2" cy="50.8" rx="1.6" ry="1" transform="rotate(-24 61.2 50.8)" fill="#FFFFFF" fill-opacity="0.95"></ellipse>
+              <!-- Gotícula 2: menor, com sombra curva projetada e reflexo -->
+              <ellipse cx="84.2" cy="66.5" rx="3.7" ry="2.7" fill="#183D14" fill-opacity="0.36"></ellipse>
+              <ellipse cx="83" cy="64.8" rx="3.5" ry="2.6" fill="url(#sd-dew)" stroke="#1E4627" stroke-opacity="0.25" stroke-width="0.4"></ellipse>
+              <path d="M80.6 66.2 C82 67, 84 67, 85.4 66" stroke="#D9F9C8" stroke-opacity="0.5" stroke-width="0.5" stroke-linecap="round"></path>
+              <ellipse cx="81.8" cy="63.6" rx="1.1" ry="0.7" transform="rotate(-24 81.8 63.6)" fill="#FFFFFF" fill-opacity="0.92"></ellipse>
+            </svg>

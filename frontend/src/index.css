@@ -1,7 +1,11 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/skeuo.css";
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-family: var(--wf-font-body);
+  background-color: var(--wf-parchment);
+  color: var(--wf-text-primary);
   margin: 0;
   padding: 0;
   box-sizing: border-box;

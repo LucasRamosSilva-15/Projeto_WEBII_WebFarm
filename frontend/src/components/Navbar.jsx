@@ -6,46 +6,37 @@ import HelpCenterModal from './HelpCenterModal';
 export default function Navbar({ searchTerm = '', onSearchChange, user, onNavigate }) {
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const firstName = user?.nome ? user.nome.split(' ')[0] : 'Produtor';
+  const farmName = user?.fazenda || 'Fazenda WebFarm';
 
   return (
-    <header className="h-16 px-6 lg:px-8 bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20 flex items-center justify-between gap-4">
-      <div className="flex items-center gap-3 min-w-0">
-        <div>
-          <h1 className="text-sm font-semibold text-slate-800 tracking-tight flex items-center gap-2">
-            <span>Olá, {firstName}</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-500 font-normal text-xs">
-              Quinta-feira, safra 2025/2026
-            </span>
-          </h1>
-        </div>
+    <header className="skeuo-topbar px-6 lg:px-8 py-3 sticky top-0 z-20 flex items-center justify-between gap-4 shrink-0">
+      <div className="flex flex-col min-w-0">
+        <h1 className="font-wf-heading text-[15px] font-bold text-wf-text-primary tracking-tight text-emboss-light truncate">
+          Olá, {firstName}
+        </h1>
+        <p className="text-[11px] text-wf-text-secondary truncate">
+          {farmName} • Quinta-feira, safra 2025/2026
+        </p>
       </div>
 
-      <div className="flex items-center gap-3">
-        <div className="relative hidden md:block w-72 lg:w-80">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-            <Search className="w-4 h-4" />
+      <div className="flex items-center gap-3 shrink-0">
+        <div className="skeuo-input-inset hidden md:flex justify-between w-72 lg:w-80">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            <Search className="w-3.5 h-3.5 text-wf-text-secondary shrink-0" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
+              placeholder="Buscar brinco, operador, trator ou NF..."
+              className="text-[11.5px]"
+            />
           </div>
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
-            placeholder="Buscar brinco, operador, trator ou NF..."
-            className="w-full pl-9 pr-3.5 py-1.5 bg-slate-50 hover:bg-white text-xs text-slate-700 placeholder:text-slate-400 rounded-lg border border-slate-200 focus:outline-none focus:border-[#237a32] focus:ring-2 focus:ring-[#237a32]/10 transition-all shadow-xs"
-          />
-          <div className="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
-            <kbd className="text-[10px] text-slate-400 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded font-mono">
-              ⌘K
-            </kbd>
-          </div>
+          <kbd className="skeuo-keycap">⌘K</kbd>
         </div>
 
-        <div className="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-[#f7fbf8] border border-emerald-200 text-xs font-medium text-[#215f2d]">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#237a32]" />
-          </span>
-          <span className="text-[11px] font-semibold">
+        <div className="skeuo-badge skeuo-badge--online hidden sm:inline-flex">
+          <span className="led-online" />
+          <span className="text-[11px]">
             Ambiente Conectado • Servidores OK
           </span>
         </div>
@@ -55,10 +46,10 @@ export default function Navbar({ searchTerm = '', onSearchChange, user, onNaviga
         <button
           type="button"
           onClick={() => setIsHelpOpen(true)}
-          className="p-2 text-slate-400 hover:text-[#237a32] hover:bg-emerald-50 rounded-xl transition-all duration-200 cursor-pointer active:scale-95"
+          className="btn-metallic w-9 h-9 p-0"
           title="Ajuda & Documentação"
         >
-          <HelpCircle className="w-4 h-4" />
+          <HelpCircle className="w-4 h-4 text-wf-text-primary" />
         </button>
       </div>
 

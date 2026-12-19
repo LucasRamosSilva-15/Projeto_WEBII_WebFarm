@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Layers, TrendingUp, Tractor, Wrench, DollarSign, CheckCircle, Users } from 'lucide-react';
+import { Layers, Tractor, DollarSign, Users } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function MetricsGrid() {
@@ -42,10 +42,9 @@ export default function MetricsGrid() {
       unit: 'cabeças',
       subtext: totalAnimais > 0 ? `${totalAnimais} animais ativos no rebanho` : 'Nenhum animal cadastrado',
       icon: Layers,
-      trendIcon: TrendingUp,
-      iconColor: 'text-[#237a32] bg-emerald-50',
-      borderLeft: 'border-l-4 border-l-[#237a32]',
-      subColor: totalAnimais > 0 ? 'text-emerald-700' : 'text-slate-400'
+      activeDot: totalAnimais > 0,
+      leafSrc: '/assets/skeuo/leaf-single-dew.svg',
+      leafClass: '-bottom-2.5 -right-2 w-12 h-11'
     },
     {
       id: 'maquinas',
@@ -54,22 +53,20 @@ export default function MetricsGrid() {
       unit: 'unidades',
       subtext: totalMaquinas > 0 ? `${totalMaquinas} equipamentos no pátio` : 'Nenhuma máquina cadastrada',
       icon: Tractor,
-      trendIcon: Wrench,
-      iconColor: 'text-slate-700 bg-slate-100',
-      subColor: totalMaquinas > 0 ? 'text-amber-700' : 'text-slate-400'
+      activeDot: totalMaquinas > 0
     },
     {
       id: 'financeiro',
       label: 'Fluxo Financeiro',
       value: `R$ ${saldoLiquido.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
       unit: saldoLiquido >= 0 ? 'saldo' : 'déficit',
-      subtext: (data.financeiro?.totalEntradas > 0 || data.financeiro?.totalSaidas > 0) ? 'Balanço consolidado' : 'Nenhuma movimentação lançada',
+      subtext: (data.financeiro?.totalEntradas > 0 || data.financeiro?.totalSaidas > 0)
+        ? 'Balanço consolidado'
+        : 'Nenhuma movimentação lançada',
       icon: DollarSign,
-      trendIcon: CheckCircle,
-      iconColor: 'text-[#237a32] bg-emerald-50',
-      valueColor: saldoLiquido >= 0 ? 'text-[#237a32]' : 'text-rose-600',
-      unitColor: saldoLiquido >= 0 ? 'text-emerald-800' : 'text-rose-700',
-      subColor: 'text-slate-500'
+      isCurrency: true,
+      isNegative: saldoLiquido < 0,
+      activeDot: data.financeiro?.totalEntradas > 0 || data.financeiro?.totalSaidas > 0
     },
     {
       id: 'equipe',
@@ -78,57 +75,90 @@ export default function MetricsGrid() {
       unit: 'colaboradores',
       subtext: totalFuncionarios > 0 ? `${totalFuncionarios} colaboradores ativos` : 'Nenhum colaborador cadastrado',
       icon: Users,
-      iconColor: 'text-slate-700 bg-slate-100',
-      dotColor: totalFuncionarios > 0 ? 'bg-emerald-500' : 'bg-slate-300',
-      subColor: totalFuncionarios > 0 ? 'text-emerald-700' : 'text-slate-400'
+      activeDot: totalFuncionarios > 0,
+      leafSrc: '/assets/skeuo/leaf-bud-accent.svg',
+      leafClass: '-bottom-2 -right-1.5 w-10 h-9'
     }
   ];
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
       {metrics.map((m) => {
         const Icon = m.icon;
-        const TrendIcon = m.trendIcon;
 
         return (
-          <div
+          <article
             key={m.id}
-            className={`bg-white rounded-2xl p-5 border border-slate-200/90 shadow-xs hover:shadow-lg hover:-translate-y-1 hover:border-[#237a32]/35 transition-all duration-300 ease-out group relative overflow-hidden ${
-              m.borderLeft || ''
-            }`}
+            className="skeuo-card skeuo-card--interactive min-h-[144px] p-5 flex flex-col justify-between relative"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                {m.label}
-              </span>
-              <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center transition-transform duration-300 ease-out group-hover:scale-110 ${m.iconColor}`}
-              >
+            {m.leafSrc && (
+              <img
+                src={m.leafSrc}
+                alt=""
+                aria-hidden="true"
+                className={`leaf-shadow absolute pointer-events-none select-none z-20 ${m.leafClass}`}
+              />
+            )}
+
+            <div className="flex items-start justify-between gap-2 relative z-10">
+              <div className="flex flex-col gap-1 min-w-0">
+                <span className="text-[10px] font-bold text-wf-text-secondary uppercase tracking-[0.06em]">
+                  {m.label}
+                </span>
+                <div className="flex items-baseline gap-1 mt-0.5 flex-wrap">
+                  <span
+                    className={`font-wf-heading font-bold leading-[1.1] tabular-nums text-emboss-light whitespace-nowrap ${
+                      m.isCurrency
+                        ? 'text-[17.5px] xl:text-[18.5px] tracking-tight'
+                        : 'text-[26px]'
+                    } ${m.isNegative ? 'text-[#8F1D1D]' : 'text-wf-text-primary'}`}
+                  >
+                    {m.value}
+                  </span>
+                  <span
+                    className={`whitespace-nowrap ${
+                      m.isCurrency
+                        ? 'text-[10.5px] font-bold'
+                        : 'text-[12px]'
+                    } ${m.isNegative ? 'text-[#8F1D1D]' : 'text-wf-text-secondary'}`}
+                  >
+                    {m.unit}
+                  </span>
+                </div>
+              </div>
+
+              <div className="skeuo-icon-capsule" aria-hidden="true">
                 <Icon className="w-4 h-4" />
               </div>
             </div>
 
             <div
-              className={`text-2xl font-extrabold tracking-tight ${
-                m.valueColor || 'text-slate-900'
+              className={`flex items-center gap-1.5 relative z-10 ${
+                m.leafSrc ? 'pr-6' : ''
               }`}
             >
-              {m.value}{' '}
               <span
-                className={`text-sm font-semibold ${
-                  m.unitColor || 'text-slate-500'
+                className={
+                  m.isNegative
+                    ? 'led-danger'
+                    : m.activeDot
+                    ? 'led-online'
+                    : 'w-2 h-2 rounded-full bg-wf-border-control inline-block shrink-0'
+                }
+              />
+              <span
+                className={`text-[10px] font-bold truncate ${
+                  m.isNegative
+                    ? 'text-[#7A1E1E]'
+                    : m.activeDot
+                    ? 'text-wf-emerald-gel-dark'
+                    : 'text-wf-text-secondary'
                 }`}
               >
-                {m.unit}
+                {m.subtext}
               </span>
             </div>
-
-            <div className={`mt-2.5 flex items-center gap-1.5 text-xs font-medium ${m.subColor}`}>
-              {TrendIcon && <TrendIcon className="w-3.5 h-3.5 shrink-0" />}
-              {m.dotColor && <span className={`w-2 h-2 rounded-full shrink-0 ${m.dotColor}`} />}
-              <span>{m.subtext}</span>
-            </div>
-          </div>
+          </article>
         );
       })}
     </section>

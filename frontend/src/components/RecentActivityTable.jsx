@@ -25,33 +25,18 @@ function getModuleIcon(modulo) {
   }
 }
 
-function getBadgeStyle(modulo) {
-  switch (modulo) {
-    case 'pecuaria':
-      return 'bg-emerald-50 text-[#237a32] border border-emerald-100';
-    case 'financeiro':
-      return 'bg-blue-50 text-blue-700 border border-blue-100';
-    case 'maquinas':
-      return 'bg-amber-50 text-amber-700 border border-amber-100';
-    case 'safra':
-      return 'bg-lime-50 text-lime-800 border border-lime-100';
-    default:
-      return 'bg-slate-50 text-slate-700 border border-slate-200';
-  }
-}
-
-function getStatusStyle(status) {
+function getStatusBadge(status) {
   const st = String(status || '').toLowerCase();
   if (st.includes('conclu') || st.includes('sucesso') || st.includes('fatur') || st.includes('criado')) {
-    return 'text-emerald-700 bg-emerald-50';
+    return { pill: 'skeuo-badge skeuo-badge--online', led: 'led-online' };
   }
-  if (st.includes('andamento') || st.includes('pendent')) {
-    return 'text-amber-700 bg-amber-50';
+  if (st.includes('andamento') || st.includes('pendent') || st.includes('manuten')) {
+    return { pill: 'skeuo-badge skeuo-badge--warning', led: 'led-warning' };
   }
   if (st.includes('cancel') || st.includes('erro') || st.includes('remov')) {
-    return 'text-rose-700 bg-rose-50';
+    return { pill: 'skeuo-badge skeuo-badge--danger', led: 'led-danger' };
   }
-  return 'text-slate-700 bg-slate-100';
+  return { pill: 'skeuo-badge skeuo-badge--category', led: 'led-online' };
 }
 
 function formatRelativeTime(dateString) {
@@ -108,30 +93,31 @@ export default function RecentActivityTable() {
             : rawMod.includes('saf') || rawMod.includes('lav')
             ? 'safra'
             : rawMod;
+          const resolvedStatus =
+            item.tipo_evento === 'criacao'
+              ? 'Criado'
+              : item.tipo_evento === 'remocao'
+              ? 'Removido'
+              : item.status || 'Concluído';
+
           return {
             id: item.id,
             moduleType: normalizedMod,
             time: item.data || relTime,
             badge: item.acao || item.titulo || item.tipo || 'Atividade',
-            badgeStyle: getBadgeStyle(normalizedMod),
             icon: getModuleIcon(normalizedMod),
             description: item.detalhes || item.descricao || item.acao,
             user,
             userInitial,
-            userInitialBg:
-              userInitial === 'L' || userInitial === 'A' || userInitial === 'R'
-                ? 'bg-[#237a32] text-white'
-                : 'bg-slate-200 text-slate-700',
-            status: item.tipo_evento === 'criacao' ? 'Criado' : item.tipo_evento === 'remocao' ? 'Removido' : item.status || 'Concluído',
-            statusStyle: getStatusStyle(item.status || item.tipo_evento),
-            statusIcon: String(item.status || '').toLowerCase().includes('andamento')
-              ? Clock
-              : Check,
+            isHighlightInitial:
+              userInitial === 'L' || userInitial === 'A' || userInitial === 'R' || userInitial === 'H',
+            status: resolvedStatus,
+            statusBadge: getStatusBadge(resolvedStatus || item.tipo_evento),
             isToday: (item.data || '').includes('Hoje') || relTime.startsWith('Hoje')
           };
         });
         setActivities(mapped);
-      } catch (err) {
+      } catch {
         setActivities([]);
       } finally {
         if (active) setLoading(false);
@@ -148,99 +134,140 @@ export default function RecentActivityTable() {
       ? activities
       : activities.filter((a) => a.moduleType === filterModule);
 
+  const filterTabs = [
+    { id: 'todos', label: 'Todos' },
+    { id: 'pecuaria', label: 'Pecuária' },
+    { id: 'maquinas', label: 'Maquinários' },
+    { id: 'financeiro', label: 'Financeiro' },
+    { id: 'safra', label: 'Safra' }
+  ];
+
   return (
-    <section className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-      <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h3 className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#237a32]" />
+    <section className="skeuo-card p-5 sm:p-6 flex flex-col gap-4 relative">
+      {/* Folha vinha deslocada para fora/baixo para não encostar nos botões da última linha */}
+      <img
+        src="/assets/skeuo/leaf-vine-corner.svg"
+        alt=""
+        aria-hidden="true"
+        style={{ bottom: '-10px', right: '-8px' }}
+        className="leaf-shadow absolute w-20 h-14 pointer-events-none select-none z-20"
+      />
+
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 relative z-10">
+        <div className="flex flex-col gap-0.5">
+          <h3 className="text-[10px] font-bold text-wf-text-secondary uppercase tracking-[0.06em] text-emboss-light flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-wf-emerald-gel shrink-0" />
             <span>Atividades e Movimentações Recentes</span>
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-[11.5px] text-wf-text-secondary">
             Histórico auditável de lançamentos de campo, maquinário e financeiro.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-medium text-slate-400">Filtrar por:</span>
-          <select
-            value={filterModule}
-            onChange={(e) => setFilterModule(e.target.value)}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-700 outline-none focus:border-[#237a32] cursor-pointer"
-          >
-            <option value="todos">Todos os Módulos</option>
-            <option value="pecuaria">Pecuária</option>
-            <option value="maquinas">Maquinários</option>
-            <option value="financeiro">Financeiro</option>
-            <option value="safra">Lavoura / Safra</option>
-          </select>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="skeuo-segmented flex-wrap" role="tablist" aria-label="Filtrar atividades por módulo">
+            {filterTabs.map((tab) => {
+              const active = filterModule === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilterModule(tab.id)}
+                  className={
+                    active ? 'skeuo-segmented-item--active' : 'skeuo-segmented-item'
+                  }
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             type="button"
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-100 transition-colors cursor-pointer"
+            className="btn-metallic w-8 h-8 p-0"
             title="Exportar dados CSV/PDF"
+            aria-label="Exportar dados CSV/PDF"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 text-wf-text-primary" />
           </button>
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-slate-50/75 border-b border-slate-100 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-              <th className="py-3 px-5">Data / Hora</th>
-              <th className="py-3 px-5">Módulo</th>
-              <th className="py-3 px-5">Descrição da Atividade</th>
-              <th className="py-3 px-5">Responsável</th>
-              <th className="py-3 px-5 text-right">Status</th>
+      <div className="skeuo-table-frame relative z-10 overflow-x-auto">
+        <table className="skeuo-table">
+          <thead className="skeuo-table-head">
+            <tr>
+              <th>Data / Hora</th>
+              <th>Módulo</th>
+              <th>Descrição da Atividade</th>
+              <th>Responsável</th>
+              <th className="text-right">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-xs">
-            {filtered.length === 0 ? (
+          <tbody>
+            {loading ? (
               <tr>
-                <td colSpan={5} className="py-10 text-center text-slate-400">
+                <td colSpan={5} className="py-8 text-center text-wf-text-secondary text-xs">
+                  Carregando histórico de movimentações...
+                </td>
+              </tr>
+            ) : filtered.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="py-10 text-center text-wf-text-secondary">
                   <div className="flex flex-col items-center justify-center gap-2">
-                    <Clock className="w-8 h-8 text-slate-300" />
-                    <p className="text-sm font-medium text-slate-600">Nenhuma atividade recente registrada</p>
-                    <p className="text-xs text-slate-400">As movimentações realizadas nos módulos aparecerão aqui automaticamente.</p>
+                    <div className="skeuo-icon-capsule">
+                      <Clock className="w-4 h-4" />
+                    </div>
+                    <p className="font-wf-heading text-sm font-bold text-wf-text-primary">
+                      Nenhuma atividade recente registrada
+                    </p>
+                    <p className="text-xs text-wf-text-secondary">
+                      As movimentações realizadas nos módulos aparecerão aqui automaticamente.
+                    </p>
                   </div>
                 </td>
               </tr>
             ) : (
               filtered.map((item) => {
                 const Icon = item.icon;
-                const StatusIcon = item.statusIcon || Check;
 
                 return (
-                  <tr key={item.id} className="hover:bg-emerald-50/50 transition-colors duration-200 group">
-                    <td className="py-3.5 px-5 font-medium text-slate-700 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5">
+                  <tr key={item.id}>
+                    <td className="font-medium text-wf-text-primary whitespace-nowrap">
+                      <div className="flex items-center gap-2">
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            item.isToday ? 'bg-[#237a32]' : 'bg-slate-300'
-                          }`}
+                          className={
+                            item.isToday
+                              ? 'led-online'
+                              : 'w-2 h-2 rounded-full bg-wf-border-control inline-block shrink-0'
+                          }
                         />
-                        <span>{item.time}</span>
+                        <span className="tabular-nums">{item.time}</span>
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-5 whitespace-nowrap">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-semibold text-[11px] ${item.badgeStyle}`}
-                      >
-                        <Icon className="w-3 h-3" />
-                        {item.badge}
+                    <td className="whitespace-nowrap">
+                      <span className="skeuo-badge skeuo-badge--category">
+                        <Icon className="w-3 h-3 text-wf-emerald-gel-dark shrink-0" />
+                        <span>{item.badge}</span>
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-5 text-slate-800 font-medium">
+                    <td className="text-wf-text-primary font-bold">
                       {item.description}
                     </td>
 
-                    <td className="py-3.5 px-5 text-slate-600 whitespace-nowrap">
+                    <td className="text-wf-text-secondary whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <div
-                          className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center ${item.userInitialBg}`}
+                          className={`w-6 h-6 rounded-full text-[10px] font-bold flex items-center justify-center border ${
+                            item.isHighlightInitial
+                              ? 'bg-wf-emerald-gel text-white border-[#1A4E23]'
+                              : 'bg-wf-inset-cream text-wf-text-primary border-wf-border-control'
+                          }`}
                         >
                           {item.userInitial}
                         </div>
@@ -248,12 +275,10 @@ export default function RecentActivityTable() {
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-5 text-right whitespace-nowrap">
-                      <span
-                        className={`inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full ${item.statusStyle}`}
-                      >
-                        <StatusIcon className="w-3 h-3" />
-                        {item.status}
+                    <td className="text-right whitespace-nowrap">
+                      <span className={item.statusBadge.pill}>
+                        <span className={item.statusBadge.led} />
+                        <span>{item.status}</span>
                       </span>
                     </td>
                   </tr>
@@ -264,19 +289,21 @@ export default function RecentActivityTable() {
         </table>
       </div>
 
-      <div className="py-3 px-5 bg-slate-50/60 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <span>Mostrando {filtered.length} lançamentos registrados</span>
-        <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1 pr-10 text-xs text-wf-text-secondary relative z-10">
+        <span className="text-emboss-light">
+          Mostrando {filtered.length} lançamentos registrados
+        </span>
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            className="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-50 cursor-not-allowed"
+            className="btn-metallic px-3 h-7 text-[11px]"
             disabled
           >
             Anterior
           </button>
           <button
             type="button"
-            className="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 cursor-pointer"
+            className="btn-metallic px-3 h-7 text-[11px]"
           >
             Próxima
           </button>

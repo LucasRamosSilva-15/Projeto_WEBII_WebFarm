@@ -1,0 +1,36 @@
+<svg viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sb-stem" x1="0" y1="0.8" x2="1" y2="0.2">
+                  <stop offset="0%" stop-color="#356628"></stop>
+                  <stop offset="55%" stop-color="#53913B"></stop>
+                  <stop offset="100%" stop-color="#6EB04E"></stop>
+                </linearGradient>
+                <linearGradient id="sb-leaf-top" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+                  <stop offset="0%" stop-color="#8AD668"></stop>
+                  <stop offset="50%" stop-color="#5AA841"></stop>
+                  <stop offset="100%" stop-color="#2B6422"></stop>
+                </linearGradient>
+                <linearGradient id="sb-leaf-bot" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
+                  <stop offset="0%" stop-color="#84D162"></stop>
+                  <stop offset="52%" stop-color="#529E3B"></stop>
+                  <stop offset="100%" stop-color="#275B1F"></stop>
+                </linearGradient>
+                <linearGradient id="sb-gloss" x1="0.1" y1="0" x2="0.85" y2="0.85">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"></stop>
+                  <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.05"></stop>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Caule verde-oliva suavemente curvado conectando as duas folhas opostas -->
+              <path d="M16 74 C36 66, 54 58, 72 54" stroke="url(#sb-stem)" stroke-width="2.5" stroke-linecap="round"></path>
+              <!-- Folha inferior-direita (bem proporcionada, cheia, apontando para baixo-direita) -->
+              <path d="M56 60 C66 51, 86 50, 106 60 C114 64, 120 70, 125 76 C110 86, 89 88, 72 79 C62 74, 57 66, 56 60 Z" fill="url(#sb-leaf-bot)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M58 59 C68 52, 88 52, 122 75 C103 73, 81 68, 58 59 Z" fill="url(#sb-gloss)"></path>
+              <path d="M59 61 C79 62, 100 67, 121 75" stroke="rgba(194, 238, 156, 0.48)" stroke-width="0.9" stroke-linecap="round"></path>
+              <path d="M75 62 L85 57 M91 65 L101 61 M78 63 L85 73 M94 67 L102 76" stroke="rgba(194, 238, 156, 0.34)" stroke-width="0.5" stroke-linecap="round"></path>
+              <!-- Folha superior-direita (maior, curva suave apontando para cima-direita) -->
+              <path d="M53 56 C50 36, 65 18, 92 14 C106 12, 120 14, 132 19 C124 38, 105 53, 80 58 C67 61, 57 60, 53 56 Z" fill="url(#sb-leaf-top)" stroke="#1E4627" stroke-opacity="0.22" stroke-width="0.45"></path>
+              <path d="M55 54 C53 36, 68 20, 129 19 C105 33, 81 45, 55 54 Z" fill="url(#sb-gloss)"></path>
+              <path d="M56 55 C78 42, 102 29, 128 20" stroke="rgba(194, 238, 156, 0.52)" stroke-width="1" stroke-linecap="round"></path>
+              <path d="M74 44 L73 31 M90 35 L90 23 M105 28 L106 19 M82 40 L95 44 M97 32 L110 35" stroke="rgba(194, 238, 156, 0.36)" stroke-width="0.55" stroke-linecap="round"></path>
+            </svg>

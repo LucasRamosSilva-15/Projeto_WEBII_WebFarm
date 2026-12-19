@@ -1,0 +1,8 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 20 C10 14, 10 8, 16 8 C18 12, 20 16, 24 18 L40 18 C44 16, 46 12, 48 8 C54 8, 54 14, 50 20 L52 28 C52 32, 48 34, 44 34 L42 48 C42 52, 38 54, 32 54 C26 54, 22 52, 22 48 L20 34 C16 34, 12 32, 12 28 Z" fill="#F8F4E8"></path>
+              <circle cx="26" cy="28" r="2.6" fill="#1E4627"></circle>
+              <circle cx="38" cy="28" r="2.6" fill="#1E4627"></circle>
+              <ellipse cx="32" cy="45" rx="8" ry="4.4" fill="#B9D8B3"></ellipse>
+              <circle cx="29" cy="45" r="1.4" fill="#1E4627"></circle>
+              <circle cx="35" cy="45" r="1.4" fill="#1E4627"></circle>
+            </svg>

@@ -23,9 +23,11 @@
   position: relative;
   background-color: var(--wf-parchment);
   background-image:
-    radial-gradient(rgba(140, 126, 98, 0.06) 1px, transparent 0),
-    linear-gradient(180deg, #F5EFE1 0%, #EFE8D6 65%, #EAE1CB 100%);
-  background-size: 12px 12px, 100% 100%;
+    radial-gradient(rgba(140, 126, 98, 0.065) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 0),
+    linear-gradient(180deg, #F6F0E3 0%, #EFE8D6 65%, #EAE1CB 100%);
+  background-size: 12px 12px, 18px 18px, 100% 100%;
+  background-position: 0 0, 6px 6px, 0 0;
   border: 1px solid var(--wf-border-stitch);
   border-radius: var(--wf-radius-card);
   box-shadow: var(--wf-shadow-parchment);
@@ -39,8 +41,16 @@
   border: 1px dashed var(--wf-border-stitch);
   border-radius: var(--wf-radius-stitch);
   pointer-events: none;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.48);
   z-index: 1;
+}
+
+.skeuo-card--login {
+  border: 2px solid #9D8F74;
+  box-shadow:
+    0 14px 30px rgba(10, 22, 12, 0.45),
+    0 4px 10px rgba(20, 32, 21, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .skeuo-card--highlighted {
@@ -55,14 +65,46 @@
   border-color: rgba(45, 122, 58, 0.34);
 }
 
+.skeuo-card--danger {
+  border: 1.5px solid #B83A3A;
+  box-shadow:
+    0 6px 16px rgba(96, 24, 24, 0.16),
+    0 0 0 2px rgba(184, 58, 58, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.skeuo-card--danger::after {
+  border-color: rgba(184, 58, 58, 0.32);
+}
+
+.skeuo-card--interactive {
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.skeuo-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 22px rgba(22, 34, 23, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.skeuo-card--interactive:active {
+  transform: translateY(0);
+}
+
 .skeuo-slot {
   background-color: var(--wf-parchment-light);
   background-image: linear-gradient(180deg, #FAF7EE 0%, #F1EAD8 100%);
-  border: 1px solid rgba(184, 173, 150, 0.85);
+  border: 1px solid rgba(184, 173, 150, 0.88);
   border-radius: 8px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
     0 2px 5px rgba(30, 42, 31, 0.08);
+}
+
+.skeuo-slot--emerald {
+  background: linear-gradient(180deg, #EFF8EB 0%, #E1F0DC 100%);
+  border-color: #A8C89E;
 }
 
 /* ----------------------------------------------------------------------------
@@ -98,9 +140,14 @@
   left: 2px;
   right: 2px;
   height: 45%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.02) 100%);
   border-radius: 5px 5px 3px 3px;
   pointer-events: none;
+}
+
+.btn-gel-green > * {
+  position: relative;
+  z-index: 1;
 }
 
 .btn-gel-green:hover:not(:disabled):not(.btn-gel-green--disabled),
@@ -257,6 +304,12 @@
   pointer-events: none;
 }
 
+.skeuo-wood-btn--active > *,
+.skeuo-wood-btn[aria-current="page"] > * {
+  position: relative;
+  z-index: 1;
+}
+
 /* ----------------------------------------------------------------------------
    4. Botões Secundários Metálicos (.btn-metallic)
    ---------------------------------------------------------------------------- */
@@ -321,12 +374,12 @@
   border-radius: var(--wf-radius-control);
   border: 1px solid var(--wf-border-control);
   background-color: var(--wf-inset-cream);
-  background-image: linear-gradient(180deg, #DDD3BA 0%, #E4DCC6 38%, #EAE3CF 100%);
+  background-image: linear-gradient(180deg, #DCD2B8 0%, #E4DCC6 38%, #EAE3CF 100%);
   box-shadow: var(--wf-shadow-inset);
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 12px;
+  padding: 0 11px;
   color: var(--wf-text-primary);
   font-family: var(--wf-font-body);
   font-size: 12px;
@@ -339,6 +392,7 @@
   background: transparent;
   border: 0;
   outline: none;
+  box-shadow: none;
   color: var(--wf-text-primary);
   font-family: inherit;
   font-size: inherit;
@@ -347,7 +401,7 @@
 
 .skeuo-input-inset input::placeholder,
 .skeuo-input-inset textarea::placeholder {
-  color: var(--wf-text-secondary);
+  color: #6B746A;
 }
 
 .skeuo-input-inset:focus-within,
@@ -430,6 +484,7 @@
   color: #FFFFFF;
   text-shadow: var(--wf-text-emboss-dark);
   white-space: nowrap;
+  cursor: pointer;
 }
 
 /* ----------------------------------------------------------------------------
@@ -468,6 +523,16 @@
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
+.skeuo-badge--danger {
+  border: 1px solid #D69B9B;
+  background: linear-gradient(180deg, #FDE8E8 0%, #F8D1D1 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(82, 16, 16, 0.1);
+  color: #7A1E1E;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
 .skeuo-badge--category {
   padding: 3px 8px;
   border-radius: 5px;
@@ -482,6 +547,39 @@
   color: #27422B;
 }
 
+.skeuo-mini-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  border: 1px solid #C2B69C;
+  background: linear-gradient(180deg, #F5EFE1 0%, #E5DCC6 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--wf-text-secondary);
+}
+
+.skeuo-version-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  border: 1px solid #9D8F74;
+  background: linear-gradient(180deg, #FCF8EE 0%, #EAE0C8 52%, #D7CCB2 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  font-family: var(--wf-font-heading);
+  font-weight: 700;
+  font-size: 10px;
+  color: #3E2A16;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  line-height: 1.2;
+}
+
 .led-online {
   width: 8px;
   height: 8px;
@@ -489,7 +587,7 @@
   display: inline-block;
   background: radial-gradient(circle at 35% 30%, #B4F598 0%, var(--wf-fresh-leaf) 50%, #2E6826 100%);
   box-shadow:
-    0 0 6px rgba(102, 176, 78, 0.7),
+    0 0 6px rgba(102, 176, 78, 0.75),
     inset 0 1px 1px rgba(255, 255, 255, 0.75);
   flex-shrink: 0;
 }
@@ -506,10 +604,22 @@
   flex-shrink: 0;
 }
 
+.led-danger {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+  background: radial-gradient(circle at 35% 30%, #FCA5A5 0%, #D94646 55%, #8F1D1D 100%);
+  box-shadow:
+    0 0 5px rgba(217, 70, 70, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}
+
 /* ----------------------------------------------------------------------------
    8. Checkbox Rebaixado / Gel Esmeralda (.skeuo-checkbox)
    ---------------------------------------------------------------------------- */
-.skeuo-checkbox {
+.skeuo-checkbox-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -520,6 +630,7 @@
   user-select: none;
 }
 
+.skeuo-checkbox,
 .skeuo-checkbox-box {
   width: 18px;
   height: 18px;
@@ -527,24 +638,46 @@
   border: 1px solid var(--wf-border-control);
   background-color: var(--wf-inset-cream);
   background-image: linear-gradient(180deg, #D9CEB4 0%, #E4DCC6 50%, #ECE5D3 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(58, 50, 34, 0.25),
-    0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: var(--wf-shadow-inset);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  color: #FFFFFF;
+  transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
+.skeuo-checkbox--unchecked {
+  border: 1px solid var(--wf-border-control);
+  background: linear-gradient(180deg, #DCD2B8 0%, #E4DCC6 100%);
+  box-shadow: var(--wf-shadow-inset);
+}
+
+.skeuo-checkbox--checked,
 .skeuo-checkbox-box--checked,
-.skeuo-checkbox input[type="checkbox"]:checked + .skeuo-checkbox-box {
+input[type="checkbox"]:checked + .skeuo-checkbox,
+input[type="checkbox"]:checked + .skeuo-checkbox-box {
   border-color: #1A4E23;
-  background: linear-gradient(180deg, #389046 0%, var(--wf-emerald-gel) 55%, var(--wf-emerald-gel-dark) 100%);
+  background: linear-gradient(180deg, #3A9148 0%, var(--wf-emerald-gel) 55%, var(--wf-emerald-gel-dark) 100%);
   box-shadow:
     0 1px 3px rgba(14, 42, 20, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.38);
   color: #FFFFFF;
+}
+
+.skeuo-checkbox--checked svg,
+.skeuo-checkbox-box--checked svg,
+input[type="checkbox"]:checked + .skeuo-checkbox svg,
+input[type="checkbox"]:checked + .skeuo-checkbox-box svg {
+  color: #FFFFFF;
+  stroke: #FFFFFF;
+  filter: drop-shadow(0 -1px 0 rgba(10, 32, 14, 0.55));
+}
+
+input[type="checkbox"]:focus-visible + .skeuo-checkbox,
+input[type="checkbox"]:focus-visible + .skeuo-checkbox-box {
+  outline: 2px solid var(--wf-emerald-gel);
+  outline-offset: 2px;
 }
 
 /* ----------------------------------------------------------------------------
@@ -583,11 +716,11 @@
 
 .skeuo-sidebar-panel {
   border-radius: 8px;
-  border: 1px solid rgba(10, 26, 14, 0.7);
-  background: linear-gradient(180deg, rgba(20, 48, 26, 0.78) 0%, rgba(15, 36, 20, 0.88) 100%);
+  border: 1px solid rgba(10, 26, 14, 0.72);
+  background: linear-gradient(180deg, rgba(20, 48, 26, 0.82) 0%, rgba(15, 36, 20, 0.9) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 2px 6px rgba(6, 16, 9, 0.28);
+    inset 0 2px 4px rgba(0, 0, 0, 0.42),
+    0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .skeuo-topbar {
@@ -597,6 +730,12 @@
   box-shadow:
     inset 0 -1px 0 rgba(255, 255, 255, 0.72),
     0 3px 8px rgba(30, 42, 31, 0.12);
+}
+
+.skeuo-footer-bar {
+  background: linear-gradient(180deg, #EFE8D6 0%, #E7DFCA 100%);
+  border-top: 1px solid var(--wf-border-stitch);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* ----------------------------------------------------------------------------
@@ -616,7 +755,7 @@
   width: 100%;
   border-collapse: collapse;
   font-family: var(--wf-font-body);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--wf-text-primary);
 }
 
@@ -668,7 +807,167 @@
 }
 
 /* ----------------------------------------------------------------------------
-   11. Utilitários Físicos Auxiliares (Cápsulas, Divisórias, Relevo & Sombras)
+   11. Login Skeuomórfico (.login-scrim, .skeuo-forest-pill, .skeuo-pillar-card)
+   ---------------------------------------------------------------------------- */
+.login-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(14, 38, 19, 0.94) 0%,
+      rgba(19, 48, 25, 0.88) 38%,
+      rgba(22, 52, 28, 0.56) 62%,
+      rgba(16, 38, 20, 0.3) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 30, 16, 0.42) 0%,
+      transparent 24%,
+      transparent 78%,
+      rgba(10, 24, 13, 0.65) 100%
+    );
+}
+
+.skeuo-forest-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid #3E6D46;
+  background: linear-gradient(180deg, rgba(44, 96, 54, 0.92) 0%, rgba(28, 66, 36, 0.95) 55%, rgba(20, 48, 27, 0.96) 100%);
+  box-shadow:
+    0 2px 6px rgba(8, 20, 10, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(10, 26, 14, 0.55);
+  color: #F6F1E4;
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 11px;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.1s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+button.skeuo-forest-pill:hover {
+  border-color: #66B04E;
+  filter: brightness(1.06);
+}
+
+button.skeuo-forest-pill:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px rgba(6, 16, 8, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.skeuo-eyebrow-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: 1px solid #3E6D46;
+  background: linear-gradient(180deg, #337E42 0%, #245F30 52%, #1A4623 100%);
+  box-shadow:
+    0 3px 8px rgba(8, 22, 11, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(10, 28, 14, 0.6);
+  color: #F6F1E4;
+  font-family: var(--wf-font-body);
+  font-weight: 700;
+  font-size: 11px;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.skeuo-pillar-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 13px 16px;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0),
+    linear-gradient(180deg, rgba(34, 78, 44, 0.92) 0%, rgba(24, 58, 32, 0.94) 55%, rgba(18, 44, 24, 0.96) 100%);
+  background-size: 10px 10px, 100% 100%;
+  border: 2px solid var(--wf-walnut-wood);
+  box-shadow:
+    0 5px 12px rgba(8, 20, 10, 0.45),
+    inset 0 1px 0 rgba(255, 232, 200, 0.2),
+    inset 0 -1px 0 rgba(12, 28, 15, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.skeuo-pillar-card::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(94, 142, 102, 0.38);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.skeuo-pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: #754F31;
+}
+
+.skeuo-pillar-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #184820;
+  background: linear-gradient(180deg, #439E52 0%, var(--wf-emerald-gel) 52%, #1E5929 100%);
+  box-shadow:
+    0 2px 5px rgba(8, 24, 11, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -2px 0 rgba(16, 52, 22, 0.55);
+  color: #F6F1E4;
+}
+
+.skeuo-lock-gel {
+  position: relative;
+  overflow: hidden;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #1A4E23;
+  background: linear-gradient(180deg, #3D974B 0%, var(--wf-emerald-gel) 52%, #1E5A29 100%);
+  box-shadow:
+    0 3px 8px rgba(18, 48, 24, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(18, 56, 25, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+
+.skeuo-lock-gel::before {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  right: 2px;
+  height: 44%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border-radius: 8px 8px 4px 4px;
+  pointer-events: none;
+}
+
+.hero-title-shadow {
+  text-shadow:
+    0 2px 6px rgba(8, 22, 10, 0.65),
+    0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ----------------------------------------------------------------------------
+   12. Utilitários Físicos Auxiliares (Cápsulas, Divisórias, Relevo & Sombras)
    ---------------------------------------------------------------------------- */
 .skeuo-icon-capsule {
   width: 34px;
@@ -684,6 +983,12 @@
   justify-content: center;
   color: var(--wf-emerald-gel);
   flex-shrink: 0;
+}
+
+.skeuo-groove {
+  height: 1px;
+  background: rgba(78, 68, 48, 0.22);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .skeuo-groove-divider {
@@ -706,7 +1011,7 @@
 }
 
 .leaf-shadow {
-  filter: drop-shadow(0 3px 7px rgba(20, 38, 18, 0.2));
+  filter: drop-shadow(0 3px 7px rgba(20, 38, 18, 0.24));
 }
 
 .emblem-shadow {
