@@ -535,6 +535,10 @@
   }
 
   .skeuo-segmented-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 5px 10px;
     border-radius: 5px;
     border: 1px solid transparent;
@@ -556,6 +560,10 @@
   .skeuo-segmented-item--active {
     position: relative;
     overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 5px 11px;
     border-radius: 5px;
     border: 1px solid #1A4E23;
@@ -576,16 +584,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 5px;
+    box-sizing: border-box;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
     border-radius: 9999px;
     border: 1px solid #1A4E23;
     background: linear-gradient(180deg, var(--wf-emerald-gel-light) 0%, var(--wf-emerald-gel) 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
     font-family: var(--wf-font-body);
     font-weight: 700;
-    font-size: 9.5px;
+    font-size: 10px;
     line-height: 1;
     color: #FFFFFF;
     text-shadow: none;
