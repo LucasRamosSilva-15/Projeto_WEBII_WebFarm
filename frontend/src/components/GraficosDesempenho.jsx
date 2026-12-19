@@ -337,7 +337,7 @@ export default function GraficosDesempenho({ onNavigate }) {
                   <button
                     type="button"
                     onClick={() => setSelectedRaca('todas')}
-                    className={`capitalize !px-2 !py-1 !text-[10.5px] ${
+                    className={`capitalize px-2 py-1 text-[10.5px] ${
                       selectedRaca === 'todas'
                         ? 'skeuo-segmented-item--active'
                         : 'skeuo-segmented-item'
@@ -351,7 +351,7 @@ export default function GraficosDesempenho({ onNavigate }) {
                       key={r}
                       type="button"
                       onClick={() => setSelectedRaca(r)}
-                      className={`capitalize !px-2 !py-1 !text-[10.5px] ${
+                      className={`capitalize px-2 py-1 text-[10.5px] ${
                         selectedRaca.toLowerCase() === r.toLowerCase()
                           ? 'skeuo-segmented-item--active'
                           : 'skeuo-segmented-item'

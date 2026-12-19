@@ -207,18 +207,18 @@ export default function NotificationCenter({ onNavigate, user }) {
 
   const getIconContainerStyle = (modulo, tipo) => {
     if (tipo === 'aviso') {
-      return 'border border-[#D69B9B] bg-gradient-to-b from-[#FDE8E8] to-[#F8D1D1] text-[#8F1D1D]';
+      return 'skeuo-icon-capsule--danger';
     }
     switch (modulo) {
       case 'financeiro':
       case 'animais':
-        return 'border border-[#B7C9AE] bg-gradient-to-b from-[#EBF5E6] to-[#D6E9CE] text-wf-emerald-gel-dark';
+        return '';
       case 'maquinas':
       case 'safra':
-        return 'border border-[#D9B06A] bg-gradient-to-b from-[#FDF1D6] to-[#F7DFAC] text-wf-warning-text';
+        return 'skeuo-icon-capsule--warning';
       case 'equipe':
       default:
-        return 'border border-wf-border-control bg-gradient-to-b from-[#FBF8F0] to-[#E4DCC6] text-wf-text-primary';
+        return 'skeuo-icon-capsule--neutral';
     }
   };
 
@@ -237,7 +237,7 @@ export default function NotificationCenter({ onNavigate, user }) {
             initial={{ scale: 0 }}
             animate={{ scale: [1, 1.12, 1] }}
             transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 0.8 }}
-            className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-wf-emerald-gel text-white text-[9.5px] font-bold rounded-full flex items-center justify-center border border-[#14301B] shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
+            className="skeuo-notif-count absolute -top-1.5 -right-1.5"
           >
             {unreadCount > 9 ? '9+' : unreadCount}
           </motion.span>
@@ -254,14 +254,14 @@ export default function NotificationCenter({ onNavigate, user }) {
             style={{ transformOrigin: 'top right' }}
             className="absolute right-0 top-full mt-2 z-50 w-[340px] sm:w-[380px]"
           >
-            <div className="skeuo-card skeuo-card--login overflow-hidden flex flex-col max-h-[420px]">
-              <div className="px-4 py-3.5 border-b border-wf-border-stitch flex items-center justify-between gap-2 relative z-10 shrink-0">
+            <div className="skeuo-card skeuo-card--popover overflow-hidden flex flex-col max-h-[480px]">
+              <div className="skeuo-popover-header px-4 py-3.5 flex items-center justify-between gap-2 relative z-10 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="text-sm font-wf-heading font-bold text-wf-text-primary text-emboss-light">
                     Notificações
                   </span>
                   {unreadCount > 0 && (
-                    <span className="skeuo-badge skeuo-badge--online !py-0.5 !px-2 !text-[10px]">
+                    <span className="skeuo-badge skeuo-badge--online skeuo-badge--sm">
                       {unreadCount} nova{unreadCount > 1 ? 's' : ''}
                     </span>
                   )}
@@ -291,7 +291,7 @@ export default function NotificationCenter({ onNavigate, user }) {
                 </div>
               </div>
 
-              <div className="flex items-center px-4 py-2 bg-[#E4DCC6]/70 border-b border-wf-border-stitch text-xs relative z-10 shrink-0">
+              <div className="skeuo-popover-tabs flex items-center px-4 py-2 text-xs relative z-10 shrink-0">
                 <div className="skeuo-segmented">
                   <button
                     type="button"
@@ -316,10 +316,10 @@ export default function NotificationCenter({ onNavigate, user }) {
                     <span>Não lidas</span>
                     {unreadCount > 0 && (
                       <span
-                        className={`w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center ${
+                        className={`skeuo-tab-counter ${
                           activeTab === 'naoLidas'
-                            ? 'bg-[#14301B]/60 text-white'
-                            : 'bg-wf-emerald-gel text-white'
+                            ? 'skeuo-tab-counter--active'
+                            : ''
                         }`}
                       >
                         {unreadCount}
@@ -329,7 +329,7 @@ export default function NotificationCenter({ onNavigate, user }) {
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto relative z-10">
+              <div className="skeuo-popover-list skeuo-scrollbar flex-1 overflow-y-auto max-h-[324px] pb-1.5 relative z-10">
                 {listaExibida.length === 0 ? (
                   <div className="py-10 px-4 text-center flex flex-col items-center justify-center">
                     <div className="skeuo-icon-capsule mb-2">
@@ -360,13 +360,13 @@ export default function NotificationCenter({ onNavigate, user }) {
                           !isLast ? 'skeuo-table-row-groove' : ''
                         } ${
                           isRead
-                            ? 'bg-[#EFE8D6]/55 hover:bg-[#F6F1E4] opacity-80 hover:opacity-100'
-                            : 'bg-[#FAF6EC]/85 hover:bg-[#FAF6EC]'
+                            ? 'skeuo-popover-item'
+                            : 'skeuo-popover-item--unread'
                         }`}
                       >
                         <div className="mt-0.5 relative shrink-0">
                           <div
-                            className={`w-8 h-8 rounded-lg flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(30,42,31,0.12)] transition-transform group-hover:scale-105 ${getIconContainerStyle(
+                            className={`skeuo-icon-capsule w-8 h-8 transition-transform group-hover:scale-105 ${getIconContainerStyle(
                               item.modulo,
                               item.tipo
                             )}`}
@@ -374,7 +374,7 @@ export default function NotificationCenter({ onNavigate, user }) {
                             {getModuleIcon(item.modulo)}
                           </div>
                           {!isRead && (
-                            <span className="led-online absolute -top-0.5 -right-0.5 border border-[#EFE8D6]" />
+                            <span className="led-online absolute -top-0.5 -right-0.5 border border-wf-parchment" />
                           )}
                         </div>
 
@@ -405,12 +405,12 @@ export default function NotificationCenter({ onNavigate, user }) {
                               <ExternalLink className="w-2.5 h-2.5" />
                             </span>
 
-                            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex items-center gap-1.5 opacity-80 group-hover:opacity-100 transition-opacity">
                               {!isRead && (
                                 <button
                                   type="button"
                                   onClick={(e) => handleMarcarComoLida(item.id, e)}
-                                  className="btn-metallic w-6 h-6 p-0"
+                                  className="btn-metallic w-7 h-7 p-0"
                                   title="Marcar como lida"
                                 >
                                   <Check className="w-3 h-3 text-wf-emerald-gel-dark" />
@@ -419,10 +419,10 @@ export default function NotificationCenter({ onNavigate, user }) {
                               <button
                                 type="button"
                                 onClick={(e) => handleRemoverNotificacao(item.id, e)}
-                                className="btn-metallic w-6 h-6 p-0"
+                                className="btn-metallic w-7 h-7 p-0"
                                 title="Remover"
                               >
-                                <Trash2 className="w-3 h-3 text-[#8F1D1D]" />
+                                <Trash2 className="w-3 h-3 text-wf-danger" />
                               </button>
                             </div>
                           </div>
@@ -433,20 +433,22 @@ export default function NotificationCenter({ onNavigate, user }) {
                 )}
               </div>
 
-              <div className="px-4 py-3 bg-[#E4DCC6]/75 border-t border-wf-border-stitch flex items-center justify-between gap-2 text-xs relative z-10 shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]">
+              <div className="skeuo-groove-divider" />
+              <div className="skeuo-popover-footer px-4 py-3 flex items-center justify-center gap-4 text-xs relative z-10 shrink-0">
                 <button
                   type="button"
                   onClick={() => handleNavegar('relatorios', null)}
-                  className="text-[11px] font-bold text-wf-emerald-gel-dark hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold text-wf-emerald-gel-dark hover:underline cursor-pointer"
                 >
-                  Ver Histórico Completo de Auditoria
+                  <span>Ver Histórico Completo de Auditoria</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
                 </button>
 
                 {readIds.length > 0 && (
                   <button
                     type="button"
                     onClick={handleLimparLidas}
-                    className="text-[11px] font-bold text-wf-text-secondary hover:text-wf-text-primary cursor-pointer"
+                    className="ml-auto text-[11px] font-bold text-wf-text-secondary hover:text-wf-text-primary cursor-pointer"
                   >
                     Limpar lidas
                   </button>
