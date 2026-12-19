@@ -21,62 +21,6 @@
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modalSpring {
-  0% {
-    opacity: 0;
-    transform: scale(0.96) translateY(12px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes backdropFadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-.animate-in {
-  animation-duration: 0.2s;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  animation-fill-mode: both;
-}
-
-.fade-in {
-  animation-name: fadeIn;
-}
-
-.duration-150 {
-  animation-duration: 150ms;
-}
-
-.duration-200 {
-  animation-duration: 200ms;
-}
-
-.animate-modal-in {
-  animation: modalSpring 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: opacity, transform;
-}
-
-.animate-backdrop-in {
-  animation: backdropFadeIn 0.2s ease-out both;
-}
-
 @layer base {
   button, [role="button"] {
     transition-property: color, background-color, border-color, box-shadow, opacity;
@@ -125,32 +69,6 @@
       scrollbar-color: #C9BEA3 #E4DCC6;
     }
   }
-}
-
-@keyframes bellRing {
-  0%, 100% {
-    transform: rotate(0deg);
-  }
-  15% {
-    transform: rotate(12deg);
-  }
-  30% {
-    transform: rotate(-12deg);
-  }
-  45% {
-    transform: rotate(6deg);
-  }
-  60% {
-    transform: rotate(-6deg);
-  }
-  75% {
-    transform: rotate(2deg);
-  }
-}
-
-.bell-hover:hover .bell-icon {
-  animation: bellRing 0.55s ease-in-out;
-  transform-origin: top center;
 }
 
 .agro-atmosphere-overlay {

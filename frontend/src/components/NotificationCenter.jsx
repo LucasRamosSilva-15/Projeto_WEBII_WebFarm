@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
+import { PopoverMotion } from './MotionPrimitives';
 import {
   Bell,
   Check,
@@ -226,10 +228,16 @@ export default function NotificationCenter({ onNavigate, user }) {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="btn-metallic w-9 h-9 p-0 relative bell-hover"
+        className="btn-metallic w-9 h-9 p-0 relative"
         title="Central de Notificações"
       >
-        <Bell className="w-4 h-4 bell-icon text-wf-text-primary transition-colors" />
+        <motion.span
+          className="inline-flex items-center justify-center"
+          whileHover={{ rotate: [0, 12, -12, 6, 0], transition: { duration: 0.42 } }}
+          style={{ transformOrigin: 'top center' }}
+        >
+          <Bell className="w-4 h-4 text-wf-text-primary transition-colors" />
+        </motion.span>
 
         {unreadCount > 0 && (
           <span className="skeuo-notif-count absolute -top-1.5 -right-1.5">
@@ -238,8 +246,11 @@ export default function NotificationCenter({ onNavigate, user }) {
         )}
       </button>
 
-      {isOpen && (
-        <div className="absolute right-0 top-full mt-2 z-50 w-[340px] sm:w-[380px]">
+      <PopoverMotion
+        isOpen={isOpen}
+        direction="down"
+        className="absolute right-0 top-full mt-2 z-50 w-[340px] sm:w-[380px]"
+      >
             <div className="skeuo-card skeuo-card--popover overflow-hidden flex flex-col max-h-[480px]">
               <div className="skeuo-popover-header px-4 py-3.5 flex items-center justify-between gap-2 relative z-10 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
@@ -437,8 +448,7 @@ export default function NotificationCenter({ onNavigate, user }) {
                 )}
               </div>
             </div>
-          </div>
-      )}
+      </PopoverMotion>
     </div>
   );
 }

@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { authRevealVariants, microAlertVariants } from '../lib/motion';
 import {
   Layers,
   TrendingUp,
@@ -152,7 +154,13 @@ export default function Login({ onLogin, onNavigateRegister }) {
         {/* 2. Conteúdo Principal em 2 Colunas */}
         <main className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 my-auto py-2">
           {/* Coluna Esquerda: Apresentação e 3 Pilares */}
-          <section className="lg:col-span-7 flex flex-col gap-5 lg:pr-4">
+          <motion.section
+            variants={authRevealVariants}
+            initial="hidden"
+            animate="visible"
+            custom={0}
+            className="lg:col-span-7 flex flex-col gap-5 lg:pr-4"
+          >
             <div>
               <span className="skeuo-eyebrow-ribbon">
                 <Sprout className="w-3.5 h-3.5 text-[#7EC85E] shrink-0" />
@@ -240,10 +248,16 @@ export default function Login({ onLogin, onNavigateRegister }) {
                 <span>Emissão de NFP-e Integrada</span>
               </div>
             </div>
-          </section>
+          </motion.section>
 
           {/* Coluna Direita: Card de Login em Pergaminho Costurado */}
-          <section className="lg:col-span-5 w-full flex justify-center lg:justify-end pt-3 lg:pt-0">
+          <motion.section
+            variants={authRevealVariants}
+            initial="hidden"
+            animate="visible"
+            custom={0.05}
+            className="lg:col-span-5 w-full flex justify-center lg:justify-end pt-3 lg:pt-0"
+          >
             <article className="skeuo-card skeuo-card--login w-full max-w-[468px] p-7 sm:p-8 relative">
               {/* Folhas orgânicas desacopladas ancoradas nos cantos do card */}
               <img
@@ -275,12 +289,20 @@ export default function Login({ onLogin, onNavigateRegister }) {
                   </div>
                 </header>
 
-                {errorMessage && (
-                  <div className="skeuo-slot skeuo-slot--danger p-3 text-wf-danger text-xs flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-wf-danger shrink-0 mt-0.5" />
-                    <span className="leading-relaxed">{errorMessage}</span>
-                  </div>
-                )}
+                <AnimatePresence>
+                  {errorMessage && (
+                    <motion.div
+                      variants={microAlertVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      className="skeuo-slot skeuo-slot--danger p-3 text-wf-danger text-xs flex items-start gap-2.5"
+                    >
+                      <AlertCircle className="w-4 h-4 text-wf-danger shrink-0 mt-0.5" />
+                      <span className="leading-relaxed">{errorMessage}</span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 <form className="flex flex-col gap-3.5" onSubmit={handleSubmit}>
                   <label className="flex flex-col gap-1.5" htmlFor="identifier">
@@ -429,7 +451,7 @@ export default function Login({ onLogin, onNavigateRegister }) {
                 </footer>
               </div>
             </article>
-          </section>
+          </motion.section>
         </main>
 
         {/* 3. Rodapé da Página */}

@@ -15,6 +15,7 @@ import {
   Plus
 } from 'lucide-react';
 import { api } from '../services/api';
+import { TabContentMotion } from './MotionPrimitives';
 
 export default function GraficosDesempenho({ onNavigate }) {
   const [activeTab, setActiveTab] = useState('peso');
@@ -326,6 +327,7 @@ export default function GraficosDesempenho({ onNavigate }) {
       </div>
 
       <div className="pt-5 relative z-10">
+        <TabContentMotion activeKey={activeTab}>
         {activeTab === 'peso' && (
           <div className="space-y-5">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
@@ -570,7 +572,7 @@ export default function GraficosDesempenho({ onNavigate }) {
         )}
 
         {activeTab === 'fluxo' && (
-          <div className="space-y-6 animate-in fade-in duration-200">
+          <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-medium text-wf-text-secondary">
@@ -768,7 +770,7 @@ export default function GraficosDesempenho({ onNavigate }) {
         )}
 
         {activeTab === 'safra' && (
-          <div className="space-y-6 animate-in fade-in duration-200">
+          <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-medium text-wf-text-secondary">
@@ -887,6 +889,7 @@ export default function GraficosDesempenho({ onNavigate }) {
             )}
           </div>
         )}
+        </TabContentMotion>
       </div>
     </div>
   );

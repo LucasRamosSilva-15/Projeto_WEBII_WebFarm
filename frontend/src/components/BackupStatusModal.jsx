@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { ModalMotion } from './MotionPrimitives';
 import {
   CloudCheck,
   X,
@@ -41,16 +41,13 @@ export default function BackupStatusModal({ isOpen, onClose }) {
     }, 1200);
   };
 
-  if (!isOpen) return null;
-
-  const modalContent = (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+  return (
+    <ModalMotion
+      isOpen={isOpen}
+      onClose={onClose}
+      usePortal
+      maxWidthClass="max-w-lg"
     >
-      <div className="skeuo-card skeuo-card--popover max-w-lg w-full flex flex-col overflow-hidden animate-modal-in">
         <div className="skeuo-popover-header p-5 sm:p-6 flex items-start justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="skeuo-icon-capsule w-11 h-11">
@@ -145,11 +142,6 @@ export default function BackupStatusModal({ isOpen, onClose }) {
             Fechar
           </button>
         </div>
-      </div>
-    </div>
+    </ModalMotion>
   );
-
-  return typeof document !== 'undefined'
-    ? createPortal(modalContent, document.body)
-    : modalContent;
 }

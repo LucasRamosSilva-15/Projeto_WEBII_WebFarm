@@ -21,6 +21,7 @@ import Sidebar from '../components/Sidebar';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ConfirmModal from '../components/ConfirmModal';
+import { ModalMotion, PopoverMotion } from '../components/MotionPrimitives';
 import { api } from '../services/api';
 import { exportToCSV } from '../services/exportService';
 import { showToast } from '../utils/toast';
@@ -504,8 +505,11 @@ export default function Safra({ onNavigate, onLogout, user }) {
       </div>
 
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end">
-        {isBottomMenuOpen && (
-          <div className="mb-3 skeuo-card skeuo-card--popover p-2 w-60 space-y-1 animate-modal-in">
+        <PopoverMotion
+          isOpen={isBottomMenuOpen}
+          direction="up"
+          className="mb-3 skeuo-card skeuo-card--popover p-2 w-60 space-y-1"
+        >
             <button
               type="button"
               onClick={handleOpenAddModal}
@@ -548,8 +552,7 @@ export default function Safra({ onNavigate, onLogout, user }) {
               <Download className="w-4 h-4 text-wf-text-secondary" />
               <span>Exportar Mapa da Safra (CSV)</span>
             </button>
-          </div>
-        )}
+        </PopoverMotion>
 
         <button
           type="button"
@@ -566,9 +569,13 @@ export default function Safra({ onNavigate, onLogout, user }) {
         </button>
       </div>
 
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in">
-          <div className="skeuo-card skeuo-card--popover max-w-md w-full flex flex-col overflow-hidden max-h-[90vh] animate-modal-in">
+      <ModalMotion
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        closeOnBackdrop={false}
+        maxWidthClass="max-w-md"
+        panelClassName="max-h-[90vh]"
+      >
             <div className="skeuo-popover-header px-5 py-4 flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="skeuo-icon-capsule w-9 h-9">
@@ -747,9 +754,7 @@ export default function Safra({ onNavigate, onLogout, user }) {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </ModalMotion>
 
       <ConfirmModal
         isOpen={Boolean(deleteTarget)}

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { ModalMotion, TabContentMotion } from './MotionPrimitives';
 import {
   MapPin,
   X,
@@ -275,8 +275,6 @@ export default function FarmProfileModal({ isOpen, onClose, user, onFarmUpdate }
     }
   };
 
-  if (!isOpen) return null;
-
   const totalAnimais = fazendaAtual?.Animals?.length ?? (metricas?.animais?.total || 1);
   const totalMaquinas = fazendaAtual?.Maquinarios?.length ?? (metricas?.maquinas?.total || 1);
   const totalColaboradores = fazendaAtual?.Funcionarios?.length ?? (metricas?.funcionarios?.total || 0);
@@ -287,14 +285,14 @@ export default function FarmProfileModal({ isOpen, onClose, user, onFarmUpdate }
   const areaPastagem = Math.round(areaTotal * 0.15);
   const areaReserva = Math.round(areaTotal * 0.20);
 
-  const modalContent = (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+  return (
+    <ModalMotion
+      isOpen={isOpen}
+      onClose={onClose}
+      usePortal
+      maxWidthClass="max-w-3xl"
+      panelClassName="max-h-[92vh]"
     >
-      <div className="skeuo-card skeuo-card--popover max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-modal-in">
         <div className="skeuo-popover-header p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3.5">
             <div className="skeuo-icon-capsule w-12 h-12 shrink-0">
@@ -452,6 +450,7 @@ export default function FarmProfileModal({ isOpen, onClose, user, onFarmUpdate }
             </div>
           )}
 
+          <TabContentMotion activeKey={activeTab}>
           {activeTab === 'geral' && (
             <form onSubmit={handleSalvarPerfil} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -776,6 +775,7 @@ export default function FarmProfileModal({ isOpen, onClose, user, onFarmUpdate }
               </div>
             </div>
           )}
+          </TabContentMotion>
         </div>
 
         <div className="skeuo-popover-footer px-5 py-3.5 flex items-center justify-between text-xs shrink-0">
@@ -790,11 +790,6 @@ export default function FarmProfileModal({ isOpen, onClose, user, onFarmUpdate }
             Fechar Painel
           </button>
         </div>
-      </div>
-    </div>
+    </ModalMotion>
   );
-
-  return typeof document !== 'undefined'
-    ? createPortal(modalContent, document.body)
-    : modalContent;
 }

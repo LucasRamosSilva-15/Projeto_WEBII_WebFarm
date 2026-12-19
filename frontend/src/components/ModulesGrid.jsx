@@ -14,6 +14,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { api } from '../services/api';
+import { ModalMotion } from './MotionPrimitives';
 
 export default function ModulesGrid({ onNavigateModule }) {
   const [metricas, setMetricas] = useState({
@@ -365,9 +366,13 @@ export default function ModulesGrid({ onNavigateModule }) {
         })}
       </div>
 
-      {modalAberto && (
-        <div className="fixed inset-0 z-50 skeuo-modal-backdrop flex items-center justify-center p-4 animate-backdrop-in">
-          <div className="skeuo-card skeuo-card--popover max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh] animate-modal-in">
+      <ModalMotion
+        isOpen={modalAberto}
+        onClose={() => setModalAberto(false)}
+        closeOnBackdrop={false}
+        maxWidthClass="max-w-lg"
+        panelClassName="max-h-[90vh]"
+      >
             <div className="skeuo-popover-header px-6 py-4 flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="skeuo-icon-capsule skeuo-icon-capsule--warning">
@@ -463,9 +468,7 @@ export default function ModulesGrid({ onNavigateModule }) {
                 Fechar
               </button>
             </div>
-          </div>
-        </div>
-      )}
+      </ModalMotion>
     </section>
   );
 }

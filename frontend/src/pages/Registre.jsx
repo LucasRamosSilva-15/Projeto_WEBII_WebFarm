@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { authRevealVariants, microAlertVariants } from '../lib/motion';
 import {
   User,
   Mail,
@@ -142,6 +144,13 @@ export default function Registre({ onNavigateLogin, onRegisterSuccess }) {
         </header>
 
         <main className="flex-1 w-full flex items-center justify-center py-2">
+          <motion.div
+            variants={authRevealVariants}
+            initial="hidden"
+            animate="visible"
+            custom={0.03}
+            className="w-full flex justify-center"
+          >
           <article className="skeuo-card skeuo-card--login w-full max-w-2xl p-7 sm:p-9 relative">
             <img
               src="/assets/skeuo/leaf-corner-sprig-a.svg"
@@ -170,19 +179,35 @@ export default function Registre({ onNavigateLogin, onRegisterSuccess }) {
                 </p>
               </div>
 
-              {errorMessage && (
-                <div className="skeuo-slot skeuo-slot--danger mb-5 p-3 text-wf-danger text-xs flex items-start gap-2.5">
-                  <AlertCircle className="w-4 h-4 text-wf-danger shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">{errorMessage}</span>
-                </div>
-              )}
+              <AnimatePresence>
+                {errorMessage && (
+                  <motion.div
+                    variants={microAlertVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="skeuo-slot skeuo-slot--danger mb-5 p-3 text-wf-danger text-xs flex items-start gap-2.5"
+                  >
+                    <AlertCircle className="w-4 h-4 text-wf-danger shrink-0 mt-0.5" />
+                    <span className="leading-relaxed">{errorMessage}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-              {successMessage && (
-                <div className="skeuo-slot skeuo-slot--emerald mb-5 p-3 text-wf-emerald-gel-dark text-xs flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-wf-emerald-gel shrink-0 mt-0.5" />
-                  <span className="leading-relaxed font-medium">{successMessage}</span>
-                </div>
-              )}
+              <AnimatePresence>
+                {successMessage && (
+                  <motion.div
+                    variants={microAlertVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="skeuo-slot skeuo-slot--emerald mb-5 p-3 text-wf-emerald-gel-dark text-xs flex items-start gap-2.5"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-wf-emerald-gel shrink-0 mt-0.5" />
+                    <span className="leading-relaxed font-medium">{successMessage}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <form className="space-y-4" onSubmit={handleSubmit}>
                 <div className="skeuo-segmented max-w-xs">
@@ -458,6 +483,7 @@ export default function Registre({ onNavigateLogin, onRegisterSuccess }) {
               </footer>
             </div>
           </article>
+          </motion.div>
         </main>
 
         <footer className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#3E6D46]/45 text-[11px] text-[#D2E2CE]">

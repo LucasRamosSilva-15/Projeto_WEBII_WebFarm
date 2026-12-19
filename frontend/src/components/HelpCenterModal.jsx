@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { ModalMotion } from './MotionPrimitives';
 import {
   HelpCircle,
   X,
@@ -146,14 +146,14 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
       a.acao.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const modalContent = (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+  return (
+    <ModalMotion
+      isOpen
+      onClose={onClose}
+      usePortal
+      maxWidthClass="max-w-2xl"
+      panelClassName="max-h-[90vh]"
     >
-      <div className="skeuo-card skeuo-card--popover max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-modal-in">
         <div className="skeuo-popover-header p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
             <div className="skeuo-icon-capsule w-10 h-10">
@@ -434,11 +434,6 @@ export default function HelpCenterModal({ onClose, onNavigate }) {
             Fechar Guia
           </button>
         </div>
-      </div>
-    </div>
+    </ModalMotion>
   );
-
-  return typeof document !== 'undefined'
-    ? createPortal(modalContent, document.body)
-    : modalContent;
 }

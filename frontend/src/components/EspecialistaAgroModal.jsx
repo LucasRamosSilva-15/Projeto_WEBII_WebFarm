@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { ModalMotion } from './MotionPrimitives';
+import { microAlertVariants } from '../lib/motion';
 import {
   Headphones,
   X,
@@ -53,16 +55,14 @@ export default function EspecialistaAgroModal({ isOpen, onClose }) {
     }, 800);
   };
 
-  if (!isOpen) return null;
-
-  const modalContent = (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+  return (
+    <ModalMotion
+      isOpen={isOpen}
+      onClose={onClose}
+      usePortal
+      maxWidthClass="max-w-2xl"
+      panelClassName="max-h-[92vh]"
     >
-      <div className="skeuo-card skeuo-card--popover max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-modal-in">
         <div className="skeuo-popover-header p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3.5">
             <div className="skeuo-icon-capsule w-12 h-12 shrink-0">
@@ -151,12 +151,20 @@ export default function EspecialistaAgroModal({ isOpen, onClose }) {
               </p>
             </div>
 
-            {sucesso && (
-              <div className="skeuo-slot skeuo-slot--emerald p-3.5 text-wf-emerald-gel-dark text-xs font-semibold flex items-center gap-2.5 animate-in fade-in duration-150">
-                <CheckCircle2 className="w-4 h-4 text-wf-emerald-gel shrink-0" />
-                <span>Solicitação enviada com sucesso! Um especialista agro ligará para você em até 30 minutos úteis.</span>
-              </div>
-            )}
+            <AnimatePresence>
+              {sucesso && (
+                <motion.div
+                  variants={microAlertVariants}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  className="skeuo-slot skeuo-slot--emerald p-3.5 text-wf-emerald-gel-dark text-xs font-semibold flex items-center gap-2.5"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-wf-emerald-gel shrink-0" />
+                  <span>Solicitação enviada com sucesso! Um especialista agro ligará para você em até 30 minutos úteis.</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {erro && (
               <div className="skeuo-slot skeuo-slot--danger p-3 text-wf-danger text-xs font-semibold flex items-center gap-2">
@@ -257,11 +265,6 @@ export default function EspecialistaAgroModal({ isOpen, onClose }) {
             Fechar
           </button>
         </div>
-      </div>
-    </div>
+    </ModalMotion>
   );
-
-  return typeof document !== 'undefined'
-    ? createPortal(modalContent, document.body)
-    : modalContent;
 }

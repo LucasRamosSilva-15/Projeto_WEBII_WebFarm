@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { ModalMotion } from './MotionPrimitives';
 import {
   FileText,
   X,
@@ -54,16 +54,14 @@ O produtor tem o direito de exportar a integralidade de seus dados a qualquer mo
     document.body.removeChild(link);
   };
 
-  if (!isOpen) return null;
-
-  const modalContent = (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-modal-backdrop animate-backdrop-in"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+  return (
+    <ModalMotion
+      isOpen={isOpen}
+      onClose={onClose}
+      usePortal
+      maxWidthClass="max-w-2xl"
+      panelClassName="max-h-[92vh]"
     >
-      <div className="skeuo-card skeuo-card--popover max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-modal-in">
         <div className="skeuo-popover-header p-5 sm:p-6 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3.5">
             <div className="skeuo-icon-capsule w-12 h-12 shrink-0">
@@ -184,11 +182,6 @@ O produtor tem o direito de exportar a integralidade de seus dados a qualquer mo
             )}
           </div>
         </div>
-      </div>
-    </div>
+    </ModalMotion>
   );
-
-  return typeof document !== 'undefined'
-    ? createPortal(modalContent, document.body)
-    : modalContent;
 }
