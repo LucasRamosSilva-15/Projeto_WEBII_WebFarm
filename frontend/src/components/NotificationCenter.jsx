@@ -329,7 +329,7 @@ export default function NotificationCenter({ onNavigate, user }) {
                 </div>
               </div>
 
-              <div className="skeuo-popover-list skeuo-scrollbar flex-1 overflow-y-auto max-h-[324px] pb-1.5 relative z-10">
+              <div className="skeuo-popover-list skeuo-scrollbar flex-1 overflow-y-auto max-h-[324px] relative z-10">
                 {listaExibida.length === 0 ? (
                   <div className="py-10 px-4 text-center flex flex-col items-center justify-center">
                     <div className="skeuo-icon-capsule mb-2">
@@ -433,7 +433,6 @@ export default function NotificationCenter({ onNavigate, user }) {
                 )}
               </div>
 
-              <div className="skeuo-groove-divider" />
               <div className="skeuo-popover-footer px-4 py-3 flex items-center justify-center gap-4 text-xs relative z-10 shrink-0">
                 <button
                   type="button"

@@ -56,6 +56,7 @@
 
   /* Popover flutuante sólido em pergaminho, sem costura colidindo com divisórias */
   .skeuo-card--popover {
+    overflow: hidden;
     background-color: var(--wf-parchment);
     background-image: linear-gradient(180deg, #F6F1E4 0%, #EFE8D6 100%);
     border: 2px solid #9D8F74;
@@ -917,9 +918,21 @@
     background-color: #FFFFFF;
   }
 
+  .skeuo-popover-item:last-child,
+  .skeuo-popover-item--unread:last-child {
+    border-bottom: 0;
+    box-shadow: none;
+  }
+
   .skeuo-popover-footer {
     background: linear-gradient(180deg, #EAE3CF 0%, #DFD6BE 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    border-top: 1px solid #C2B69C;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
   .skeuo-scrollbar {
@@ -931,9 +944,19 @@
     width: 7px;
   }
 
+  .skeuo-scrollbar::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+
   .skeuo-scrollbar::-webkit-scrollbar-track {
-    background: var(--wf-inset-cream);
-    border-left: 1px solid var(--wf-border-stitch);
+    background: #E4DCC6;
+    border-left: 1px solid #C2B69C;
+  }
+
+  .skeuo-scrollbar::-webkit-scrollbar-corner {
+    background: #E4DCC6;
   }
 
   .skeuo-scrollbar::-webkit-scrollbar-thumb {
